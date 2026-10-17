@@ -1157,9 +1157,12 @@ Catilinam I, Vergil Aeneid I, Ovid Metamorphoses I.
 - **A fix is judged by what it broke.** `_sessions/2026-10-11-prayer-test/before-after.py`
   diffs two corpus runs token by token; it found the one real regression of the
   compound pass (`unicuíque`, 3 tokens) that an accuracy percentage hid.
-- **The name list's bare rows mean "accent on the capital first vowel", not "no
-  accent".** With *Accent capitals* on, Israel/Aaron/Abraham score as capital
-  misses (99.07% vs 99.69% off). A list that looks like a lexicon can encode a
+- **The name list's bare rows mean "accent on the capital first vowel" — or, for
+  123 rows that start with a consonantal I (Iacob, Iudas, Iesse), nothing at all.**
+  The first build wrote Íacob/Ísrael/Íoseph and the default mode scored 99.07%,
+  BELOW the pre-fix 99.12%; the ON-mode before/after diff (190 tokens, 7 words)
+  showed it in seconds. Run the diff for EVERY mode, not only the flattering one
+  (the OFF diff looked clean). A list that looks like a lexicon can encode a
   typographic convention.
 - **Wiring a lexicon into a rule engine: probe in the layer the user sees.** The
   Node probe (no Morpheus) gave `Ierúsalem` for the wrong reason; the page gave

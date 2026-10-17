@@ -1194,7 +1194,17 @@
                     ? popupForm
                     : demacron(popupForm);
                 if (document.getElementById('accent').checked && window.__applyStress) {
-                    shown = window.__applyStress(shown + (encliticText || ''), c + (encliticText || ''), !!encliticText, stressOptions());
+                    const part = token.__partner;
+                    if (part && !encliticText) {
+                        // half of a split compound: stressed with its other half, as renderWord does
+                        const partShown = displayForm(part.text, part.form);
+                        const pair = part.role === 'tail'
+                            ? window.__applyStressCompound(partShown, part.form, shown, c, stressOptions())
+                            : window.__applyStressCompound(shown, c, partShown, part.form, stressOptions());
+                        shown = part.role === 'tail' ? pair[1] : pair[0];
+                    } else {
+                        shown = window.__applyStress(shown + (encliticText || ''), c + (encliticText || ''), !!encliticText, stressOptions());
+                    }
                 } else {
                     shown = shown + (encliticText || '');
                 }

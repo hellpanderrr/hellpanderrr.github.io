@@ -199,6 +199,15 @@ test.describe("macronizer", () => {
     await expect(words.nth(3)).toHaveAttribute("content", "Ángelus");
     await expect(words.nth(4)).toHaveAttribute("content", "XXXVIII");
     await expect(words.nth(5)).toHaveAttribute("content", "Basan");
+    // Names that begin with a consonantal I stay bare in every mode (Iacob, Iudas)
+    await page.fill("#text_to_macronize", "Iacob Israel Abraham");
+    await page.click("#macronize_btn");
+    await expect(words.nth(0)).toHaveAttribute("content", "Iacob", { timeout: 60_000 });
+    await expect(words.nth(1)).toHaveAttribute("content", "Israel");
+    await expect(words.nth(2)).toHaveAttribute("content", "Ábraham");
+    await page.fill("#text_to_macronize", "Verumtamen Ierusalem Angelus XXXVIII Basan");
+    await page.click("#macronize_btn");
+    await expect(words.nth(3)).toHaveAttribute("content", "Ángelus", { timeout: 60_000 });
     await page.uncheck("#accentcap");
     await page.click("#macronize_btn");
     await expect(words.nth(3)).toHaveAttribute("content", "Angelus", { timeout: 60_000 });

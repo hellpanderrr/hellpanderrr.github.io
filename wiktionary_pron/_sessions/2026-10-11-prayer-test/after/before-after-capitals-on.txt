@@ -1,0 +1,32 @@
+tokens 73755: got worse 2 (2 words), got better 150 (39 words)
+
+GOT WORSE (gold: before -> after)
+     1  Mádian: Mádia -> Madían
+     1  Cáipham: Cáipham -> Caípham
+
+GOT BETTER, top 25
+    56  Ierúsalem: Ierusálem -> Ierúsalem
+    11  Verúmtamen: Verumtamen -> Verúmtamen
+     9  Maríam: Máriam -> Maríam
+     8  semetípsum: semetipsum -> semetípsum
+     7  Iesse: Iésse -> Iesse
+     6  idípsum: idipsum -> idípsum
+     4  seípsum: seipsum -> seípsum
+     3  Andréas: Ándreas -> Andréas
+     3  Míchael: Michael -> Míchael
+     3  Ráphael: Raphael -> Ráphael
+     3  unusquísque: unusquisque -> unusquísque
+     2  Iacóbum: Iácobum -> Iacóbum
+     2  Andréam: Ándream -> Andréam
+     2  Iona: Ióna -> Iona
+     2  semetípsis: semetipsis -> semetípsis
+     2  verúmtamen: verumtamen -> verúmtamen
+     2  Sínai: Sinái -> Sínai
+     2  Béniamin: Beníamin -> Béniamin
+     2  Móysi: Moýsi -> Móysi
+     2  uniuscuiúsque: uníuscuiúsque -> uniuscuiúsque
+     1  Isaías: Isáias -> Isaías
+     1  Abdénago: Abdenágo -> Abdénago
+     1  Archeláus: Árchelaus -> Archeláus
+     1  Iacóbo: Iácobo -> Iacóbo
+     1  Andréæ: Ándreæ -> Andréæ

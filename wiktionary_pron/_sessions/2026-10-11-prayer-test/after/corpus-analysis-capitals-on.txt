@@ -3,8 +3,8 @@ non-word tokens excluded: 206 {'N': 7, 'V': 107, 'R': 20, 'numeral': 72}
 tokens Accenteur 91823fe does not know: 127; ours flagged unknown (guessed): 581
 
                          correct  capital  inconsistent  unknown   real  unknown+real
-ours page        73069 =  99.07%      461            39        0    186         0.25%
-ours engine      73069 =  99.07%      461            39        0    186         0.25%
+ours page        73267 =  99.34%      263            39        0    186         0.25%
+ours engine      73267 =  99.34%      263            39        0    186         0.25%
 acc 91823fe      73154 =  99.19%        0            33      127    441         0.77%
 acc live         72662 =  98.52%        0            31      255    807         1.44%
 
@@ -14,16 +14,16 @@ if a tool followed the capital-initial convention (Option 2):
   acc 91823fe     99.19%
   acc live        98.52%
 
-same output, ours page vs Accenteur 91823fe: 72674/73755 = 98.53%
+same output, ours page vs Accenteur 91823fe: 72871/73755 = 98.80%
 Accenteur 91823fe if the user picks right at every "?": 73563/73755 = 99.74%
 
 per section (correct %):
-  antiphons                       17206 tok | ours page  98.88% | ours engine  98.88% | acc 91823fe  98.74% | acc live  98.41%
-  missal/ordo                      3041 tok | ours page  99.47% | ours engine  99.47% | acc 91823fe  98.82% | acc live  98.32%
-  missal/prefaces                  7074 tok | ours page  99.15% | ours engine  99.15% | acc 91823fe  98.49% | acc live  96.72%
-  psalms/special                  29166 tok | ours page  98.94% | ours engine  98.94% | acc 91823fe  99.50% | acc live  99.05%
-  responsories                     2662 tok | ours page  99.06% | ours engine  99.06% | acc 91823fe  99.32% | acc live  98.31%
-  various/Regula Sancti Benedicti  13218 tok | ours page  99.51% | ours engine  99.51% | acc 91823fe  99.56% | acc live  98.59%
+  antiphons                       17206 tok | ours page  99.30% | ours engine  99.30% | acc 91823fe  98.74% | acc live  98.41%
+  missal/ordo                      3041 tok | ours page  99.54% | ours engine  99.54% | acc 91823fe  98.82% | acc live  98.32%
+  missal/prefaces                  7074 tok | ours page  99.22% | ours engine  99.22% | acc 91823fe  98.49% | acc live  96.72%
+  psalms/special                  29166 tok | ours page  99.31% | ours engine  99.31% | acc 91823fe  99.50% | acc live  99.05%
+  responsories                     2662 tok | ours page  99.44% | ours engine  99.44% | acc 91823fe  99.32% | acc live  98.31%
+  various/Regula Sancti Benedicti  13218 tok | ours page  99.52% | ours engine  99.52% | acc 91823fe  99.56% | acc live  98.59%
   various/Rogationes               1388 tok | ours page  98.70% | ours engine  98.70% | acc 91823fe  98.63% | acc live  97.98%
 
 ours page: most frequent REAL + UNKNOWN misses (gold -> output, count):

@@ -5,10 +5,10 @@ _Updated 2026-10-17 — branch fix/accent-general (site) + fix/accent-general (e
 ## State
 Four general stress fixes built, tested and re-measured on the full corpus
 (73,755 tokens, same scorer): books-match **99.69%** with *Accent capitals* off,
-**99.07%** on (default), Accenteur 99.19% (was 99.12% / 99.19%). Names lexicon
+**99.34%** on (default), Accenteur 99.19% (was 99.12%). Names lexicon
 (`StressNames.ts`, BrRoman/vulgate MIT), compounds stressed whole, capital-initial
 option, Roman numerals, page shows the engine's aligned text (M-032, M-036 fixed).
-Green: engine jest 81/81, parity EXACT, site e2e macronizer 5/5 + editing/popup 16/16
+Green: engine jest 83/83, parity EXACT, site e2e macronizer 5/5 + editing/popup 16/16
 + exports 2/2. Results: `_sessions/2026-10-11-prayer-test/FINDINGS.md` ("Fixes and re-measure").
 
 ## Open threads
@@ -16,9 +16,9 @@ Green: engine jest 81/81, parity EXACT, site e2e macronizer 5/5 + editing/popup 
   wait for CodeRabbit AND Pullfrog, then merge engine first, then site; deploy with
   `gh workflow run jekyll-gh-pages.yml --ref main`; verify live.
 - **User decision (M-038):** default of *Accent capitals* — ticked = documented
-  convention (99.07%), unticked = the books' (99.69%).
+  convention (99.34%), unticked = the books' (99.69%).
 - Latin SE 27176, answer 27340: moderator cmw's "2-3% difference" comment is still
-  unanswered. Honest framing: on par on accent position (now ours 99.07-99.69 vs
+  unanswered. Honest framing: on par on accent position (now ours 99.34-99.69 vs
   Accenteur 99.19), ours stronger on ambiguous/unknown words. User posts it.
 - M-037: what is left (187 real misses) is reading choice and wordlist data — no rule.
 - M-034 `filterAccents`, M-035; ISSUES H-002, H-003, M-023m still need owner decisions.

@@ -257,8 +257,18 @@ function chooseNucleus(accented, enclitic, capitalized = false) {
     // Ráphael, Sínai). Not with an enclitic: Ierusalemque is a Latin word again.
     if (capitalized && !enclitic) {
         const named = STRESS_NAMES[nameKey(expanded)];
-        if (named !== undefined)
-            return named;
+        if (named !== undefined) {
+            // >= 0: the row carries its acute (Michael has ae but three syllables).
+            // -1: a bare row that starts with a consonantal I (Iacob, Iudas) — two
+            // syllables, no accent. <= -2: any other bare row, -(index + 2) of the
+            // capital first vowel; with fewer than 3 syllables by OUR count (Israel:
+            // the diphthong ae) rule 1 applies, as before the lexicon.
+            if (named >= 0)
+                return named;
+            if (named === -1 || syllabify(expanded).length < 3)
+                return null;
+            return -named - 2;
+        }
     }
     // Marks are needed by syllabify itself: a u after g marked in the reading is
     // the word's own vowel (ar-gú-o, argu^a_s), not the glide.

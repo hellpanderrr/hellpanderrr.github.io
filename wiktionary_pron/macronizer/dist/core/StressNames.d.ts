@@ -3,8 +3,9 @@
  * (BrRoman/vulgate, MIT — data/NOTICE.md). Do not edit by hand.
  *
  * Vulgate proper names (3+ syllables) -> nucleus start of the accented
- * syllable, in the lowercase, ligature-expanded, v->u / j->i spelling that
- * Stress.nameKey() produces. 3178 names; 26 spelled two ways with
+ * syllable (>= 0), -1 for "no accent", <= -2 for a bare row (-(index + 2) of
+ * the capital first vowel), in the lowercase, ligature-expanded, v->u / j->i
+ * spelling that Stress.nameKey() produces. 3178 names; 26 spelled two ways with
  * different accents were left out.
  */
 export declare const STRESS_NAMES: Readonly<Record<string, number>>;

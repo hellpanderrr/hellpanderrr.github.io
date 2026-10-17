@@ -187,20 +187,26 @@ Token-by-token comparison with the pre-fix run: `before-after.py`.
 | | correct | capital | inconsistent | real |
 |---|---:|---:|---:|---:|
 | before (2026-10-12) | 99.12% | 264 | 33 | 335 |
-| after, *Accent capitals* **on** (default) | 99.07% | 461 | 39 | 186 |
+| after, *Accent capitals* **on** (default) | **99.34%** | 263 | 39 | 186 |
 | after, *Accent capitals* **off** (books' convention) | **99.69%** | 0 | 39 | 187 |
 | Accenteur 91823fe | 99.19% | 0 | 33 | 441 |
 
-- *Off* beats the books by 413 tokens (113 words) better than before and 3
-  worse: `Ángelum` (one of the books' two capital exceptions) and two names where
-  the Collatinus-made list disagrees with the books (`Mádian`, `Cáipham`).
-- *On* is slightly below the old figure because the name lexicon's bare rows
-  (Israel, Aaron, Abraham …) now get the accent on the capital first vowel,
-  which the books leave out: it scores as `capital`. The default is a decision
-  (ISSUES M-038).
+- *On* vs before: 150 tokens (39 words) better, 2 worse. *Off* vs before: 413
+  tokens (113 words) better, 3 worse. Two are names where the Collatinus-made
+  list disagrees with the books (`Mádian`, `Cáipham`); the third, `Ángelum`,
+  is one of the books' two capital exceptions, lost to the option
+  (`after/before-after-capitals-{on,off}.txt`).
+- **A first build scored *on* at 99.07%, below the old 99.12%.** The
+  before/after diff showed why: 190 tokens `Israel/Iacob/Ioseph/Iuda → Ísrael/Íacob/…`.
+  The name list marks a name with no acute when the accent is on the capital
+  first letter, but 123 of its 379 bare rows begin with a consonantal *I*
+  (`Iacob`, `Iudas`, `Iesse`: two syllables, no accent) and `Israel` is two
+  syllables to the engine (the diphthong *ae*). Fixed in the generator
+  (bare I+vowel rows store "no accent") and with a three-syllable guard on
+  bare rows; unit-tested.
 - The 187 remaining real misses are the reading-choice and wordlist-data
   classes (ISSUES M-037). `after/errors.md` lists every one.
-- The "inconsistent" 33 → 39 is the scorer's majority vote shifting with the
+- "inconsistent" 33 → 39 is the scorer's majority vote shifting with the
   larger set of names; both numbers are the books contradicting themselves.
 
 **Hand-verified vs not.** Hand-checked: the compound splits (5 words), the
@@ -211,5 +217,5 @@ caveats (in-sample Ordo, 9% duplicated lines, CI by file) still apply to the
 absolute numbers. Wording to use: "accent-position accuracy on a
 Solesmes/Vatican prose subset, ae/oe respelling ignored".
 
-Files: `after/corpus-analysis-capitals-{on,off}.txt`, `after/before-after.txt`,
+Files: `after/corpus-analysis-capitals-{on,off}.txt`, `after/before-after-capitals-{on,off}.txt`,
 `after/errors.{md,csv}`, `after/divergences.{md,csv}` (capitals off).

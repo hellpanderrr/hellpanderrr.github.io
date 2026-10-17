@@ -1660,13 +1660,14 @@ tokens); see `_sessions/2026-10-11-prayer-test/FINDINGS.md`.
 **Status: OPEN** (the remainder is hard or contradictory, not unexamined). Full-corpus
 re-run on the same 73,755 tokens with the unchanged scorer
 (`_sessions/2026-10-11-prayer-test/FINDINGS.md`, "Fixes and re-measure"):
-page output matches the books at **99.69%** with *Accent capitals* off (was
-99.12%), **99.07%** with it on (the default); Accenteur 91823fe 99.19%.
+page output matches the books at **99.69%** with *Accent capitals* off and
+**99.34%** with it on (the default); was 99.12%; Accenteur 91823fe 99.19%.
 Fixed generally: capital-first-letter option, Vulgate proper-name lexicon
 (`StressNames.ts`, 3,178 names, BrRoman/vulgate MIT), compounds stressed as
 one word, Roman numerals, page shows the engine's text. 413 tokens
-(113 words) improved, 3 got worse (`Ángelum` under the option, and two names
-where the lexicon disagrees with the books: `Mádian`, `Cáipham`).
+(113 words) improved with the option off (150 with it on); 2 got worse with it
+on, both names where the lexicon disagrees with the books (`Mádian`,
+`Cáipham`), and a third with it off (`Ángelum`, a capital exception).
 What remains (187 real + 39 books-contradict-themselves): the tagger/wordlist
 chooses the wrong one of two readings (`agámus`, `érue`, `decóra`, `audiéritis`,
 `irascéris`, `Convértere`, `pervénit`), wordlist length data that the books do
@@ -1677,8 +1678,8 @@ overrides would be tuning on the test set and were not added.
 ## M-038 — Default of the *Accent capitals* option (2026-10-17)
 **Status: NEEDS-DECISION.** The page writes the acute on a capital first letter
 by default (`Ángelus`), as the help page has always said; the Solesmes/Vatican
-books leave it off (`Angelus`). Ticked: 99.07% match with the books; unticked:
-99.69%. The engine option `accentCapitals` defaults to true for API
+books leave it off (`Angelus`). Ticked: 99.34% match with the books; unticked:
+99.69% (the 263 tokens in between are exactly the capital-first-letter ones). The engine option `accentCapitals` defaults to true for API
 compatibility; flipping the *page* default is one attribute (`checked` on
 `#accentcap`) plus the e2e and the help sentence. The user's call.
 
