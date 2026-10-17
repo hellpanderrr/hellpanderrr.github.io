@@ -20,6 +20,7 @@ import sys
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+DEST = os.environ.get('TABLES_DIR', HERE)   # where the .md/.csv go (default: next to this script)
 spec = importlib.util.spec_from_file_location('ca', os.path.join(HERE, 'corpus-analyze.py'))
 ca = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ca)  # loads the records from OUT_DIR (argv[1] or default)
@@ -66,8 +67,8 @@ def write(name, title, intro, grouped, cols):
                  f"{liv} {MARK[judge(r, 'livF')]}"] + extra + [secs]
         md.append('| ' + ' | '.join(cells) + ' |')
         rows_csv.append(cells)
-    open(os.path.join(HERE, name + '.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(md) + '\n')
-    with open(os.path.join(HERE, name + '.csv'), 'w', encoding='utf-8-sig', newline='') as f:
+    open(os.path.join(DEST, name + '.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(md) + '\n')
+    with open(os.path.join(DEST, name + '.csv'), 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.writer(f)
         w.writerow(['count', 'corpus', 'ours', 'accenteur_91823fe', 'accenteur_live'] + [c.lower() for c in cols] + ['sections'])
         w.writerows(rows_csv)

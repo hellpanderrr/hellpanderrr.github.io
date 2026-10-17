@@ -31,6 +31,15 @@
  * The syllabifier here is deliberately separate from the verse one in
  * Scansion.segmentAccented, which strips h and expands x/z/qu for the meter.
  */
+export interface StressOptions {
+    /**
+     * Write the acute on a capital first letter (Ángelus, Ómnia). Default true.
+     * The Solesmes and Vatican books leave a capital initial unmarked (Angelus,
+     * Omnia): pass false to match them. Only the capital FIRST LETTER is
+     * affected — Dóminus, Míchael keep their accent.
+     */
+    accentCapitals?: boolean;
+}
 /**
  * Place the stress accent on `plain`, given the accented (underscore-marked)
  * reading the macronizer chose.
@@ -42,5 +51,12 @@
  * Returns `plain` unchanged when the word carries no written accent or when
  * the mapping fails — never a wrong accent.
  */
-export declare function applyStress(plain: string, accented: string, enclitic?: boolean): string;
+export declare function applyStress(plain: string, accented: string, enclitic?: boolean, options?: StressOptions): string;
+/**
+ * Stress a compound the tokenizer split into two words (verum|tamen,
+ * semet|ipsum, huius|modi) as the ONE word the accent rules see, and hand each
+ * half its part of the result. The acute can land in either half
+ * (Verúm|tamen, semet|ípsum). Each half is returned in its displayed form.
+ */
+export declare function applyStressCompound(headPlain: string, headAccented: string, tailPlain: string, tailAccented: string, options?: StressOptions): [string, string];
 //# sourceMappingURL=Stress.d.ts.map

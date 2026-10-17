@@ -19,6 +19,9 @@ export interface MacronizeOptions {
     performitoj?: boolean;
     scan?: string;
     accent?: boolean;
+    /** With `accent`: write the acute on a capital first letter (Ángelus). Default true;
+     *  false follows the Solesmes/Vatican books (Angelus). */
+    accentCapitals?: boolean;
 }
 export interface Statistics {
     totalWords: number;

@@ -156,9 +156,10 @@ export class Macronizer {
         const performitoj = options.performitoj === true; // default false
         const scanOption = options.scan || 'prose'; // default: no scansion
         const accent = options.accent === true; // default false
+        const accentCapitals = options.accentCapitals !== false; // default true
         // Check cache (hashing the text avoids multi-kilobyte cache keys)
         const textHash = hashFnv32(text);
-        const cacheKey = `${textHash}|m=${doMacronize}|a=${alsomaius}|v=${performutov}|j=${performitoj}|s=${scanOption}|ac=${accent}`;
+        const cacheKey = `${textHash}|m=${doMacronize}|a=${alsomaius}|v=${performutov}|j=${performitoj}|s=${scanOption}|ac=${accent}|cap=${accentCapitals}`;
         if (this.cache.has(cacheKey)) {
             return this.cache.get(cacheKey);
         }
@@ -225,7 +226,7 @@ export class Macronizer {
             }
         }
         // Step 5: Macronize (DP alignment with alsomaius) + optional stress accents
-        tokenization.macronize(doMacronize, alsomaius, performutov, performitoj, accent);
+        tokenization.macronize(doMacronize, alsomaius, performutov, performitoj, accent, { accentCapitals });
         // Final tokens
         const macronizedTokens = tokenization.tokens;
         // Step 6: Reconstruct text

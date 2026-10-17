@@ -1,0 +1,60 @@
+"""Token-by-token comparison of two corpus runs (before / after a change), same
+scoring key as corpus-analyze.py (acute positions in ligature-expanded
+coordinates). Lists the words that got worse and better, so a fix is judged by
+what it broke as well as what it mended.
+
+Usage: python -I before-after.py BEFORE_DIR AFTER_DIR
+"""
+import glob
+import json
+import os
+import re
+import sys
+import unicodedata as U
+from collections import Counter
+
+sys.stdout.reconfigure(encoding='utf-8')
+ACUTE, LIG = '\u0301', ('\u00e6', '\u0153')
+ROMAN = re.compile(r'^(?=[MDCLXVI])M*(C[MD]|D?C{0,3})(X[CL]|L?X{0,3})(I[XV]|V?I{0,3})$')
+
+
+def idx(s):
+    out, i, last = [], 0, None
+    for ch in U.normalize('NFD', (s or '').lower()):
+        if U.combining(ch):
+            if ch == ACUTE and last is not None:
+                out.append(last)
+            continue
+        last = i
+        i += 2 if ch in LIG else 1
+    return tuple(out)
+
+
+before_dir, after_dir = sys.argv[1], sys.argv[2]
+worse, better = Counter(), Counter()
+example = {}
+total = 0
+for f in sorted(glob.glob(os.path.join(before_dir, '*.json'))):
+    a = json.load(open(f, encoding='utf-8'))
+    b = json.load(open(os.path.join(after_dir, os.path.basename(f)), encoding='utf-8'))
+    assert len(a['records']) == len(b['records']), f
+    for ra, rb in zip(a['records'], b['records']):
+        g = ra['gold']
+        assert g == rb['gold']
+        if g in {'V', 'R', 'N'} or ROMAN.match(g):
+            continue
+        total += 1
+        ok_a, ok_b = idx(ra['ours']) == idx(g), idx(rb['ours']) == idx(g)
+        if ok_a and not ok_b:
+            worse[g] += 1
+            example[g] = (ra['ours'], rb['ours'])
+        elif ok_b and not ok_a:
+            better[g] += 1
+            example[g] = (ra['ours'], rb['ours'])
+print(f'tokens {total}: got worse {sum(worse.values())} ({len(worse)} words), got better {sum(better.values())} ({len(better)} words)')
+print('\nGOT WORSE (gold: before -> after)')
+for w, n in worse.most_common(60):
+    print(f'  {n:4d}  {w}: {example[w][0]} -> {example[w][1]}')
+print('\nGOT BETTER, top 25')
+for w, n in better.most_common(25):
+    print(f'  {n:4d}  {w}: {example[w][0]} -> {example[w][1]}')

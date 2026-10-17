@@ -4,7 +4,7 @@ Findings that outlived the session in which they were discovered. IDs are
 stable and never renumbered; fixed rows stay, with `Status: FIXED` and the
 evidence that closed them.
 
-Totals (machine-counted from `**Status:**` lines, 2026-10-12): 10 open, 1 needs-decision, 42 fixed, 1 partial; 55 entries, some of which mark status only in their heading.
+Totals (machine-counted from `**Status:**` lines, 2026-10-17): 9 open, 2 needs-decision, 44 fixed, 1 partial; 57 entries, some of which mark status only in their heading.
 
 ---
 
@@ -1578,7 +1578,10 @@ Missae prayers: `effuget→effugo`, `irradiet→irradio`, `redimente→redimo`,
 - Measured on the local page: wrong-word tokens 12 → 0, strict 99.14% → 99.49%.
 
 ## M-032 — The page writes æ/œ back as ae/oe (2026-10-11)
-**Status: OPEN.** Pre-existing display issue, both modes. 176 of 192 gold
+**Status: FIXED** (2026-10-17: the page now displays the engine's own aligned text —
+`displayForm()` in `macronizer.html` calls `alignMacronized`, the call
+`Tokenization.macronizeToken` makes — so the typed letters survive: æ/œ, case,
+Basan, XXXVIII; engine `c828181`/`d39452f`; e2e `stress accents`). Was: pre-existing display issue, both modes. 176 of 192 gold
 tokens spelled with a ligature come back expanded (`vitæ→vitae`,
 `prǽmiis→práemiis`, `cælórum→caelórum`). The page renders from the wordlist
 candidate (`candidateToDisplay`), and `applyOrtho` mirrors the user's i/j and
@@ -1638,7 +1641,9 @@ closed the tab mid-persist. Fix if ever needed: clear `extra` in the `!meta`
 branch of `isPopulated()`.
 
 ## M-036 — Roman numerals get a stress accent; the page lowercases all-caps words (2026-10-12)
-**Status: OPEN.** Found in the full-corpus test (the user spotted
+**Status: FIXED** (2026-10-17: engine skips well-formed capital Roman numerals,
+`Stress.ts` `ROMAN_NUMERAL`, unit tests; page shows the engine's aligned text, so
+an all-caps word keeps its case; e2e `stress accents`). Found in the full-corpus test (the user spotted
 `XXXVIII → Xxxviíi` in the Regula's chapter numbers). Two defects:
 - **Engine:** Roman numerals are stressed as Latin words — `III → ÍII`,
   `VIII → VÍII`, `XIII → XÍII` (stressedText). Accenteur leaves them bare.
@@ -1650,3 +1655,30 @@ branch of `isPopulated()`.
   re-renders from the wordlist candidate instead of the engine's aligned text).
 The accent test now excludes numerals and the `V.`/`R.`/`N.` markers (206
 tokens); see `_sessions/2026-10-11-prayer-test/FINDINGS.md`.
+
+## M-037 — Stress accent: what is left after the four general fixes (2026-10-17)
+**Status: OPEN** (the remainder is hard or contradictory, not unexamined). Full-corpus
+re-run on the same 73,755 tokens with the unchanged scorer
+(`_sessions/2026-10-11-prayer-test/FINDINGS.md`, "Fixes and re-measure"):
+page output matches the books at **99.69%** with *Accent capitals* off (was
+99.12%), **99.07%** with it on (the default); Accenteur 91823fe 99.19%.
+Fixed generally: capital-first-letter option, Vulgate proper-name lexicon
+(`StressNames.ts`, 3,178 names, BrRoman/vulgate MIT), compounds stressed as
+one word, Roman numerals, page shows the engine's text. 413 tokens
+(113 words) improved, 3 got worse (`Ángelum` under the option, and two names
+where the lexicon disagrees with the books: `Mádian`, `Cáipham`).
+What remains (187 real + 39 books-contradict-themselves): the tagger/wordlist
+chooses the wrong one of two readings (`agámus`, `érue`, `decóra`, `audiéritis`,
+`irascéris`, `Convértere`, `pervénit`), wordlist length data that the books do
+not follow (`circúmdabunt`, `solíus`), names outside the Vulgate list
+(`Martínus`, `Meríba`), and `útraque`. None is fixable by rule; per-word
+overrides would be tuning on the test set and were not added.
+
+## M-038 — Default of the *Accent capitals* option (2026-10-17)
+**Status: NEEDS-DECISION.** The page writes the acute on a capital first letter
+by default (`Ángelus`), as the help page has always said; the Solesmes/Vatican
+books leave it off (`Angelus`). Ticked: 99.07% match with the books; unticked:
+99.69%. The engine option `accentCapitals` defaults to true for API
+compatibility; flipping the *page* default is one attribute (`checked` on
+`#accentcap`) plus the e2e and the help sentence. The user's call.
+

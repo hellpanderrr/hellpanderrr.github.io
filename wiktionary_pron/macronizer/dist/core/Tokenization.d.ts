@@ -9,6 +9,7 @@ import { LemmaEngine } from '../analysis/LemmaEngine';
 import { EndingPatternEngine } from '../analysis/EndingPatternEngine';
 import { WordlistEngine } from '../analysis/WordlistEngine';
 import { MeterAutomaton } from './Scansion';
+import { type StressOptions } from './Stress';
 export interface TokenizationOptions {
     preserveWhitespace?: boolean;
 }
@@ -86,7 +87,7 @@ export declare class Tokenization {
     /**
      * Apply macronization to all tokens
      */
-    macronize(domacronize: boolean, alsomaius: boolean, performutov: boolean, performitoj: boolean, accent?: boolean): void;
+    macronize(domacronize: boolean, alsomaius: boolean, performutov: boolean, performitoj: boolean, accent?: boolean, stressOptions?: StressOptions): void;
     /**
      * Macronize single token
      * Ported from latin_macronizer/tokenization.py (macronize method)

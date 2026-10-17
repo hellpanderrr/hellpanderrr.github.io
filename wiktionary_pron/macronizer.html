@@ -444,6 +444,10 @@
                         <input type="checkbox" id="accent">
                         <span>Stress accents (<i>sanctificétur</i>)</span>
                     </label>
+                    <label class="option-group" for="accentcap" title="Solesmes and Vatican books leave a capital first letter unmarked (Angelus); untick to match them">
+                        <input type="checkbox" id="accentcap" checked>
+                        <span>Accent capitals (<i>Ángelus</i>)</span>
+                    </label>
                     <label class="option-group" for="alsomaius">
                         <input type="checkbox" id="alsomaius">
                         <span>Also mark <i>māius</i> etc.</span>
@@ -705,9 +709,11 @@
 <script type="module">
     import { MacronizerAPI } from './macronizer/dist/api/MacronizerAPI.js';
     import { decodeLdtTagToFeatures, underscoreToUnicode } from './macronizer/dist/utils/latin.js';
-    import { applyStress } from './macronizer/dist/core/Stress.js';
+    import { applyStress, applyStressCompound } from './macronizer/dist/core/Stress.js';
+    import { alignMacronized } from './macronizer/dist/core/alignMacronized.js';
     // Reading-cycle entries are (re)stressed client-side from the same engine code.
     window.__applyStress = applyStress;
+    window.__applyStressCompound = applyStressCompound;
 
     // Orthography options of the last run — wordlist forms use classical j/v and
     // must be converted back to i/u unless the user enabled those conversions
@@ -734,20 +740,51 @@
     };
     const demacron = (text) => text.replace(/[ōāūīēȳŌĀŪĪĒȲ]/g, m => demacronMap[m]);
 
+    /** Options for applyStress, read from the page — the engine's own option. */
+    function stressOptions() {
+        return { accentCapitals: document.getElementById('accentcap').checked };
+    }
+
+    /**
+     * The displayed form of ONE reading, produced by the engine's own aligner
+     * (the same call Tokenization.macronizeToken makes): the letters the user
+     * typed are kept — case, æ/œ, an all-caps numeral, a final n the wordlist
+     * form lacks — and only the vowel lengths (and the u→v / i→j conversions the
+     * user asked for) are taken from the reading.
+     */
+    function displayForm(text, accentedForm) {
+        const cleaned = accentedForm.split('_^').join('').split('^').join('');
+        if (!cleaned) return text;
+        const aligned = alignMacronized(text, cleaned, {
+            domacronize: document.getElementById('macronize').checked,
+            alsomaius: document.getElementById('alsomaius').checked,
+            performutov: lastOrtho.utov,
+            performitoj: lastOrtho.itoj
+        });
+        return underscoreToUnicode(aligned === null ? cleaned : aligned);
+    }
+
     /**
      * THE renderer for one word under the current options — used by the initial
      * render, the reading-cycle list and the popup chips, so they can never
-     * disagree. Mirrors the engine exactly: base is the candidate with macrons
-     * (or the user's spelling with them stripped when "Mark long vowels" is off),
-     * and in stress mode the engine's own applyStress supplies the acute.
+     * disagree. Mirrors the engine exactly: displayForm() is the engine's
+     * aligned text, and in stress mode the engine's own applyStress supplies the
+     * acute. `partner` is the other half of a split compound (verum|tamen): the
+     * two are stressed as one word, then each keeps its part.
      */
-    function renderWord(text, accentedForm, encliticText, encliticForm) {
-        let shown = matchCase(text, candidateToDisplay(accentedForm, text));
-        if (!document.getElementById('macronize').checked) shown = demacron(shown);
+    function renderWord(text, accentedForm, encliticText, encliticForm, partner) {
+        let shown = displayForm(text, accentedForm);
         if (document.getElementById('accent').checked && window.__applyStress) {
             const encl = encliticText || '';
+            if (partner && !encl) {
+                const partnerShown = displayForm(partner.text, partner.form);
+                const [head, tail] = partner.role === 'tail'
+                    ? window.__applyStressCompound(partnerShown, partner.form, shown, accentedForm, stressOptions())
+                    : window.__applyStressCompound(shown, accentedForm, partnerShown, partner.form, stressOptions());
+                return partner.role === 'tail' ? tail : head;
+            }
             const accentedCombined = accentedForm + (encliticForm || encl);
-            const stressed = window.__applyStress(shown + encl, accentedCombined, !!encl);
+            const stressed = window.__applyStress(shown + encl, accentedCombined, !!encl, stressOptions());
             shown = encl && stressed.endsWith(encl)
                 ? stressed.slice(0, stressed.length - encl.length)
                 : stressed;
@@ -996,7 +1033,8 @@
             scan: document.getElementById('scan').value,
             performutov: document.getElementById('utov').checked,
             performitoj: document.getElementById('itoj').checked,
-            accent: document.getElementById('accent').checked
+            accent: document.getElementById('accent').checked,
+            accentCapitals: document.getElementById('accentcap').checked
         };
 
         const btn = document.getElementById('macronize_btn');
@@ -1098,6 +1136,10 @@
     function matchCase(original, candidate) {
         if (!original || !candidate) return candidate;
         const first = original[0];
+        // An all-caps word (XXXVIII, a numeral) stays all caps
+        if (original.length > 1 && original === original.toUpperCase() && original !== original.toLowerCase()) {
+            return candidate.toUpperCase();
+        }
         const isUpper = first === first.toUpperCase() && first !== first.toLowerCase();
         return isUpper
             ? candidate[0].toUpperCase() + candidate.slice(1)
@@ -1152,7 +1194,7 @@
                     ? popupForm
                     : demacron(popupForm);
                 if (document.getElementById('accent').checked && window.__applyStress) {
-                    shown = window.__applyStress(shown + (encliticText || ''), c + (encliticText || ''), !!encliticText);
+                    shown = window.__applyStress(shown + (encliticText || ''), c + (encliticText || ''), !!encliticText, stressOptions());
                 } else {
                     shown = shown + (encliticText || '');
                 }
@@ -1167,7 +1209,7 @@
                     // data-plain is what a row click writes into the text: the reading
                     // under the CURRENT options (macrons + acute), via the shared renderer.
                     // (buildPopupHtml's encliticText IS the enclitic's wordlist form: -que/-ne/-ve carry no marks)
-                    plain: renderWord(token.text, c, encliticText, encliticText),
+                    plain: renderWord(token.text, c, encliticText, encliticText, token.__partner),
                     lemma: src && src.lemma ? src.lemma : null,
                     tag: src && src.tag ? src.tag : null
                 });
@@ -1644,7 +1686,14 @@
                 const encliticForm = encliticToken && encliticToken.accented
                     ? encliticToken.accented[0]
                     : (encliticToken ? (encliticToken.text || '') : null);
-                const renderFor = (c) => renderWord(token.text, c, encliticText, encliticForm);
+                // Half of a split compound (verum|tamen): stressed with its other half
+                const partnerToken = token.compound === 'head' ? lineTokens[ti + 1]
+                                   : token.compound === 'tail' ? lineTokens[ti - 1] : null;
+                token.__partner = partnerToken && partnerToken.compound && partnerToken.compound !== token.compound
+                    ? { role: token.compound, text: partnerToken.text,
+                        form: (partnerToken.accented && partnerToken.accented[0]) || partnerToken.text }
+                    : null;
+                const renderFor = (c) => renderWord(token.text, c, encliticText, encliticForm, token.__partner);
 
                 const displayText = renderFor((token.accented && token.accented[0]) || token.text);
                 const span = document.createElement('span');
@@ -2307,7 +2356,7 @@
     // --- Persist form state across reloads ---
 
     const FORM_KEY = 'macronizer_form';
-    const CHECKBOXES = ['macronize', 'accent', 'alsomaius', 'utov', 'itoj'];
+    const CHECKBOXES = ['macronize', 'accent', 'accentcap', 'alsomaius', 'utov', 'itoj'];
 
     function saveForm() {
         const state = { text: document.getElementById('text_to_macronize').value, scan: document.getElementById('scan').value };

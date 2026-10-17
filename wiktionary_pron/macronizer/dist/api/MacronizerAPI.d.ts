@@ -23,6 +23,7 @@ export interface ApiToken {
     accentedSources?: AccentedSource[];
     hasenclitic?: boolean;
     isenclitic?: boolean;
+    compound?: 'head' | 'tail';
     startssentence?: boolean;
 }
 /** Return type of MacronizerAPI.process() */

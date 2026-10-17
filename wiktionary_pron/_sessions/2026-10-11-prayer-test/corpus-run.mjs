@@ -13,7 +13,8 @@
 //
 // Run from wiktionary_pron/ (Playwright resolves there):
 //   node _sessions/2026-10-11-prayer-test/corpus-run.mjs
-// Env: CORPUS (corpus root), ACC_DIR (accenteur copies), OUT_DIR, PRAYER_URL.
+// Env: CORPUS (corpus root), ACC_DIR (accenteur copies), OUT_DIR, PRAYER_URL,
+// ACCENT_CAPITALS (0 = leave a capital first letter unmarked).
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -121,10 +122,14 @@ const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const page = await browser.newPage();
 await page.goto(URL);
 await page.waitForSelector('#macronize_btn:not([disabled])', { timeout: 300_000 });
-await page.evaluate(() => {
+// ACCENT_CAPITALS=0 leaves a capital first letter unmarked (the books' convention)
+const ACCENT_CAPITALS = process.env.ACCENT_CAPITALS !== '0';
+await page.evaluate((accentCapitals) => {
   document.getElementById('macronize').checked = false;
   document.getElementById('accent').checked = true;
-});
+  const cap = document.getElementById('accentcap');   // absent on older deployments
+  if (cap) cap.checked = accentCapitals;
+}, ACCENT_CAPITALS);
 console.log(`target ${URL} | ${files.length} files`);
 
 const t0 = Date.now();
