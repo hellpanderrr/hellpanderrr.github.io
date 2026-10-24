@@ -1673,7 +1673,10 @@ chooses the wrong one of two readings (`agámus`, `érue`, `decóra`, `audiérit
 `irascéris`, `Convértere`, `pervénit`), wordlist length data that the books do
 not follow (`circúmdabunt`, `solíus`), names outside the Vulgate list
 (`Martínus`, `Meríba`), and `útraque`. None is fixable by rule; per-word
-overrides would be tuning on the test set and were not added.
+overrides would be tuning on the test set and were not added. Measured 2026-10-24: a corpus-mined exceptions list tested
+leave-one-section-out gains +19 tokens (0.026 points) at best, since the misses
+are words that occur once or twice (FINDINGS, "Would a corpus-mined exceptions
+list generalize?").
 
 ## M-038 — Default of the *Accent capitals* option (2026-10-17)
 **Status: NEEDS-DECISION.** The page writes the acute on a capital first letter

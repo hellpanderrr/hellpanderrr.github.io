@@ -219,3 +219,30 @@ Solesmes/Vatican prose subset, ae/oe respelling ignored".
 
 Files: `after/corpus-analysis-capitals-{on,off}.txt`, `after/before-after-capitals-{on,off}.txt`,
 `after/errors.{md,csv}`, `after/divergences.{md,csv}` (capitals off).
+
+## Would a corpus-mined exceptions list generalize? (2026-10-24)
+
+**Question.** Can more exceptions (word -> accent) be collected from the corpus
+to fix the remaining misses? **Method.** `mine-exceptions.py`: leave-one-section-out
+over the 7 sections (antiphons, missal/ordo, missal/prefaces, psalms/special,
+responsories, Regula, Rogationes) — mine from six, score on the seventh, so a
+text duplicated across files stays on one side. Mining rule: the books give the
+same accent in >= 90% of the word's train occurrences and we missed it
+>= `min_miss` times. An exception also overrides tokens we had right; those
+count as losses. Run on the capitals-off run (`corpus-run-v3-off`).
+
+| min misses in train | exceptions per fold | held-out fixed | broken | net |
+|---:|---:|---:|---:|---:|
+| 1 | 117 | 22 | 3 | **+19 (+0.026 points)** |
+| 2 | 24 | 4 | 0 | +4 (+0.005) |
+| 3 | 11 | 1 | 0 | +1 (+0.001) |
+
+**Result.** Almost none. The remaining misses are words that occur once or twice
+in the whole corpus (the 187 real misses are 142 distinct words), so an
+exception mined from other books almost never meets the word again. The same
+list scored on its own corpus would look like +100 tokens — the gap is
+exactly the overfit the split exists to expose. Not added to the engine.
+Full-corpus candidates at min 2: 29 words (not committed).
+**What would help instead:** rules for families (e.g. *circum-* + *do*, whose
+wordlist length data the books do not follow), or a bigger/different accented
+text so the held-out words are not rare; neither is a word list.
