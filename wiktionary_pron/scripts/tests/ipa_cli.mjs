@@ -13,7 +13,7 @@ const { get_ipa_no_cache } = await import("../utils.js");
 const CODES = {
   Latin: "la", German: "de", Portuguese: "pt", Spanish: "es", French: "fr", Russian: "ru",
   Belorussian: "be", Polish: "pl", Bulgarian: "bg", Ukrainian: "uk", Lithuanian: "lt",
-  Czech: "cs", Armenian: "hy", Greek: "grc", Icelandic: "is", Mongolian: "mn", Irish: "ga",
+  Czech: "cs", Armenian: "hy", Greek: "grc", Icelandic: "is", Mongolian: "mn", Irish: "ga", Turkish: "tr",
 };
 
 async function loadLanguage(code) {

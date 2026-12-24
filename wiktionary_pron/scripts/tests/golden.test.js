@@ -24,6 +24,7 @@ const LANG_CODES = {
   Ukrainian: "uk",
   Portuguese: "pt",
   Irish: "ga",
+  Turkish: "tr",
 };
 
 let get_ipa_no_cache;

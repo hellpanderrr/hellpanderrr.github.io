@@ -47,6 +47,16 @@ test.describe("IPA transcriber", () => {
     );
   });
 
+  test("Turkish: transcribes a word (no lexicon needed)", async ({ page }) => {
+    await page.goto(APP);
+    await selectLanguage(page, "Turkish");
+    await transcribe(page, "kitap");
+    // Known-good value, same engine as the Node test suite
+    await expect(page.locator("#result .ipa").first()).toContainText(
+      "ciˈtap",
+    );
+  });
+
   test("Irish: transcribes all three dialects", async ({ page }) => {
     await page.goto(APP);
     await selectLanguage(page, "Irish");

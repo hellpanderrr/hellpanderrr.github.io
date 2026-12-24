@@ -191,6 +191,44 @@
       "value": "ʊs"
     }
   ],
+  "Turkish": [
+    {
+      "text": "kitap",
+      "args": "Turkish;Default;Phonemic",
+      "status": "success",
+      "value": "ciˈtap"
+    },
+    {
+      "text": "ev",
+      "args": "Turkish;Default;Phonemic",
+      "status": "success",
+      "value": "ˈev"
+    },
+    {
+      "text": "güzel",
+      "args": "Turkish;Default;Phonemic",
+      "status": "success",
+      "value": "ɟyˈzel"
+    },
+    {
+      "text": "dağ",
+      "args": "Turkish;Default;Phonemic",
+      "status": "success",
+      "value": "ˈdaː"
+    },
+    {
+      "text": "kâr",
+      "args": "Turkish;Default;Phonemic",
+      "status": "success",
+      "value": "ˈcaɾ"
+    },
+    {
+      "text": "Işık",
+      "args": "Turkish;Default;Phonemic",
+      "status": "success",
+      "value": "ɯˈʃɯk"
+    }
+  ],
   "Armenian": [
     {
       "text": "բարեւ",

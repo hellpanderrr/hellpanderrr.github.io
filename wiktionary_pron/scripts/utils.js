@@ -429,7 +429,7 @@ const ipaHandlers = {
 
   // --- Group 2: Direct Generation for Phonemic form (No Lexicon) ---
   ...Object.fromEntries(
-    ["Belorussian", "Bulgarian", "Polish", "Mongolian"].map((lang) => [
+    ["Belorussian", "Bulgarian", "Polish", "Mongolian", "Turkish"].map((lang) => [
       lang,
       ({ cleanText, langForm }) => {
         if (langForm !== "Phonemic") return null;
@@ -438,6 +438,7 @@ const ipaHandlers = {
           Bulgarian: () => window.bg_ipa.toIPA(cleanText),
           Polish: () => window.pl_ipa.convert_to_IPA(cleanText),
           Mongolian: () => window.mn_ipa.to_IPA(cleanText),
+          Turkish: () => window.tr_ipa.toIPA(cleanText),
         };
         return generators[lang]();
       },
