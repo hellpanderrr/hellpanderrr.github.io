@@ -9,7 +9,10 @@
 // the duplicate Regula "with dates" and the duplicate various/Gloria.
 //
 // Resumable: one JSON record file per corpus file under OUT_DIR; finished
-// files are skipped on restart.
+// files are skipped on restart. The first line of each record file stores
+// the ACCENT_CAPITALS setting it was produced with; a rerun with the other
+// setting refuses to reuse (or mix) those records — use a different OUT_DIR
+// (or delete the files) for the other setting.
 //
 // Run from wiktionary_pron/ (Playwright resolves there):
 //   node _sessions/2026-10-11-prayer-test/corpus-run.mjs
@@ -137,7 +140,17 @@ let doneTok = 0;
 for (const [fi, file] of files.entries()) {
   const rel = path.relative(CORPUS, file).replace(/\\/g, '/');
   const out = path.join(OUT_DIR, rel.replace(/[\\/]/g, '__') + '.json');
-  if (fs.existsSync(out)) continue;
+  if (fs.existsSync(out)) {
+    // Refuse to reuse records produced under the other capitals setting:
+    // silently keeping them would mix two configurations in one OUT_DIR.
+    const prev = JSON.parse(fs.readFileSync(out, 'utf8'));
+    if (prev.accentCapitals !== ACCENT_CAPITALS) {
+      console.error(`OUT_DIR ${OUT_DIR} holds capitals=${prev.accentCapitals} records; ` +
+        `this run is capitals=${ACCENT_CAPITALS}. Use a different OUT_DIR or delete the records.`);
+      process.exit(1);
+    }
+    continue;
+  }
   // Keep only lines with at least one word, so each input line is one row.
   const lines = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split('\n').filter((l) => HAS_WORD.test(l));
   const records = []; let mismatched = 0;
@@ -155,7 +168,7 @@ for (const [fi, file] of files.entries()) {
       }
     });
   }
-  fs.writeFileSync(out, JSON.stringify({ file: rel, mismatchedLines: mismatched, records }));
+  fs.writeFileSync(out, JSON.stringify({ file: rel, accentCapitals: ACCENT_CAPITALS, mismatchedLines: mismatched, records }));
   doneTok += records.length;
   const min = ((Date.now() - t0) / 60000).toFixed(1);
   console.log(`[${fi + 1}/${files.length}] ${rel}: ${records.length} tokens${mismatched ? `, ${mismatched} lines unaligned` : ''} (${min} min, ${doneTok} tokens this session)`);

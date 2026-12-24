@@ -105,8 +105,10 @@ closing, and record the sweep result, not just the point fix.
 
 ## 4. Write the handoff
 
-Update `NEXT.md` at the repo root — overwrite it, it is a baton and not a
-journal. Keep it under ~30 lines, four sections:
+Update the project's `NEXT.md` — in this repo that is `wiktionary_pron/NEXT.md`
+(the project lives in the `wiktionary_pron/` subdir of the git repo; the repo
+root has no `NEXT.md`). Overwrite it, it is a baton and not a journal. Keep it
+under ~30 lines, four sections:
 
 ```markdown
 # Next

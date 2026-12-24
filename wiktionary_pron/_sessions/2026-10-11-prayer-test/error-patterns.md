@@ -1,7 +1,7 @@
 # Our 647 misses on the full corpus, by cause (2026-10-12)
 
-Source: `errors.csv` (73,755 tokens, non-words excluded) + `candidates.mjs` (this directory; it reads `our-errors.json`, the 647 rows of
-`errors.csv` as JSON, and the engine build under `F:/projects/latin-macronizer-wasm/dist`),
+Source: `errors.csv` (73,755 tokens, non-words excluded) + `candidates.mjs` (this directory; it reads `our-errors.json`, the 647 miss tokens of
+`errors.csv` as JSON — the CSV has 439 grouped rows, 285 of them containing a page miss — and the engine build under `F:/projects/latin-macronizer-wasm/dist`),
 which reruns each missed word through the engine in Node and asks whether any wordlist
 reading, stressed by our own rule, gives the corpus accent.
 

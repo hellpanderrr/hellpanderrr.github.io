@@ -191,11 +191,15 @@ Token-by-token comparison with the pre-fix run: `before-after.py`.
 | after, *Accent capitals* **off** (books' convention) | **99.69%** | 0 | 39 | 187 |
 | Accenteur 91823fe | 99.19% | 0 | 33 | 441 |
 
-- *On* vs before: 150 tokens (39 words) better, 2 worse. *Off* vs before: 413
-  tokens (113 words) better, 3 worse. Two are names where the Collatinus-made
-  list disagrees with the books (`Mádian`, `Cáipham`); the third, `Ángelum`,
-  is one of the books' two capital exceptions, lost to the option
-  (`after/before-after-capitals-{on,off}.txt`).
+- *On* vs before: 150 tokens (39 words) better, 2 worse. *Off* vs before: 421
+  tokens better, 3 worse by the scorer's correctness criteria (the committed
+  txt files say 413: `before-after.py` originally compared acute position
+  alone and credited wrong-word output `Mádia` for gold `Mádian` as correct;
+  fixed 2026-12-24, PR #15 review — the raw corpus JSONs are no longer on
+  disk, so the txt files were not regenerated). Two are names where the
+  Collatinus-made list disagrees with the books (`Mádian`, `Cáipham`); the
+  third, `Ángelum`, is one of the books' two capital exceptions, lost to the
+  option (`after/before-after-capitals-{on,off}.txt`).
 - **A first build scored *on* at 99.07%, below the old 99.12%.** The
   before/after diff showed why: 190 tokens `Israel/Iacob/Ioseph/Iuda → Ísrael/Íacob/…`.
   The name list marks a name with no acute when the accent is on the capital

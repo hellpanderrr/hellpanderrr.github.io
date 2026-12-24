@@ -9,6 +9,14 @@ Effect on the held-out section, per token of an exception word: it becomes
 correct if the exception equals the books' accent, wrong otherwise (it also
 overrides tokens we already had right).
 
+Miss counting during mining uses TRAIN-side information only. Two earlier
+versions judged train tokens with corpus-analyze.judge(), whose majority
+vote (patterns) is computed over ALL records including the held-out section
+— gold leakage into the mining step. judge() is still used below to score
+the TEST section (that is measurement on held-out data, not training), but
+`miss` here is a local strict check: output present, base word matches,
+acute positions differ — no majority, no held-out data.
+
 Usage: python -I mine-exceptions.py OUT_DIR   (a corpus-run.mjs output dir,
 capitals off, so the capital convention does not mask word-level misses)
 """
@@ -31,12 +39,20 @@ def key(r):
     return (base(r['gold']), r['gold'][:1].isupper())
 
 
+def train_miss(r):
+    """Strict train-only miss: present, same base word, acute differs."""
+    out = r.get('ours')
+    if out is None or base(out) != base(r['gold']):
+        return False
+    return idx(out) != idx(r['gold'])
+
+
 def mine(train, min_miss):
     occ = defaultdict(Counter)
     miss = Counter()
     for r in train:
         occ[key(r)][idx(r['gold'])] += 1
-        if judge(r, 'ours') == 'real':
+        if train_miss(r):
             miss[key(r)] += 1
     out = {}
     for k, n in miss.items():

@@ -1664,10 +1664,14 @@ page output matches the books at **99.69%** with *Accent capitals* off and
 **99.34%** with it on (the default); was 99.12%; Accenteur 91823fe 99.19%.
 Fixed generally: capital-first-letter option, Vulgate proper-name lexicon
 (`StressNames.ts`, 3,178 names, BrRoman/vulgate MIT), compounds stressed as
-one word, Roman numerals, page shows the engine's text. 413 tokens
-(113 words) improved with the option off (150 with it on); 2 got worse with it
-on, both names where the lexicon disagrees with the books (`Mádian`,
-`Cáipham`), and a third with it off (`Ángelum`, a capital exception).
+one word, Roman numerals, page shows the engine's text. By the scorer's own
+correctness criteria (present + same base word + acute match) 421 tokens
+improved with the option off (150 with it on); the earlier `before-after.py`
+acute-only comparison said 413 — it credited the wrong-word page output
+`Mádia` (gold `Mádian`) as correct, fixed 2026-12-24 (PR #15 review). 2 got
+worse with it on, both names where the lexicon disagrees with the books
+(`Mádian`, `Cáipham`), and a third with it off (`Ángelum`, a capital
+exception).
 What remains (187 real + 39 books-contradict-themselves): the tagger/wordlist
 chooses the wrong one of two readings (`agámus`, `érue`, `decóra`, `audiéritis`,
 `irascéris`, `Convértere`, `pervénit`), wordlist length data that the books do

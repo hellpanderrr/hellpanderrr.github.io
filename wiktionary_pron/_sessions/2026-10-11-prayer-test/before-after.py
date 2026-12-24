@@ -1,7 +1,14 @@
-"""Token-by-token comparison of two corpus runs (before / after a change), same
-scoring key as corpus-analyze.py (acute positions in ligature-expanded
-coordinates). Lists the words that got worse and better, so a fix is judged by
-what it broke as well as what it mended.
+"""Token-by-token comparison of two corpus runs (before / after a change).
+
+Correctness uses the corpus scorer's criteria (corpus-analyze.py judge):
+an output is correct only when it is present, its normalized base word
+matches the gold's, and its acute positions match the gold's. Two earlier
+versions compared acute position alone, which credited a wrong-word output
+(e.g. page "Mádia" for gold "Mádian") as correct when its acute coincided,
+understating the gain by 11 tokens (413 claimed vs 421 scorer-correct,
+capitals off). Base-word normalization follows corpus-analyze.base():
+strip acutes, expand ligatures, j->i. Outputs missing on either side are
+never correct.
 
 Usage: python -I before-after.py BEFORE_DIR AFTER_DIR
 """
@@ -30,6 +37,15 @@ def idx(s):
     return tuple(out)
 
 
+def base(s):
+    s = U.normalize('NFC', U.normalize('NFD', s or '').replace(ACUTE, ''))
+    return s.lower().replace(LIG[0], 'ae').replace(LIG[1], 'oe').replace('j', 'i')
+
+
+def correct(out, gold):
+    return out is not None and base(out) == base(gold) and idx(out) == idx(gold)
+
+
 before_dir, after_dir = sys.argv[1], sys.argv[2]
 worse, better = Counter(), Counter()
 example = {}
@@ -44,7 +60,7 @@ for f in sorted(glob.glob(os.path.join(before_dir, '*.json'))):
         if g in {'V', 'R', 'N'} or ROMAN.match(g):
             continue
         total += 1
-        ok_a, ok_b = idx(ra['ours']) == idx(g), idx(rb['ours']) == idx(g)
+        ok_a, ok_b = correct(ra['ours'], g), correct(rb['ours'], g)
         if ok_a and not ok_b:
             worse[g] += 1
             example[g] = (ra['ours'], rb['ours'])
