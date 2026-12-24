@@ -4,7 +4,7 @@ Findings that outlived the session in which they were discovered. IDs are
 stable and never renumbered; fixed rows stay, with `Status: FIXED` and the
 evidence that closed them.
 
-Totals (machine-counted from `**Status:**` lines, 2026-12-24): 9 open, 2 needs-decision, 44 fixed, 1 partial; 56 `**Status:**` lines (54 `## M-` headings; two entries mark status in prose — recount: 9 OPEN + 2 NEEDS-DECISION + 44 FIXED + 1 PARTIALLY FIXED = 56, header line itself excluded).
+Totals (machine-counted from **Status:** lines, 2026-12-24, post-merge with origin/main PR #13): 9 open, 2 needs-decision, 46 fixed, 1 partial; 58 **Status:** lines (55 ## M- headings; recount: 9 OPEN + 2 NEEDS-DECISION + 46 FIXED + 1 PARTIALLY FIXED = 58).
 
 ---
 
@@ -1686,3 +1686,20 @@ books leave it off (`Angelus`). Ticked: 99.34% match with the books; unticked:
 compatibility; flipping the *page* default is one attribute (`checked` on
 `#accentcap`) plus the e2e and the help sentence. The user's call.
 
+## M-037 — `StreamingTTS.speak()` races, cache-key collisions for non-Latin text, leaked timeouts (2026-11-20)
+**Status: FIXED** (2026-11-20, PR `fix/tts-robustness`)
+- **Cache key:** ASCII letters of the first 50 chars only -> empty for Cyrillic/Greek,
+  so equal-length sentences shared one cached audio. Now `ttsCacheKey()` (whole-text hash).
+- **`stop()` race:** the shared abort controller was dereferenced after awaits (incl. the
+  3 s request-spacing wait); `stop()` there threw a TypeError, and a slow earlier speak
+  could play over a newer one. Now a local controller + `#speakSeq`.
+- **Timeouts:** a timed-out worker's request kept running. Now a child controller.
+- **Review fix (2026-11-20):** the first version dropped the stop()-link once the response
+  headers arrived, so stopping during the body download did not abort it; fixed, with a
+  regression test (8 tests now).
+- **Evidence:** `scripts/tests/unit/tts_speak.test.js` (fetch mocked); 6 of the first 7 fail on
+  the old logic ("Got unwanted rejection: speak() must not throw when stop() lands
+  during the spacing delay", cache collision, ...). `npm test` green (unit 30, IPA 88,
+  gloss, census); `e2e/transcription.spec.js` 13 passed (the page still loads).
+- Related (not in this issue): Edge TTS was down on all endpoints from ~2026-10-12 until
+  the proxies sent Microsoft's v2 `Sec-MS-GEC` token; see LESSONS 2026-11-20.
