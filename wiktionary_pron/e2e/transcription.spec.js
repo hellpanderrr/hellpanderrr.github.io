@@ -47,13 +47,36 @@ test.describe("IPA transcriber", () => {
     );
   });
 
-  test("Turkish: transcribes a word (no lexicon needed)", async ({ page }) => {
+  test("Turkish: lexicon lookup with rules fallback", async ({ page }) => {
     await page.goto(APP);
     await selectLanguage(page, "Turkish");
+    // kitap is in the Kaikki lexicon (first variant /ciˈtap/); commas from
+    // multi-variant records are stripped by the display layer.
     await transcribe(page, "kitap");
-    // Known-good value, same engine as the Node test suite
     await expect(page.locator("#result .ipa").first()).toContainText(
       "ciˈtap",
+      { timeout: 30_000 },
+    );
+    // kâr proves the lexicon path: Kaikki lists /ˈcaːɾ/ (with length) while
+    // the Lua rules alone give /ˈcaɾ/.
+    await transcribe(page, "kâr");
+    await expect(page.locator("#result .ipa").first()).toContainText(
+      "caːɾ",
+      { timeout: 30_000 },
+    );
+    // güzellik is in the lexicon as narrow [ɟyzælːic] (the platform-verified
+    // Wiktionary form). A word absent from the lexicon still transcribes via
+    // Lua rules — "güzellikler" (plural) exercises that fallback path:
+    // rules give /ɟy.zel.licˈleɾ/ (see validate.mjs Node probe).
+    await transcribe(page, "güzellik");
+    await expect(page.locator("#result .ipa").first()).toContainText(
+      "ɟyzælːic",
+      { timeout: 30_000 },
+    );
+    await transcribe(page, "güzellikler");
+    await expect(page.locator("#result .ipa").first()).toContainText(
+      "ɟy.zel.licˈleɾ",
+      { timeout: 30_000 },
     );
   });
 
