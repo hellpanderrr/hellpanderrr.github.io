@@ -113,7 +113,8 @@ async function transcribe(mode, translate = false, inputText = null) {
           lang === "Czech" ||
           lang === "Russian" ||
           lang === "Lituanian" ||
-          lang === "French"
+          lang === "French" ||
+          lang === "Turkish"
         ) {
           [value, values] = processGermanIpa(value);
         }
@@ -154,6 +155,12 @@ async function transcribe(mode, translate = false, inputText = null) {
     }
 
     function processGermanIpa(value) {
+      // Display convention: the browser never shows IPA delimiters (slashes
+      // or brackets) around a transcription — handlers return "/ipa/" (or
+      // "/a/,/b/" for variants) and this strips them for display, keeping
+      // the variants in all_values for click-cycling. Brackets appearing in
+      // output are a bug: lexicon builders normalize [] -> //, and Lua
+      // handlers return bare IPA (tr_ipa.toIPA strips its wrapper).
       let values = "";
       if (value?.includes("/,")) {
         console.log(value);
@@ -192,7 +199,8 @@ async function transcribe(mode, translate = false, inputText = null) {
           lang === "Lithuanian" ||
           lang === "Russian" ||
           lang === "Ukrainian" ||
-          lang === "French"
+          lang === "French" ||
+          lang === "Turkish"
         ) {
           [value, values] = processGermanIpa(value);
         } else {
@@ -327,7 +335,8 @@ async function transcribe(mode, translate = false, inputText = null) {
           lang === "Ukrainian" ||
           lang === "Lituanian" ||
           lang === "Russian" ||
-          lang === "French"
+          lang === "French" ||
+          lang === "Turkish"
         ) {
           [value, values] = processGermanIpa(results[i]?.value || "");
         } else {
