@@ -249,11 +249,29 @@ async function transcribe(mode, translate = false, inputText = null) {
         }),
       );
 
-      const formattedResults = results.map((result) =>
-        result.status === "error"
-          ? `<td class="error">${result.value} </td>`
-          : `<td class="ipa">${result.value} </td>`,
-      );
+      const formattedResults = results.map((result) => {
+        if (result.status === "error") {
+          return `<td class="error">${result.value} </td>`;
+        }
+        // Column mode previously skipped processGermanIpa for every
+        // language, leaking /…/ delimiters (+ comma joins) into the table.
+        let value = result.value;
+        let values = "";
+        if (
+          lang === "German" ||
+          lang === "Czech" ||
+          lang === "Ukrainian" ||
+          lang === "Lituanian" ||
+          lang === "Russian" ||
+          lang === "French" ||
+          lang === "Turkish"
+        ) {
+          [value, values] = processGermanIpa(value);
+        }
+        return values !== ""
+          ? `<td class="ipa" all_values="${values}">${value} </td>`
+          : `<td class="ipa">${value} </td>`;
+      });
 
       function insertRow(div, cells) {
         const row = resultDiv.insertRow(-1);
