@@ -429,7 +429,7 @@ const ipaHandlers = {
 
   // --- Group 2: Direct Generation for Phonemic form (No Lexicon) ---
   ...Object.fromEntries(
-    ["Belorussian", "Bulgarian", "Polish", "Mongolian", "Turkish"].map((lang) => [
+    ["Belorussian", "Bulgarian", "Polish", "Mongolian"].map((lang) => [
       lang,
       ({ cleanText, langForm }) => {
         if (langForm !== "Phonemic") return null;
@@ -438,7 +438,6 @@ const ipaHandlers = {
           Bulgarian: () => window.bg_ipa.toIPA(cleanText),
           Polish: () => window.pl_ipa.convert_to_IPA(cleanText),
           Mongolian: () => window.mn_ipa.to_IPA(cleanText),
-          Turkish: () => window.tr_ipa.toIPA(cleanText),
         };
         return generators[lang]();
       },
@@ -458,7 +457,7 @@ const ipaHandlers = {
 
   // --- Group 3: Lexicon Lookup with Generation Fallback ---
   ...Object.fromEntries(
-    ["German", "French", "Czech", "Lithuanian", "Icelandic"].map((lang) => [
+    ["German", "French", "Czech", "Lithuanian", "Icelandic", "Turkish"].map((lang) => [
       lang,
       ({ cleanText, langForm, langStyle }) => {
         // langStyle needed for French post-processing
@@ -490,6 +489,9 @@ const ipaHandlers = {
             },
             Icelandic: {
               Phonemic: () => window.is_ipa.toIPA(cleanText, "", ""),
+            },
+            Turkish: {
+              Phonemic: () => window.tr_ipa.toIPA(cleanText),
             },
           };
           const langGenerator = generators[lang]?.[langForm];

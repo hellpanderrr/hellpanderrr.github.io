@@ -12,6 +12,7 @@ const LEXICON_LANGUAGES = {
   Ukrainian: "uk_lexicon_v4.zip",
   Russian: "ru_lexicon_v4.zip",
   Icelandic: "is_lexicon.zip",
+  Turkish: "tr_lexicon.zip",
 };
 
 const LEXICON_FOLDER = "./utils/";

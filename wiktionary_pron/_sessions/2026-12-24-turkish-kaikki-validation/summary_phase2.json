@@ -1,0 +1,19 @@
+{
+ "sampled": 937,
+ "found": 860,
+ "found_pct": 91.8,
+ "fallback_rules": 77,
+ "fallback_pct": 8.2,
+ "exact_lexicon_first_vs_kaikki_incl_stress": 856,
+ "exact_lexicon_first_vs_kaikki_ignoring_stress": 857,
+ "exact_engine_vs_kaikki_incl_stress": 732,
+ "exact_engine_vs_kaikki_ignoring_stress": 732,
+ "exact_engine_vs_kaikki_incl_stress_any_variant": 859,
+ "exact_engine_vs_kaikki_ignoring_stress_any_variant": 860,
+ "status_throws": 0,
+ "fallback_identical_to_rules_only": 77,
+ "found_changed_from_rules_only": 860,
+ "lexicon_size": 14356,
+ "engine_returned_exact_dictRecord": 860,
+ "found_multi_variant": 128
+}

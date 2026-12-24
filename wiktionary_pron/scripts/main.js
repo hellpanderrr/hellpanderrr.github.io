@@ -670,6 +670,7 @@ async function updateOptionsUponLanguageSelection(event) {
       "Ukrainian",
       "Russian",
       "Icelandic",
+      "Turkish",
     ];
     if (dictLanguages.includes(selectedLanguage) && useDictionary === "true") {
       updateLoadingText(`${selectedLanguage} lexicon`, "");
