@@ -1,0 +1,10 @@
+{
+ "kept": 636,
+ "exact_incl_stress": 334,
+ "exact_ignoring_stress": 463,
+ "classes": {
+  "stress/length-only": 169,
+  "dark-l-only": 23,
+  "other": 110
+ }
+}
