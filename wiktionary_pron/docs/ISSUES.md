@@ -4,7 +4,7 @@ Findings that outlived the session in which they were discovered. IDs are
 stable and never renumbered; fixed rows stay, with `Status: FIXED` and the
 evidence that closed them.
 
-Totals (machine-counted from `**Status:**` lines, 2026-10-17): 9 open, 2 needs-decision, 44 fixed, 1 partial; 57 entries, some of which mark status only in their heading.
+Totals (machine-counted from `**Status:**` lines, 2026-12-24): 9 open, 2 needs-decision, 44 fixed, 1 partial; 56 `**Status:**` lines (54 `## M-` headings; two entries mark status in prose — recount: 9 OPEN + 2 NEEDS-DECISION + 44 FIXED + 1 PARTIALLY FIXED = 56, header line itself excluded).
 
 ---
 
