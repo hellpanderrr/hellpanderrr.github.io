@@ -1,0 +1,33 @@
+tokens 73755: got worse 3 (3 words), got better 413 (113 words)
+
+GOT WORSE (gold: before -> after)
+     1  Ángelum: Ángelum -> Angelum
+     1  Mádian: Mádia -> Madían
+     1  Cáipham: Cáipham -> Caípham
+
+GOT BETTER, top 25
+    56  Ierúsalem: Ierusálem -> Ierúsalem
+    46  Angelis: Ángelis -> Angelis
+    16  Etenim: Étenim -> Etenim
+    14  Omnia: Ómnia -> Omnia
+    12  Ideo: Ídeo -> Ideo
+    11  Angeli: Ángeli -> Angeli
+    11  Verúmtamen: Verumtamen -> Verúmtamen
+    10  Aaron: Áaron -> Aaron
+    10  Oculi: Óculi -> Oculi
+     9  Angelus: Ángelus -> Angelus
+     9  Maríam: Máriam -> Maríam
+     9  Usquequo: Úsquequo -> Usquequo
+     8  semetípsum: semetipsum -> semetípsum
+     8  Abraham: Ábraham -> Abraham
+     8  Euge: Éuge -> Euge
+     7  Iesse: Iésse -> Iesse
+     7  Anima: Ánima -> Anima
+     7  Eripe: Éripe -> Eripe
+     6  idípsum: idipsum -> idípsum
+     5  Adiuva: Ádiuva -> Adiuva
+     5  Ephraim: Éphraim -> Ephraim
+     4  Auribus: Áuribus -> Auribus
+     4  seípsum: seipsum -> seípsum
+     4  Opere: Ópere -> Opere
+     3  Amplius: Ámplius -> Amplius

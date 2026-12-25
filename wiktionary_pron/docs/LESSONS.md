@@ -1180,3 +1180,32 @@ Catilinam I, Vergil Aeneid I, Ovid Metamorphoses I.
 - Still open: the Vercel bearer token is hard-coded in `tts.js` (shared with the
   extension); its rotation is a coordinated change across three places and is tracked in
   the extension repo.
+## 2026-10-17 — stress fixes (names, compounds, capitals)
+- **Local `main` was stale; the branch was cut from it.** `git checkout -b x main`
+  built the work on a commit four merges behind `origin/main`, and a patch
+  written against the old `Stress.ts` silently did not apply (a `str.replace`
+  that matched nothing — no error). `git fetch` and branch from `origin/main`;
+  assert that every scripted replacement matched (`assert old in s`). The probe
+  that exposed it: the new name lexicon changed nothing in `dist/`.
+- **`git checkout -q -- .` in the site repo discarded the freshly synced
+  `macronizer/dist`.** `sync-site.cjs` output is uncommitted until the end of the
+  task; never "clean" the tree mid-task. Recovery: rerun `node sync-site.cjs`.
+- **The engine's `dist/` is tracked and CRLF-normalised: `tsc` rewrites every file
+  with LF, so `git status` shows ~25 `M dist/…` that changed nothing.** Stage only
+  files with a real diff: `git diff --ignore-space-at-eol --numstat -- dist | awk
+  '$1>0||$2>0{print $3}'`. (With an empty list `git checkout --` prints the
+  status instead of restoring — harmless, but not a restore.)
+- **A fix is judged by what it broke.** `_sessions/2026-10-11-prayer-test/before-after.py`
+  diffs two corpus runs token by token; it found the one real regression of the
+  compound pass (`unicuíque`, 3 tokens) that an accuracy percentage hid.
+- **The name list's bare rows mean "accent on the capital first vowel" — or, for
+  123 rows that start with a consonantal I (Iacob, Iudas, Iesse), nothing at all.**
+  The first build wrote Íacob/Ísrael/Íoseph and the default mode scored 99.07%,
+  BELOW the pre-fix 99.12%; the ON-mode before/after diff (190 tokens, 7 words)
+  showed it in seconds. Run the diff for EVERY mode, not only the flattering one
+  (the OFF diff looked clean). A list that looks like a lexicon can encode a
+  typographic convention.
+- **Wiring a lexicon into a rule engine: probe in the layer the user sees.** The
+  Node probe (no Morpheus) gave `Ierúsalem` for the wrong reason; the page gave
+  `Ierusálem` because Morpheus supplies a length mark. Test names in the browser.
+- ✅ enforced by `test/unit/stress.test.ts` (engine) and the `stress accents` e2e.

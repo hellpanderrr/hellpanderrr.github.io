@@ -111,6 +111,12 @@ export class Token {
             writable: true,
             value: void 0
         });
+        Object.defineProperty(this, "compound", {
+            enumerable: true,
+            configurable: true,
+            writable: true,
+            value: void 0
+        });
         Object.defineProperty(this, "isWord", {
             enumerable: true,
             configurable: true,
@@ -152,6 +158,7 @@ export class Token {
         this.endssentence = options.endssentence;
         this.hasenclitic = options.hasenclitic;
         this.isenclitic = options.isenclitic;
+        this.compound = options.compound;
         this.isWord = options.isWord;
         this.isSpace = options.isSpace;
         this.startIndex = options.startIndex;
@@ -162,7 +169,7 @@ export class Token {
      * Create a new token with updated properties (immutable update)
      */
     with(options) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x;
         return new Token(this.text, {
             text: (_a = options.text) !== null && _a !== void 0 ? _a : this.text,
             tag: (_b = options.tag) !== null && _b !== void 0 ? _b : this.tag,
@@ -181,10 +188,11 @@ export class Token {
             endssentence: (_q = options.endssentence) !== null && _q !== void 0 ? _q : this.endssentence,
             hasenclitic: (_r = options.hasenclitic) !== null && _r !== void 0 ? _r : this.hasenclitic,
             isenclitic: (_s = options.isenclitic) !== null && _s !== void 0 ? _s : this.isenclitic,
-            isWord: (_t = options.isWord) !== null && _t !== void 0 ? _t : this.isWord,
-            isSpace: (_u = options.isSpace) !== null && _u !== void 0 ? _u : this.isSpace,
-            startIndex: (_v = options.startIndex) !== null && _v !== void 0 ? _v : this.startIndex,
-            endIndex: (_w = options.endIndex) !== null && _w !== void 0 ? _w : this.endIndex,
+            compound: (_t = options.compound) !== null && _t !== void 0 ? _t : this.compound,
+            isWord: (_u = options.isWord) !== null && _u !== void 0 ? _u : this.isWord,
+            isSpace: (_v = options.isSpace) !== null && _v !== void 0 ? _v : this.isSpace,
+            startIndex: (_w = options.startIndex) !== null && _w !== void 0 ? _w : this.startIndex,
+            endIndex: (_x = options.endIndex) !== null && _x !== void 0 ? _x : this.endIndex,
         });
     }
 }

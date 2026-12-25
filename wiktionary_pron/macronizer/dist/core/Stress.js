@@ -31,6 +31,7 @@
  * The syllabifier here is deliberately separate from the verse one in
  * Scansion.segmentAccented, which strips h and expands x/z/qu for the meter.
  */
+import { STRESS_NAMES } from './StressNames.js';
 /**
  * Diphthongs that form one nucleus for accentuation. Measured against the
  * liturgical corpus: `ei` is a hiatus (fí-de-i, e-lé-i-son), and native `eu`
@@ -77,10 +78,15 @@ const STRESS_EXCEPTIONS = {
     // "prout cuíque opus erat" (Regula Sancti Benedicti ×2 files), "dare
     // unicuíque secúndum ópera sua" (Adventus; Psalterium monasticum 1981).
     cuique: 2,
+    // unicuique ("to each one", split by the compound pass as uni|cuique) is the
+    // same dative: unicuíque ×3 (Adventus; Psalterium monasticum 1981).
+    unicuique: 5,
     // tibi + enclitic -ne (A&G § 12: tĭbĭ'ne). The whole-word rows are forms of
     // the unrelated tibinus, so the token layer never splits and the enclitic
     // rule (rule 2) never fires; the accent is lexically on the ī.
     tibine: 3,
+    // Accusative of the same name: the corpus writes "Maríam" 15 times.
+    mariam: 3,
 };
 /**
  * Expand ligatures to two letters, recording for each expanded position the
@@ -219,16 +225,50 @@ function penultIsLong(word, nuclei, marks) {
     return count >= 2;
 }
 /**
+ * Key into STRESS_NAMES: lowercase, ligatures expanded, macrons/breves gone,
+ * v->u, j->i (the table and the wordlist spell the same name differently).
+ */
+function nameKey(expanded) {
+    let k = '';
+    for (const ch of expanded) {
+        const c = vowelBase(ch);
+        k += c === 'v' ? 'u' : c === 'j' ? 'i' : c;
+    }
+    return k;
+}
+/** A well-formed Roman numeral written in capitals (XXXVIII, III): a number,
+ *  not a word — "III" must not be read as the 3-syllable "Í-i-i". Lowercase
+ *  and malformed spellings stay words (lividi, vivi). */
+const ROMAN_NUMERAL = /^(?=[IVXLCDM])M{0,4}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/;
+/**
  * Choose the accented nucleus start (in expanded coordinates) of a wordlist
  * accented form. Returns null when the word carries no written accent.
  * `enclitic` is set by the token layer for a split bearer (-que/-ne/-ve).
  */
-function chooseNucleus(accented, enclitic) {
+function chooseNucleus(accented, enclitic, capitalized = false) {
     const plain = accented.replace(/[_\^]/g, '').toLowerCase();
     const { expanded } = expandLigatures(plain);
     const exception = STRESS_EXCEPTIONS[expanded];
     if (exception !== undefined) {
         return exception >= 0 ? exception : null;
+    }
+    // A capitalised Vulgate proper name has its accent from the lexicon: Hebrew
+    // and Greek names do not follow the Latin penult rule (Ierúsalem, Míchael,
+    // Ráphael, Sínai). Not with an enclitic: Ierusalemque is a Latin word again.
+    if (capitalized && !enclitic) {
+        const named = STRESS_NAMES[nameKey(expanded)];
+        if (named !== undefined) {
+            // >= 0: the row carries its acute (Michael has ae but three syllables).
+            // -1: a bare row that starts with a consonantal I (Iacob, Iudas) — two
+            // syllables, no accent. <= -2: any other bare row, -(index + 2) of the
+            // capital first vowel; with fewer than 3 syllables by OUR count (Israel:
+            // the diphthong ae) rule 1 applies, as before the lexicon.
+            if (named >= 0)
+                return named;
+            if (named === -1 || syllabify(expanded).length < 3)
+                return null;
+            return -named - 2;
+        }
     }
     // Marks are needed by syllabify itself: a u after g marked in the reading is
     // the word's own vowel (ar-gú-o, argu^a_s), not the glide.
@@ -255,14 +295,22 @@ function chooseNucleus(accented, enclitic) {
  * Returns `plain` unchanged when the word carries no written accent or when
  * the mapping fails — never a wrong accent.
  */
-export function applyStress(plain, accented, enclitic = false) {
-    const nucleusStart = chooseNucleus(accented, enclitic);
+export function applyStress(plain, accented, enclitic = false, options = {}) {
+    if (ROMAN_NUMERAL.test(plain))
+        return plain;
+    const capitalized = plain[0] !== undefined &&
+        plain[0] === plain[0].toUpperCase() &&
+        plain[0] !== plain[0].toLowerCase();
+    const nucleusStart = chooseNucleus(accented, enclitic, capitalized);
     if (nucleusStart === null)
         return plain;
     const { expanded, map } = expandLigatures(plain);
     if (nucleusStart >= map.length)
         return plain;
     const originalIndex = map[nucleusStart];
+    if (options.accentCapitals === false && capitalized && originalIndex === 0) {
+        return plain;
+    }
     // The displayed word may already carry a macron/breve on the target vowel
     // (sānctificētur): compare on the base vowel.
     const target = vowelBase(expanded[nucleusStart].toLowerCase());
@@ -272,5 +320,46 @@ export function applyStress(plain, accented, enclitic = false) {
     }
     const stressed = plain.slice(0, originalIndex + 1) + '́' + plain.slice(originalIndex + 1);
     return stressed.normalize('NFC');
+}
+/** Number of base letters (combining marks excluded) in `s`. */
+function baseLetterCount(s) {
+    let n = 0;
+    for (const ch of s.normalize('NFD'))
+        if (!/\p{M}/u.test(ch))
+            n++;
+    return n;
+}
+/**
+ * Split `s` after its n-th base letter, keeping the combining marks that
+ * follow that letter with the first half (ū + acute stays one unit). NFC
+ * lengths differ from NFD ones, so counting base letters is the only safe cut.
+ */
+function splitAfterBaseLetters(s, n) {
+    const chars = [...s.normalize('NFD')];
+    let seen = 0;
+    let cut = chars.length;
+    for (let i = 0; i < chars.length; i++) {
+        if (!/\p{M}/u.test(chars[i])) {
+            if (seen === n) {
+                cut = i;
+                break;
+            }
+            seen++;
+        }
+    }
+    return [
+        chars.slice(0, cut).join('').normalize('NFC'),
+        chars.slice(cut).join('').normalize('NFC'),
+    ];
+}
+/**
+ * Stress a compound the tokenizer split into two words (verum|tamen,
+ * semet|ipsum, huius|modi) as the ONE word the accent rules see, and hand each
+ * half its part of the result. The acute can land in either half
+ * (Verúm|tamen, semet|ípsum). Each half is returned in its displayed form.
+ */
+export function applyStressCompound(headPlain, headAccented, tailPlain, tailAccented, options = {}) {
+    const stressed = applyStress(headPlain + tailPlain, headAccented + tailAccented, false, options);
+    return splitAfterBaseLetters(stressed, baseLetterCount(headPlain));
 }
 //# sourceMappingURL=Stress.js.map

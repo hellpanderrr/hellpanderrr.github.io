@@ -7,7 +7,7 @@ import { Token } from './Token.js';
 import { normalizeTag } from '../utils/latin.js';
 import { scanVerses as doScanVerses } from './Scansion.js';
 import { alignMacronized } from './alignMacronized.js';
-import { applyStress } from './Stress.js';
+import { applyStress, applyStressCompound } from './Stress.js';
 import { toAscii, isWhitespace, isSentenceEnder, splitEnclitic, tagDistance, levenshteinDistance, underscoreToUnicode, prefixesWithShortJ, stripStressMark, stripLengthMark } from '../utils/latin.js';
 /**
  * Accent overrides for words whose quantity is context-dependent — short in
@@ -771,14 +771,16 @@ export class Tokenization {
                     startssentence: token.startssentence,
                     startIndex: tokenStart,
                     endIndex: tokenStart + stemPart.length,
-                    text: stemPart
+                    text: stemPart,
+                    compound: 'head'
                 });
                 const restToken = new Token(restPart, {
                     isWord: true,
                     isSpace: false,
                     startIndex: tokenStart + stemPart.length,
                     endIndex: tokenEnd,
-                    text: restPart
+                    text: restPart,
+                    compound: 'tail'
                 });
                 wordFormsToTag.push(toAscii(stemPart).toLowerCase());
                 wordFormsToTag.push(toAscii(restPart).toLowerCase());
@@ -1117,12 +1119,12 @@ export class Tokenization {
     /**
      * Apply macronization to all tokens
      */
-    macronize(domacronize, alsomaius, performutov, performitoj, accent = false) {
-        var _a, _b, _c, _d, _f;
+    macronize(domacronize, alsomaius, performutov, performitoj, accent = false, stressOptions = {}) {
+        var _a, _b, _c, _d, _f, _g, _h, _j, _k, _l, _m;
         for (let i = 0; i < this.tokens.length; i++) {
             const token = this.tokens[i];
             if (token.isWord) {
-                this.tokens[i] = this.macronizeToken(token, domacronize, alsomaius, performutov, performitoj, accent);
+                this.tokens[i] = this.macronizeToken(token, domacronize, alsomaius, performutov, performitoj, accent, stressOptions);
             }
         }
         // Enclitic bearings get their stress from the COMBINED stem+enclitic form
@@ -1147,7 +1149,7 @@ export class Tokenization {
                 const encliticDisplay = (_c = encliticToken.macronizedText) !== null && _c !== void 0 ? _c : encliticToken.text;
                 const combinedPlain = stemDisplay + encliticDisplay;
                 const combinedAccented = accentedBearer + ((_f = (_d = encliticToken.accented) === null || _d === void 0 ? void 0 : _d[0]) !== null && _f !== void 0 ? _f : encliticToken.text);
-                const stressedCombined = applyStress(combinedPlain, combinedAccented, true);
+                const stressedCombined = applyStress(combinedPlain, combinedAccented, true, stressOptions);
                 if (stressedCombined !== combinedPlain) {
                     // The accent never lands inside the enclitic (rule 2), so the
                     // stressed form ends with the enclitic unchanged.
@@ -1158,6 +1160,20 @@ export class Tokenization {
                     this.tokens[i] = bearer.with({ stressedText: stemStressed });
                 }
             }
+            // Compounds the tokenizer splits (verum|tamen, semet|ipsum, huius|modi)
+            // are ONE word to the accent rules: each half alone is too short, or
+            // has the wrong penult. Stress the joined word, then hand each half its
+            // part of the result.
+            for (let i = 0; i + 1 < this.tokens.length; i++) {
+                const head = this.tokens[i];
+                const tail = this.tokens[i + 1];
+                if (head.compound !== 'head' || tail.compound !== 'tail')
+                    continue;
+                const [headStressed, tailStressed] = applyStressCompound((_g = head.macronizedText) !== null && _g !== void 0 ? _g : head.text, (_j = (_h = head.accented) === null || _h === void 0 ? void 0 : _h[0]) !== null && _j !== void 0 ? _j : head.text, (_k = tail.macronizedText) !== null && _k !== void 0 ? _k : tail.text, (_m = (_l = tail.accented) === null || _l === void 0 ? void 0 : _l[0]) !== null && _m !== void 0 ? _m : tail.text, stressOptions);
+                this.tokens[i] = head.with({ stressedText: headStressed });
+                this.tokens[i + 1] = tail.with({ stressedText: tailStressed });
+                i++; // the tail is consumed
+            }
         }
     }
     /**
@@ -1165,7 +1181,7 @@ export class Tokenization {
      * Ported from latin_macronizer/tokenization.py (macronize method)
      * Uses DP alignment to add macrons to the token's accented form
      */
-    macronizeToken(token, domacronize, alsomaius, performutov, performitoj, accent = false) {
+    macronizeToken(token, domacronize, alsomaius, performutov, performitoj, accent = false, stressOptions = {}) {
         // Use original text for alignment (alignMacronized will handle u->v, i->j conversions)
         let text = token.text;
         // Stress accents are computed on the DISPLAYED form (the macronized text
@@ -1177,7 +1193,7 @@ export class Tokenization {
             if (!accent || token.isenclitic || !token.accented || token.accented.length === 0) {
                 return undefined;
             }
-            return applyStress(display, token.accented[0], token.hasenclitic === true);
+            return applyStress(display, token.accented[0], token.hasenclitic === true, stressOptions);
         };
         // Python Token.macronize has a guard that returns plain when !domacronize
         // AND neither orthographic conversion is requested.  When conversions ARE

@@ -9,11 +9,15 @@
 // the duplicate Regula "with dates" and the duplicate various/Gloria.
 //
 // Resumable: one JSON record file per corpus file under OUT_DIR; finished
-// files are skipped on restart.
+// files are skipped on restart. The first line of each record file stores
+// the ACCENT_CAPITALS setting it was produced with; a rerun with the other
+// setting refuses to reuse (or mix) those records — use a different OUT_DIR
+// (or delete the files) for the other setting.
 //
 // Run from wiktionary_pron/ (Playwright resolves there):
 //   node _sessions/2026-10-11-prayer-test/corpus-run.mjs
-// Env: CORPUS (corpus root), ACC_DIR (accenteur copies), OUT_DIR, PRAYER_URL.
+// Env: CORPUS (corpus root), ACC_DIR (accenteur copies), OUT_DIR, PRAYER_URL,
+// ACCENT_CAPITALS (0 = leave a capital first letter unmarked).
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -121,10 +125,14 @@ const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const page = await browser.newPage();
 await page.goto(URL);
 await page.waitForSelector('#macronize_btn:not([disabled])', { timeout: 300_000 });
-await page.evaluate(() => {
+// ACCENT_CAPITALS=0 leaves a capital first letter unmarked (the books' convention)
+const ACCENT_CAPITALS = process.env.ACCENT_CAPITALS !== '0';
+await page.evaluate((accentCapitals) => {
   document.getElementById('macronize').checked = false;
   document.getElementById('accent').checked = true;
-});
+  const cap = document.getElementById('accentcap');   // absent on older deployments
+  if (cap) cap.checked = accentCapitals;
+}, ACCENT_CAPITALS);
 console.log(`target ${URL} | ${files.length} files`);
 
 const t0 = Date.now();
@@ -132,7 +140,17 @@ let doneTok = 0;
 for (const [fi, file] of files.entries()) {
   const rel = path.relative(CORPUS, file).replace(/\\/g, '/');
   const out = path.join(OUT_DIR, rel.replace(/[\\/]/g, '__') + '.json');
-  if (fs.existsSync(out)) continue;
+  if (fs.existsSync(out)) {
+    // Refuse to reuse records produced under the other capitals setting:
+    // silently keeping them would mix two configurations in one OUT_DIR.
+    const prev = JSON.parse(fs.readFileSync(out, 'utf8'));
+    if (prev.accentCapitals !== ACCENT_CAPITALS) {
+      console.error(`OUT_DIR ${OUT_DIR} holds capitals=${prev.accentCapitals} records; ` +
+        `this run is capitals=${ACCENT_CAPITALS}. Use a different OUT_DIR or delete the records.`);
+      process.exit(1);
+    }
+    continue;
+  }
   // Keep only lines with at least one word, so each input line is one row.
   const lines = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split('\n').filter((l) => HAS_WORD.test(l));
   const records = []; let mismatched = 0;
@@ -150,7 +168,7 @@ for (const [fi, file] of files.entries()) {
       }
     });
   }
-  fs.writeFileSync(out, JSON.stringify({ file: rel, mismatchedLines: mismatched, records }));
+  fs.writeFileSync(out, JSON.stringify({ file: rel, accentCapitals: ACCENT_CAPITALS, mismatchedLines: mismatched, records }));
   doneTok += records.length;
   const min = ((Date.now() - t0) / 60000).toFixed(1);
   console.log(`[${fi + 1}/${files.length}] ${rel}: ${records.length} tokens${mismatched ? `, ${mismatched} lines unaligned` : ''} (${min} min, ${doneTok} tokens this session)`);
