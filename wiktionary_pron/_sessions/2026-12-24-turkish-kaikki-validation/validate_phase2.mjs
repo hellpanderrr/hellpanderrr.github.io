@@ -63,7 +63,9 @@ const rulesByWord = new Map(rulesOnly.map((r) => [r.word, r]));
 const rows = [];
 for (const [word, kaikki] of Object.entries(sample)) {
   const cleaned = word.replace(/[^\p{Letter}\p{Mark}-]+/gu, "");
-  const dictRecord = lexiconMap.get(cleaned) ?? lexiconMap.get(cleaned.toLowerCase()) ?? null;
+  // Mirror lookupInLexicon's Turkish fold (I->ı, İ->i before lower).
+  const folded = cleaned.replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase();
+  const dictRecord = lexiconMap.get(cleaned) ?? lexiconMap.get(folded) ?? null;
   let value, status;
   try {
     ({ value, status } = get_ipa_no_cache(word, "Turkish;Default;Phonemic"));
@@ -127,11 +129,12 @@ report.found_multi_variant = found.filter((r) => r.dictRecord.includes(",")).len
 console.log(`engine_returned_exact_dictRecord: ${report.engine_returned_exact_dictRecord}/${report.found}`);
 writeFileSync(path.join(HERE, "summary_phase2.json"), JSON.stringify(report, null, 1) + "\n");
 
-// Spot-check: unzip -> lookup semantics (exact, then toLowerCase()) for 10 entries.
+// Spot-check: unzip -> lookup semantics (exact, then Turkish fold) for 10 entries.
 const spotWords = ["kitap", "ev", "güzel", "dağ", "kâr", "araba", "okul", "İstanbul", "hâl", "günahkâr"];
 const spot = spotWords.map((word) => {
   const cleaned = word.replace(/[^\p{Letter}\p{Mark}-]+/gu, "");
-  const key = lexiconMap.has(cleaned) ? cleaned : cleaned.toLowerCase();
+  const folded = cleaned.replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase();
+  const key = lexiconMap.has(cleaned) ? cleaned : folded;
   return { word, lookupKey: key, ipa: lexiconMap.get(key) ?? null };
 });
 writeFileSync(path.join(HERE, "spotcheck_phase2.json"), JSON.stringify(spot, null, 1) + "\n");

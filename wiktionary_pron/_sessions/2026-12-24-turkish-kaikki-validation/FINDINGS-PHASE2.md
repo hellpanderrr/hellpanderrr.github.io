@@ -56,13 +56,13 @@ Ran `get_ipa_no_cache(word, "Turkish;Default;Phonemic")` with
 
 | metric | value |
 |---|---|
-| sampled words found in lexicon | **803/937 (85.7%)** |
-| sampled words falling back to rules | **134/937 (14.3%)** |
-| found words where engine returned the `dictRecord` verbatim | **803/803 (100%)** |
-| exact match, first variant vs Kaikki sample (incl. stress / ignoring stress & dots) | **800/803 (99.6%)** / **801/803 (99.8%)** |
-| exact match, **any** comma-joined broad variant vs Kaikki sample (incl. / ignoring stress) | **803/803 (100%)** / **803/803 (100%)** |
-| exact match, full engine output string vs Kaikki first value | 733/803 (91.3%) — found words with comma-joined variants intentionally include alternatives |
-| rules fallback output identical to rules-only run | **130/134 (97.0%)** — 4 narrow-only words now get rules output instead of their old narrow lexicon value |
+| sampled words found in lexicon | **807/937 (86.1%)** |
+| sampled words falling back to rules | **130/937 (13.9%)** |
+| found words where engine returned the `dictRecord` verbatim | **807/807 (100%)** |
+| exact match, first variant vs Kaikki sample (incl. stress / ignoring stress & dots) | **804/807 (99.6%)** / **805/807 (99.8%)** |
+| exact match, **any** comma-joined broad variant vs Kaikki sample (incl. / ignoring stress) | **807/807 (100%)** / **807/807 (100%)** |
+| exact match, full engine output string vs Kaikki first value | 736/807 (91.2%) — found words with comma-joined variants intentionally include alternatives |
+| rules fallback output identical to rules-only run | **130/130 (100%)** |
 | throws / status != success | 0 / 0 |
 
 **Divergence classes (hand-verified).** The first-variant differences
@@ -76,8 +76,8 @@ validation, confirming rules fallback is intact.
 
 **Not hand-verified.** No full-corpus IPA accuracy audit was performed; the
 937-word sample is the same range sample used in `FINDINGS.md`, so its
-85.7% coverage is sample-specific, not a claim about the whole 42k-word
-dictionary. Narrow-only words (57 of the 134 fallbacks) now use rules
+86.1% coverage is sample-specific, not a claim about the whole 42k-word
+dictionary. Narrow-only words (among the 130 fallbacks) now use rules
 output, which may differ from their Wiktionary narrow form on detail.
 
 ## Spot-check (unzipped `lexicon.json`, lookup semantics)
@@ -92,8 +92,8 @@ output, which may differ from their Wiktionary narrow form on detail.
 | araba | `araba` | `/ɑ.ɾɑ.ˈbɑ/` |
 | okul | `okul` | `/oˈkuɫ/` |
 | İstanbul | `istanbul` | `/isˈtan.buɫ/,/isˈtam.buɫ/,/ɯsˈtan.buɫ/` |
-| hâl (circumflex) | `hâl` | `/hal/` |
-| günahkâr (ğ + circumflex) | `günahkâr` | `/ɟy.nahˈcaɾ/` |
+| hâl (circumflex) | `hâl` | `/ˈhal/,/haːˈli/` |
+| günahkâr (ğ + circumflex) | `günahkâr` | `/ɟy.nahˈcaɾ/,/ɟy.nah.caːˈɾɯ/` |
 | güzellik (narrow-only `[ɟyzælːic]`) | — | *(absent → rules `/ɟy.zelˈlic/`)* |
 
 **Caveats to flag.** (1) Values include slashes (`/…/`), matching
