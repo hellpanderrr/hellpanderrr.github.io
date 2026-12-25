@@ -26,8 +26,8 @@
  {
   "word": "abide",
   "kaikki": "aː.biˈde",
-  "dictRecord": "/aː.biˈde/,/ɑː.biˈde/",
-  "ours": "/aː.biˈde/,/ɑː.biˈde/",
+  "dictRecord": "/aː.biˈde/",
+  "ours": "/aː.biˈde/",
   "status": "success",
   "rulesOnly": "a.biˈde"
  },
@@ -58,16 +58,16 @@
  {
   "word": "de",
   "kaikki": "dɛ",
-  "dictRecord": "/dɛ/,/‿dɛ/,/d̪ɛ/",
-  "ours": "/dɛ/,/‿dɛ/,/d̪ɛ/",
+  "dictRecord": "/dɛ/,/‿dɛ/",
+  "ours": "/dɛ/,/‿dɛ/",
   "status": "success",
   "rulesOnly": "ˈde"
  },
  {
   "word": "en",
   "kaikki": "en",
-  "dictRecord": "/en/,/æn/",
-  "ours": "/en/,/æn/",
+  "dictRecord": "/en/",
+  "ours": "/en/",
   "status": "success",
   "rulesOnly": "ˈen"
  },
@@ -82,8 +82,8 @@
  {
   "word": "seven",
   "kaikki": "seˈven",
-  "dictRecord": "/seˈven/,/seˈʋæn/",
-  "ours": "/seˈven/,/seˈʋæn/",
+  "dictRecord": "/seˈven/",
+  "ours": "/seˈven/",
   "status": "success",
   "rulesOnly": "seˈven"
  },
@@ -114,8 +114,8 @@
  {
   "word": "bit",
   "kaikki": "ˈbit",
-  "dictRecord": "/ˈbit/,/ˈbit̪ʰ/",
-  "ours": "/ˈbit/,/ˈbit̪ʰ/",
+  "dictRecord": "/ˈbit/",
+  "ours": "/ˈbit/",
   "status": "success",
   "rulesOnly": "ˈbit"
  },
@@ -170,8 +170,8 @@
  {
   "word": "bank",
   "kaikki": "ˈbank",
-  "dictRecord": "/ˈbank/,/ˈbɑŋk/",
-  "ours": "/ˈbank/,/ˈbɑŋk/",
+  "dictRecord": "/ˈbank/",
+  "ours": "/ˈbank/",
   "status": "success",
   "rulesOnly": "ˈbank"
  },
@@ -202,8 +202,8 @@
  {
   "word": "smiley",
   "kaikki": "[smajli]",
-  "dictRecord": "/smajli/",
-  "ours": "/smajli/",
+  "dictRecord": null,
+  "ours": "smiˈlej",
   "status": "success",
   "rulesOnly": "smiˈlej"
  },
@@ -266,24 +266,24 @@
  {
   "word": "yeti",
   "kaikki": "[jeti]",
-  "dictRecord": "/jeti/",
-  "ours": "/jeti/",
+  "dictRecord": null,
+  "ours": "jeˈti",
   "status": "success",
   "rulesOnly": "jeˈti"
  },
  {
   "word": "sol",
   "kaikki": "[soɫ]",
-  "dictRecord": "/soɫ/,/sol/",
-  "ours": "/soɫ/,/sol/",
+  "dictRecord": null,
+  "ours": "ˈsoɫ",
   "status": "success",
   "rulesOnly": "ˈsoɫ"
  },
  {
   "word": "at",
   "kaikki": "ˈat",
-  "dictRecord": "/ˈat/,/ˈɑt/",
-  "ours": "/ˈat/,/ˈɑt/",
+  "dictRecord": "/ˈat/",
+  "ours": "/ˈat/",
   "status": "success",
   "rulesOnly": "ˈat"
  },
@@ -298,16 +298,16 @@
  {
   "word": "an",
   "kaikki": "ɑn",
-  "dictRecord": "/ɑn/,/ɑn̪/",
-  "ours": "/ɑn/,/ɑn̪/",
+  "dictRecord": "/ɑn/",
+  "ours": "/ɑn/",
   "status": "success",
   "rulesOnly": "ˈan"
  },
  {
   "word": "zebra",
   "kaikki": "[ˈzeb.ɾɑ]",
-  "dictRecord": "/ˈzeb.ɾɑ/",
-  "ours": "/ˈzeb.ɾɑ/",
+  "dictRecord": null,
+  "ours": "zebˈɾa",
   "status": "success",
   "rulesOnly": "zebˈɾa"
  },
@@ -346,8 +346,8 @@
  {
   "word": "her",
   "kaikki": "ˈheɾ",
-  "dictRecord": "/ˈheɾ/,/hæɾ/",
-  "ours": "/ˈheɾ/,/hæɾ/",
+  "dictRecord": "/ˈheɾ/",
+  "ours": "/ˈheɾ/",
   "status": "success",
   "rulesOnly": "ˈheɾ"
  },
@@ -418,8 +418,8 @@
  {
   "word": "tin",
   "kaikki": "ˈtin",
-  "dictRecord": "/ˈtin/,/t̪ʰin̪/",
-  "ours": "/ˈtin/,/t̪ʰin̪/",
+  "dictRecord": "/ˈtin/",
+  "ours": "/ˈtin/",
   "status": "success",
   "rulesOnly": "ˈtin"
  },
@@ -442,8 +442,8 @@
  {
   "word": "hamster",
   "kaikki": "[ˈhɑm.s(ɯ)tæɾ]",
-  "dictRecord": "/ˈhɑm.s(ɯ)tæɾ/",
-  "ours": "/ˈhɑm.s(ɯ)tæɾ/",
+  "dictRecord": null,
+  "ours": "hamsˈteɾ",
   "status": "success",
   "rulesOnly": "hamsˈteɾ"
  },
@@ -458,8 +458,8 @@
  {
   "word": "al",
   "kaikki": "ɑɫ",
-  "dictRecord": "/ɑɫ/,/ˈɑɫ̪/",
-  "ours": "/ɑɫ/,/ˈɑɫ̪/",
+  "dictRecord": "/ɑɫ/",
+  "ours": "/ɑɫ/",
   "status": "success",
   "rulesOnly": "ˈaɫ"
  },
@@ -482,8 +482,8 @@
  {
   "word": "bal",
   "kaikki": "ˈbaɫ",
-  "dictRecord": "/ˈbaɫ/,/ˈbɑɫ̟̊/",
-  "ours": "/ˈbaɫ/,/ˈbɑɫ̟̊/",
+  "dictRecord": "/ˈbaɫ/",
+  "ours": "/ˈbaɫ/",
   "status": "success",
   "rulesOnly": "ˈbaɫ"
  },
@@ -522,24 +522,24 @@
  {
   "word": "bel",
   "kaikki": "ˈbel",
-  "dictRecord": "/ˈbel/,/ˈbɛl/",
-  "ours": "/ˈbel/,/ˈbɛl/",
+  "dictRecord": "/ˈbel/",
+  "ours": "/ˈbel/",
   "status": "success",
   "rulesOnly": "ˈbel"
  },
  {
   "word": "ben",
   "kaikki": "ˈben",
-  "dictRecord": "/ˈben/,/bæn/",
-  "ours": "/ˈben/,/bæn/",
+  "dictRecord": "/ˈben/",
+  "ours": "/ˈben/",
   "status": "success",
   "rulesOnly": "ˈben"
  },
  {
   "word": "jargon",
   "kaikki": "ʒɑɾˈɡon",
-  "dictRecord": "/ʒɑɾˈɡon/,/ʒɑɾ̞ˈɡo̞n̪/",
-  "ours": "/ʒɑɾˈɡon/,/ʒɑɾ̞ˈɡo̞n̪/",
+  "dictRecord": "/ʒɑɾˈɡon/",
+  "ours": "/ʒɑɾˈɡon/",
   "status": "success",
   "rulesOnly": "ʒaɾˈɡon"
  },
@@ -562,8 +562,8 @@
  {
   "word": "he",
   "kaikki": "he",
-  "dictRecord": "/ˈhe/,/hɛ/,/hæ̝/",
-  "ours": "/ˈhe/,/hɛ/,/hæ̝/",
+  "dictRecord": "/ˈhe/,/he/",
+  "ours": "/ˈhe/,/he/",
   "status": "success",
   "rulesOnly": "ˈhe"
  },
@@ -626,16 +626,16 @@
  {
   "word": "mama",
   "kaikki": "maˈma",
-  "dictRecord": "/maˈma/,/mɑˈmɑ/",
-  "ours": "/maˈma/,/mɑˈmɑ/",
+  "dictRecord": "/maˈma/",
+  "ours": "/maˈma/",
   "status": "success",
   "rulesOnly": "maˈma"
  },
  {
   "word": "er",
   "kaikki": "ɛɾ",
-  "dictRecord": "/ɛɾ/,/æɾ/",
-  "ours": "/ɛɾ/,/æɾ/",
+  "dictRecord": "/ɛɾ/",
+  "ours": "/ɛɾ/",
   "status": "success",
   "rulesOnly": "ˈeɾ"
  },
@@ -674,8 +674,8 @@
  {
   "word": "had",
   "kaikki": "hadʲ",
-  "dictRecord": "/hadʲ/,/hɐdʲ/",
-  "ours": "/hadʲ/,/hɐdʲ/",
+  "dictRecord": "/hadʲ/",
+  "ours": "/hadʲ/",
   "status": "success",
   "rulesOnly": "ˈhad"
  },
@@ -730,8 +730,8 @@
  {
   "word": "pay",
   "kaikki": "[paj]",
-  "dictRecord": "/paj/",
-  "ours": "/paj/",
+  "dictRecord": null,
+  "ours": "ˈpaj",
   "status": "success",
   "rulesOnly": "ˈpaj"
  },
@@ -778,8 +778,8 @@
  {
   "word": "penis",
   "kaikki": "[ˈpenis]",
-  "dictRecord": "/ˈpenis/",
-  "ours": "/ˈpenis/",
+  "dictRecord": null,
+  "ours": "peˈnis",
   "status": "success",
   "rulesOnly": "peˈnis"
  },
@@ -794,8 +794,8 @@
  {
   "word": "bir",
   "kaikki": "bir",
-  "dictRecord": "/bɪr/,/bir/,/biɾ̞̊/",
-  "ours": "/bɪr/,/bir/,/biɾ̞̊/",
+  "dictRecord": "/bir/,/bi/,/bɪr/",
+  "ours": "/bir/,/bi/,/bɪr/",
   "status": "success",
   "rulesOnly": "ˈbiɾ"
  },
@@ -850,8 +850,8 @@
  {
   "word": "kral",
   "kaikki": "[kɾɑɫ]",
-  "dictRecord": "/kɾɑɫ/,/kɯˈɾɑɫ/",
-  "ours": "/kɾɑɫ/,/kɯˈɾɑɫ/",
+  "dictRecord": null,
+  "ours": "ˈkɾaɫ",
   "status": "success",
   "rulesOnly": "ˈkɾaɫ"
  },
@@ -866,8 +866,8 @@
  {
   "word": "fil",
   "kaikki": "ˈfil",
-  "dictRecord": "/ˈfil/,/ˈfiʎ̟̊/",
-  "ours": "/ˈfil/,/ˈfiʎ̟̊/",
+  "dictRecord": "/ˈfil/",
+  "ours": "/ˈfil/",
   "status": "success",
   "rulesOnly": "ˈfil"
  },
@@ -882,8 +882,8 @@
  {
   "word": "mana",
   "kaikki": "maːˈnaː",
-  "dictRecord": "/maːˈnaː/,/maːˈna/,/mɑːɲäː/",
-  "ours": "/maːˈnaː/,/maːˈna/,/mɑːɲäː/",
+  "dictRecord": "/maːˈnaː/,/maːˈna/",
+  "ours": "/maːˈnaː/,/maːˈna/",
   "status": "success",
   "rulesOnly": "maˈna"
  },
@@ -994,8 +994,8 @@
  {
   "word": "moron",
   "kaikki": "[moɾˈon]",
-  "dictRecord": "/moɾˈon/",
-  "ours": "/moɾˈon/",
+  "dictRecord": null,
+  "ours": "moˈɾon",
   "status": "success",
   "rulesOnly": "moˈɾon"
  },
@@ -1010,8 +1010,8 @@
  {
   "word": "start",
   "kaikki": "[staɾt]",
-  "dictRecord": "/staɾt/",
-  "ours": "/staɾt/",
+  "dictRecord": null,
+  "ours": "ˈstaɾt",
   "status": "success",
   "rulesOnly": "ˈstaɾt"
  },
@@ -1050,8 +1050,8 @@
  {
   "word": "han",
   "kaikki": "ˈhan",
-  "dictRecord": "/ˈhan/,/ˈha̠n̪/,/han/",
-  "ours": "/ˈhan/,/ˈha̠n̪/,/han/",
+  "dictRecord": "/ˈhan/,/han/",
+  "ours": "/ˈhan/,/han/",
   "status": "success",
   "rulesOnly": "ˈhan"
  },
@@ -1082,8 +1082,8 @@
  {
   "word": "yardım",
   "kaikki": "jaɾˈdɯm",
-  "dictRecord": "/jaɾˈdɯm/,/jɑɾˈdɯm/",
-  "ours": "/jaɾˈdɯm/,/jɑɾˈdɯm/",
+  "dictRecord": "/jaɾˈdɯm/",
+  "ours": "/jaɾˈdɯm/",
   "status": "success",
   "rulesOnly": "jaɾˈdɯm"
  },
@@ -1130,8 +1130,8 @@
  {
   "word": "jaguar",
   "kaikki": "[ʒɑ.ɡʊ.ɑɾ]",
-  "dictRecord": "/ʒɑ.ɡʊ.ɑɾ/",
-  "ours": "/ʒɑ.ɡʊ.ɑɾ/",
+  "dictRecord": null,
+  "ours": "ʒa.ɡuˈaɾ",
   "status": "success",
   "rulesOnly": "ʒa.ɡuˈaɾ"
  },
@@ -1162,8 +1162,8 @@
  {
   "word": "dev",
   "kaikki": "ˈdev",
-  "dictRecord": "/ˈdev/,/ˈdɛβ/",
-  "ours": "/ˈdev/,/ˈdɛβ/",
+  "dictRecord": "/ˈdev/",
+  "ours": "/ˈdev/",
   "status": "success",
   "rulesOnly": "ˈdev"
  },
@@ -1186,8 +1186,8 @@
  {
   "word": "tank",
   "kaikki": "ˈtank",
-  "dictRecord": "/ˈtank/,/ˈt̪ʰɑŋk/",
-  "ours": "/ˈtank/,/ˈt̪ʰɑŋk/",
+  "dictRecord": "/ˈtank/",
+  "ours": "/ˈtank/",
   "status": "success",
   "rulesOnly": "ˈtank"
  },
@@ -1202,8 +1202,8 @@
  {
   "word": "flor",
   "kaikki": "[floɾ]",
-  "dictRecord": "/floɾ/",
-  "ours": "/floɾ/",
+  "dictRecord": null,
+  "ours": "ˈfɫoɾ",
   "status": "success",
   "rulesOnly": "ˈfɫoɾ"
  },
@@ -1234,8 +1234,8 @@
  {
   "word": "Ankara",
   "kaikki": "ˈan.ka.ɾa",
-  "dictRecord": "/ˈan.ka.ɾa/,/ˈan.ɡa.ɾa/,/ˈɑn.kɑ.ɾɑ/",
-  "ours": "/ˈan.ka.ɾa/,/ˈan.ɡa.ɾa/,/ˈɑn.kɑ.ɾɑ/",
+  "dictRecord": "/ˈan.ka.ɾa/,/ˈan.ɡa.ɾa/",
+  "ours": "/ˈan.ka.ɾa/,/ˈan.ɡa.ɾa/",
   "status": "success",
   "rulesOnly": "an.kaˈɾa"
  },
@@ -1274,24 +1274,24 @@
  {
   "word": "atom",
   "kaikki": "[ɑˈtɔm]",
-  "dictRecord": "/ɑˈtɔm/",
-  "ours": "/ɑˈtɔm/",
+  "dictRecord": null,
+  "ours": "aˈtom",
   "status": "success",
   "rulesOnly": "aˈtom"
  },
  {
   "word": "neon",
   "kaikki": "[nɛon]",
-  "dictRecord": "/nɛon/",
-  "ours": "/nɛon/",
+  "dictRecord": null,
+  "ours": "neˈon",
   "status": "success",
   "rulesOnly": "neˈon"
  },
  {
   "word": "argon",
   "kaikki": "[aɾɟón]",
-  "dictRecord": "/aɾɟón/",
-  "ours": "/aɾɟón/",
+  "dictRecord": null,
+  "ours": "aɾˈɡon",
   "status": "success",
   "rulesOnly": "aɾˈɡon"
  },
@@ -1314,8 +1314,8 @@
  {
   "word": "si",
   "kaikki": "ˈsi",
-  "dictRecord": "/ˈsi/,/ˈs̪ɪ/",
-  "ours": "/ˈsi/,/ˈs̪ɪ/",
+  "dictRecord": "/ˈsi/",
+  "ours": "/ˈsi/",
   "status": "success",
   "rulesOnly": "ˈsi"
  },
@@ -1346,16 +1346,16 @@
  {
   "word": "titan",
   "kaikki": "[titán]",
-  "dictRecord": "/titán/",
-  "ours": "/titán/",
+  "dictRecord": null,
+  "ours": "tiˈtan",
   "status": "success",
   "rulesOnly": "tiˈtan"
  },
  {
   "word": "terminal",
   "kaikki": "[tæɾmiˈnɑl]",
-  "dictRecord": "/tæɾmiˈnɑl/",
-  "ours": "/tæɾmiˈnɑl/",
+  "dictRecord": null,
+  "ours": "teɾ.miˈnaɫ",
   "status": "success",
   "rulesOnly": "teɾ.miˈnaɫ"
  },
@@ -1482,8 +1482,8 @@
  {
   "word": "harp",
   "kaikki": "ˈhaɾp",
-  "dictRecord": "/ˈhaɾp/,/ˈha̠ɾ̊p/",
-  "ours": "/ˈhaɾp/,/ˈha̠ɾ̊p/",
+  "dictRecord": "/ˈhaɾp/",
+  "ours": "/ˈhaɾp/",
   "status": "success",
   "rulesOnly": "ˈhaɾp"
  },
@@ -1522,8 +1522,8 @@
  {
   "word": "sine",
   "kaikki": "[siːˈne]",
-  "dictRecord": "/siːˈne/",
-  "ours": "/siːˈne/",
+  "dictRecord": null,
+  "ours": "siˈne",
   "status": "success",
   "rulesOnly": "siˈne"
  },
@@ -1546,16 +1546,16 @@
  {
   "word": "bar",
   "kaikki": "ˈbaɾ",
-  "dictRecord": "/ˈbaɾ/,/ˈba̠ɾ̞̊/",
-  "ours": "/ˈbaɾ/,/ˈba̠ɾ̞̊/",
+  "dictRecord": "/ˈbaɾ/",
+  "ours": "/ˈbaɾ/",
   "status": "success",
   "rulesOnly": "ˈbaɾ"
  },
  {
   "word": "Helsinki",
   "kaikki": "[hælˈsinci]",
-  "dictRecord": "/hælˈsinci/",
-  "ours": "/hælˈsinci/",
+  "dictRecord": null,
+  "ours": "hel.sinˈci",
   "status": "success",
   "rulesOnly": "hel.sinˈci"
  },
@@ -1602,8 +1602,8 @@
  {
   "word": "nem",
   "kaikki": "nem",
-  "dictRecord": "/nem/,/næm/",
-  "ours": "/nem/,/næm/",
+  "dictRecord": "/nem/",
+  "ours": "/nem/",
   "status": "success",
   "rulesOnly": "ˈnem"
  },
@@ -1634,8 +1634,8 @@
  {
   "word": "hamburger",
   "kaikki": "[hɑm.ˈbuɾ.ɟæɾ]",
-  "dictRecord": "/hɑm.ˈbuɾ.ɟæɾ/",
-  "ours": "/hɑm.ˈbuɾ.ɟæɾ/",
+  "dictRecord": null,
+  "ours": "ham.buɾˈɟeɾ",
   "status": "success",
   "rulesOnly": "ham.buɾˈɟeɾ"
  },
@@ -1650,8 +1650,8 @@
  {
   "word": "Somali",
   "kaikki": "so.má.li",
-  "dictRecord": "/so.má.li/,/so̞.mä́.l̠ʲi/",
-  "ours": "/so.má.li/,/so̞.mä́.l̠ʲi/",
+  "dictRecord": "/so.má.li/",
+  "ours": "/so.má.li/",
   "status": "success",
   "rulesOnly": "so.maˈli"
  },
@@ -1666,16 +1666,16 @@
  {
   "word": "kim",
   "kaikki": "ˈcim",
-  "dictRecord": "/ˈcim/,/ˈcʰim/",
-  "ours": "/ˈcim/,/ˈcʰim/",
+  "dictRecord": "/ˈcim/",
+  "ours": "/ˈcim/",
   "status": "success",
   "rulesOnly": "ˈcim"
  },
  {
   "word": "spam",
   "kaikki": "[spam]",
-  "dictRecord": "/spam/",
-  "ours": "/spam/",
+  "dictRecord": null,
+  "ours": "ˈspam",
   "status": "success",
   "rulesOnly": "ˈspam"
  },
@@ -1714,8 +1714,8 @@
  {
   "word": "panda",
   "kaikki": "[panda]",
-  "dictRecord": "/panda/",
-  "ours": "/panda/",
+  "dictRecord": null,
+  "ours": "panˈda",
   "status": "success",
   "rulesOnly": "panˈda"
  },
@@ -1730,8 +1730,8 @@
  {
   "word": "zehir",
   "kaikki": "zeˈhiɾ",
-  "dictRecord": "/zeˈhiɾ/,/z̪e̞ˈhiɾ̞̊/,/z̪e̞ˈçiɾ̞̊/",
-  "ours": "/zeˈhiɾ/,/z̪e̞ˈhiɾ̞̊/,/z̪e̞ˈçiɾ̞̊/",
+  "dictRecord": "/zeˈhiɾ/",
+  "ours": "/zeˈhiɾ/",
   "status": "success",
   "rulesOnly": "zeˈhiɾ"
  },
@@ -1762,8 +1762,8 @@
  {
   "word": "festival",
   "kaikki": "[festiˈval]",
-  "dictRecord": "/festiˈval/",
-  "ours": "/festiˈval/",
+  "dictRecord": null,
+  "ours": "fes.tiˈvaɫ",
   "status": "success",
   "rulesOnly": "fes.tiˈvaɫ"
  },
@@ -1778,8 +1778,8 @@
  {
   "word": "plan",
   "kaikki": "p(i)ˈlɑn",
-  "dictRecord": "/p(i)ˈlɑn/,/p(i).ˈlɑn̪/",
-  "ours": "/p(i)ˈlɑn/,/p(i).ˈlɑn̪/",
+  "dictRecord": "/p(i)ˈlɑn/",
+  "ours": "/p(i)ˈlɑn/",
   "status": "success",
   "rulesOnly": "ˈpɫan"
  },
@@ -1794,32 +1794,32 @@
  {
   "word": "video",
   "kaikki": "viˈde.o",
-  "dictRecord": "/viˈde.o/,/ˈvid.jo/,/ˈvid̟.jo̞ʷ/",
-  "ours": "/viˈde.o/,/ˈvid.jo/,/ˈvid̟.jo̞ʷ/",
+  "dictRecord": "/viˈde.o/,/ˈvid.jo/",
+  "ours": "/viˈde.o/,/ˈvid.jo/",
   "status": "success",
   "rulesOnly": "vi.deˈo"
  },
  {
   "word": "transport",
   "kaikki": "tɾansˈpoɾt",
-  "dictRecord": "/tɾansˈpoɾt/,/tɾɑnsˈpɔɾt/",
-  "ours": "/tɾansˈpoɾt/,/tɾɑnsˈpɔɾt/",
+  "dictRecord": "/tɾansˈpoɾt/",
+  "ours": "/tɾansˈpoɾt/",
   "status": "success",
   "rulesOnly": "tɾansˈpoɾt"
  },
  {
   "word": "random",
   "kaikki": "ˈɾan.dom",
-  "dictRecord": "/ˈɾan.dom/,/ˈɾendɯm/,/ˈɾæn-/",
-  "ours": "/ˈɾan.dom/,/ˈɾendɯm/,/ˈɾæn-/",
+  "dictRecord": "/ˈɾan.dom/,/ˈɾendɯm/",
+  "ours": "/ˈɾan.dom/,/ˈɾendɯm/",
   "status": "success",
   "rulesOnly": "ɾanˈdom"
  },
  {
   "word": "papa",
   "kaikki": "pɑˈpɑ",
-  "dictRecord": "/pɑˈpɑ/,/pʰɑˈpɑ/",
-  "ours": "/pɑˈpɑ/,/pʰɑˈpɑ/",
+  "dictRecord": "/pɑˈpɑ/",
+  "ours": "/pɑˈpɑ/",
   "status": "success",
   "rulesOnly": "paˈpa"
  },
@@ -1954,8 +1954,8 @@
  {
   "word": "batman",
   "kaikki": "batˈman",
-  "dictRecord": "/batˈman/,/ˈbɑt.mɑn/,/bɑtˈmɑn/",
-  "ours": "/batˈman/,/ˈbɑt.mɑn/,/bɑtˈmɑn/",
+  "dictRecord": "/batˈman/,/ˈbɑt.mɑn/",
+  "ours": "/batˈman/,/ˈbɑt.mɑn/",
   "status": "success",
   "rulesOnly": "batˈman"
  },
@@ -1986,8 +1986,8 @@
  {
   "word": "gar",
   "kaikki": "ˈɡaɾ",
-  "dictRecord": "/ˈɡaɾ/,/ɡa̠ɾ̞̊/",
-  "ours": "/ˈɡaɾ/,/ɡa̠ɾ̞̊/",
+  "dictRecord": "/ˈɡaɾ/",
+  "ours": "/ˈɡaɾ/",
   "status": "success",
   "rulesOnly": "ˈɡaɾ"
  },
@@ -2026,8 +2026,8 @@
  {
   "word": "gel",
   "kaikki": "ɟɛl",
-  "dictRecord": "/ɟɛl/,/ɟæl/",
-  "ours": "/ɟɛl/,/ɟæl/",
+  "dictRecord": "/ɟɛl/",
+  "ours": "/ɟɛl/",
   "status": "success",
   "rulesOnly": "ˈɟel"
  },
@@ -2050,8 +2050,8 @@
  {
   "word": "sik",
   "kaikki": "[sic]",
-  "dictRecord": "/sic/",
-  "ours": "/sic/",
+  "dictRecord": null,
+  "ours": "ˈsic",
   "status": "success",
   "rulesOnly": "ˈsic"
  },
@@ -2066,16 +2066,16 @@
  {
   "word": "lira",
   "kaikki": "[l̠ʲí.ɾä]",
-  "dictRecord": "/l̠ʲí.ɾä/",
-  "ours": "/l̠ʲí.ɾä/",
+  "dictRecord": null,
+  "ours": "liˈɾa",
   "status": "success",
   "rulesOnly": "liˈɾa"
  },
  {
   "word": "ada",
   "kaikki": "[ada]",
-  "dictRecord": "/ada/",
-  "ours": "/ada/",
+  "dictRecord": null,
+  "ours": "aˈda",
   "status": "success",
   "rulesOnly": "aˈda"
  },
@@ -2130,8 +2130,8 @@
  {
   "word": "tilde",
   "kaikki": "[tilde]",
-  "dictRecord": "/tilde/",
-  "ours": "/tilde/",
+  "dictRecord": null,
+  "ours": "tilˈde",
   "status": "success",
   "rulesOnly": "tilˈde"
  },
@@ -2218,16 +2218,16 @@
  {
   "word": "eski",
   "kaikki": "[esˈki]",
-  "dictRecord": "/esˈki/",
-  "ours": "/esˈki/",
+  "dictRecord": null,
+  "ours": "esˈci",
   "status": "success",
   "rulesOnly": "esˈci"
  },
  {
   "word": "oğlan",
   "kaikki": "oːˈɫan",
-  "dictRecord": "/oːˈɫan/,/o̞ːˈɫ̪ɑn̪/",
-  "ours": "/oːˈɫan/,/o̞ːˈɫ̪ɑn̪/",
+  "dictRecord": "/oːˈɫan/",
+  "ours": "/oːˈɫan/",
   "status": "success",
   "rulesOnly": "oːˈɫan"
  },
@@ -2282,8 +2282,8 @@
  {
   "word": "lord",
   "kaikki": "[ɫoɾd]",
-  "dictRecord": "/ɫoɾd/",
-  "ours": "/ɫoɾd/",
+  "dictRecord": null,
+  "ours": "ˈɫoɾd",
   "status": "success",
   "rulesOnly": "ˈɫoɾd"
  },
@@ -2314,8 +2314,8 @@
  {
   "word": "malt",
   "kaikki": "[malt]",
-  "dictRecord": "/malt/",
-  "ours": "/malt/",
+  "dictRecord": null,
+  "ours": "ˈmaɫt",
   "status": "success",
   "rulesOnly": "ˈmaɫt"
  },
@@ -2338,8 +2338,8 @@
  {
   "word": "porno",
   "kaikki": "[ˈpoɾno]",
-  "dictRecord": "/ˈpoɾno/",
-  "ours": "/ˈpoɾno/",
+  "dictRecord": null,
+  "ours": "poɾˈno",
   "status": "success",
   "rulesOnly": "poɾˈno"
  },
@@ -2354,16 +2354,16 @@
  {
   "word": "kale",
   "kaikki": "kɑˈle",
-  "dictRecord": "/kɑˈle/,/ka.le/,/kɑ̈.l̠ʲe̞/",
-  "ours": "/kɑˈle/,/ka.le/,/kɑ̈.l̠ʲe̞/",
+  "dictRecord": "/kɑˈle/,/ka.le/",
+  "ours": "/kɑˈle/,/ka.le/",
   "status": "success",
   "rulesOnly": "kaˈle"
  },
  {
   "word": "koza",
   "kaikki": "ˈko.za",
-  "dictRecord": "/ˈko.za/,/ˈkɔzɑ/",
-  "ours": "/ˈko.za/,/ˈkɔzɑ/",
+  "dictRecord": "/ˈko.za/",
+  "ours": "/ˈko.za/",
   "status": "success",
   "rulesOnly": "koˈza"
  },
@@ -2466,8 +2466,8 @@
  {
   "word": "ala",
   "kaikki": "aˈɫa",
-  "dictRecord": "/aˈɫa/,/aːˈlaː/,/ɑˈɫɑ/",
-  "ours": "/aˈɫa/,/aːˈlaː/,/ɑˈɫɑ/",
+  "dictRecord": "/aˈɫa/,/aːˈlaː/",
+  "ours": "/aˈɫa/,/aːˈlaː/",
   "status": "success",
   "rulesOnly": "aˈɫa"
  },
@@ -2482,16 +2482,16 @@
  {
   "word": "hol",
   "kaikki": "[hol]",
-  "dictRecord": "/hol/",
-  "ours": "/hol/",
+  "dictRecord": null,
+  "ours": "ˈhoɫ",
   "status": "success",
   "rulesOnly": "ˈhoɫ"
  },
  {
   "word": "madam",
   "kaikki": "maˈdam",
-  "dictRecord": "/maˈdam/,/mɑˈd̪ɑm/",
-  "ours": "/maˈdam/,/mɑˈd̪ɑm/",
+  "dictRecord": "/maˈdam/",
+  "ours": "/maˈdam/",
   "status": "success",
   "rulesOnly": "maˈdam"
  },
@@ -2578,8 +2578,8 @@
  {
   "word": "su",
   "kaikki": "su",
-  "dictRecord": "/su/,/sʊ/",
-  "ours": "/su/,/sʊ/",
+  "dictRecord": "/su/",
+  "ours": "/su/",
   "status": "success",
   "rulesOnly": "ˈsu"
  },
@@ -2602,8 +2602,8 @@
  {
   "word": "kot",
   "kaikki": "[ˈkot]",
-  "dictRecord": "/ˈkot/",
-  "ours": "/ˈkot/",
+  "dictRecord": null,
+  "ours": "ˈkot",
   "status": "success",
   "rulesOnly": "ˈkot"
  },
@@ -2634,8 +2634,8 @@
  {
   "word": "trans",
   "kaikki": "tɯˈɾans",
-  "dictRecord": "/tɯˈɾans/,/t̪ʰɯˈɾ̞ɑn̪s̪/",
-  "ours": "/tɯˈɾans/,/t̪ʰɯˈɾ̞ɑn̪s̪/",
+  "dictRecord": "/tɯˈɾans/",
+  "ours": "/tɯˈɾans/",
   "status": "success",
   "rulesOnly": "ˈtɾans"
  },
@@ -2658,16 +2658,16 @@
  {
   "word": "pert",
   "kaikki": "[pæɾt]",
-  "dictRecord": "/pæɾt/",
-  "ours": "/pæɾt/",
+  "dictRecord": null,
+  "ours": "ˈpeɾt",
   "status": "success",
   "rulesOnly": "ˈpeɾt"
  },
  {
   "word": "maestro",
   "kaikki": "[maːˈes.tɾo]",
-  "dictRecord": "/maːˈes.tɾo/",
-  "ours": "/maːˈes.tɾo/",
+  "dictRecord": null,
+  "ours": "ma.estˈɾo",
   "status": "success",
   "rulesOnly": "ma.estˈɾo"
  },
@@ -2706,8 +2706,8 @@
  {
   "word": "benzin",
   "kaikki": "benˈzin",
-  "dictRecord": "/benˈzin/,/be̞nˈzin/,/bæ̠nˈzin/",
-  "ours": "/benˈzin/,/be̞nˈzin/,/bæ̠nˈzin/",
+  "dictRecord": "/benˈzin/",
+  "ours": "/benˈzin/",
   "status": "success",
   "rulesOnly": "benˈzin"
  },
@@ -2770,8 +2770,8 @@
  {
   "word": "saga",
   "kaikki": "[ˈsɑɡɑ]",
-  "dictRecord": "/ˈsɑɡɑ/",
-  "ours": "/ˈsɑɡɑ/",
+  "dictRecord": null,
+  "ours": "saˈɡa",
   "status": "success",
   "rulesOnly": "saˈɡa"
  },
@@ -2802,8 +2802,8 @@
  {
   "word": "fen",
   "kaikki": "ˈfen",
-  "dictRecord": "/ˈfen/,/fæn/",
-  "ours": "/ˈfen/,/fæn/",
+  "dictRecord": "/ˈfen/",
+  "ours": "/ˈfen/",
   "status": "success",
   "rulesOnly": "ˈfen"
  },
@@ -2834,8 +2834,8 @@
  {
   "word": "integral",
   "kaikki": "[in.tɛɟ.ˈɾalʲ]",
-  "dictRecord": "/in.tɛɟ.ˈɾalʲ/",
-  "ours": "/in.tɛɟ.ˈɾalʲ/",
+  "dictRecord": null,
+  "ours": "in.teɟˈɾaɫ",
   "status": "success",
   "rulesOnly": "in.teɟˈɾaɫ"
  },
@@ -2882,8 +2882,8 @@
  {
   "word": "dayı",
   "kaikki": "daˈjɯ",
-  "dictRecord": "/daˈjɯ/,/d̪ɑˈjɯ/",
-  "ours": "/daˈjɯ/,/d̪ɑˈjɯ/",
+  "dictRecord": "/daˈjɯ/",
+  "ours": "/daˈjɯ/",
   "status": "success",
   "rulesOnly": "daˈjɯ"
  },
@@ -3122,8 +3122,8 @@
  {
   "word": "avro",
   "kaikki": "ˈav.ɾo",
-  "dictRecord": "/ˈav.ɾo/,/ˈɑv.ɾo/",
-  "ours": "/ˈav.ɾo/,/ˈɑv.ɾo/",
+  "dictRecord": "/ˈav.ɾo/",
+  "ours": "/ˈav.ɾo/",
   "status": "success",
   "rulesOnly": "avˈɾo"
  },
@@ -3218,8 +3218,8 @@
  {
   "word": "ağaççık",
   "kaikki": "[ɑːtʃːɯk]",
-  "dictRecord": "/ɑːtʃːɯk/",
-  "ours": "/ɑːtʃːɯk/",
+  "dictRecord": null,
+  "ours": "a.atˈt͡ʃɯk",
   "status": "success",
   "rulesOnly": "a.atˈt͡ʃɯk"
  },
@@ -3266,8 +3266,8 @@
  {
   "word": "rağmen",
   "kaikki": "ɾaːˈmɛn",
-  "dictRecord": "/ɾaːˈmɛn/,/ɾ̞äːˈmɛn/",
-  "ours": "/ɾaːˈmɛn/,/ɾ̞äːˈmɛn/",
+  "dictRecord": "/ɾaːˈmɛn/",
+  "ours": "/ɾaːˈmɛn/",
   "status": "success",
   "rulesOnly": "ɾaːˈmen"
  },
@@ -3306,8 +3306,8 @@
  {
   "word": "Yeter",
   "kaikki": "jeˈteɾ",
-  "dictRecord": "/je̞ˈt̪æɾ̝̊/,/jeˈtæɾ/,/jeˈteɾ/",
-  "ours": "/je̞ˈt̪æɾ̝̊/,/jeˈtæɾ/,/jeˈteɾ/",
+  "dictRecord": "/jeˈtæɾ/,/jeˈteɾ/",
+  "ours": "/jeˈtæɾ/,/jeˈteɾ/",
   "status": "success",
   "rulesOnly": "jeˈteɾ"
  },
@@ -3330,8 +3330,8 @@
  {
   "word": "değer",
   "kaikki": "deˈjeɾ",
-  "dictRecord": "/deˈjeɾ/,/d̪e̞ˈjɛɾ̥/",
-  "ours": "/deˈjeɾ/,/d̪e̞ˈjɛɾ̥/",
+  "dictRecord": "/deˈjeɾ/",
+  "ours": "/deˈjeɾ/",
   "status": "success",
   "rulesOnly": "deˈ(j)eɾ"
  },
@@ -3362,8 +3362,8 @@
  {
   "word": "Türkoğlu",
   "kaikki": "tyɾ.koːˈɫu",
-  "dictRecord": "/tyɾ.koːˈɫu/,/t̪ʰyɾ.kʰo̞ːˈɫ̪ʊ/",
-  "ours": "/tyɾ.koːˈɫu/,/t̪ʰyɾ.kʰo̞ːˈɫ̪ʊ/",
+  "dictRecord": "/tyɾ.koːˈɫu/",
+  "ours": "/tyɾ.koːˈɫu/",
   "status": "success",
   "rulesOnly": "tyɾ.koːˈɫu"
  },
@@ -3434,8 +3434,8 @@
  {
   "word": "abonelik",
   "kaikki": "[ɑbonelic]",
-  "dictRecord": "/ɑbonelic/",
-  "ours": "/ɑbonelic/",
+  "dictRecord": null,
+  "ours": "a.bo.neˈlic",
   "status": "success",
   "rulesOnly": "a.bo.neˈlic"
  },
@@ -3482,8 +3482,8 @@
  {
   "word": "yoğurtçuluk",
   "kaikki": "[joˈʊrtt͡ʃʊɫʊk]",
-  "dictRecord": "/joˈʊrtt͡ʃʊɫʊk/",
-  "ours": "/joˈʊrtt͡ʃʊɫʊk/",
+  "dictRecord": null,
+  "ours": "jo.uɾt.t͡ʃuˈɫuk",
   "status": "success",
   "rulesOnly": "jo.uɾt.t͡ʃuˈɫuk"
  },
@@ -3498,8 +3498,8 @@
  {
   "word": "trende",
   "kaikki": "[tɾenˈde]",
-  "dictRecord": "/tɾenˈde/",
-  "ours": "/tɾenˈde/",
+  "dictRecord": null,
+  "ours": "tɾenˈde",
   "status": "success",
   "rulesOnly": "tɾenˈde"
  },
@@ -3522,16 +3522,16 @@
  {
   "word": "sporcuyu",
   "kaikki": "[spɔɾd͡ʒʊˈjʊ]",
-  "dictRecord": "/spɔɾd͡ʒʊˈjʊ/",
-  "ours": "/spɔɾd͡ʒʊˈjʊ/",
+  "dictRecord": null,
+  "ours": "spoɾ.d͡ʒuˈju",
   "status": "success",
   "rulesOnly": "spoɾ.d͡ʒuˈju"
  },
  {
   "word": "sporcular",
   "kaikki": "[spɔɾd͡ʒʊˈɫaɾ]",
-  "dictRecord": "/spɔɾd͡ʒʊˈɫaɾ/",
-  "ours": "/spɔɾd͡ʒʊˈɫaɾ/",
+  "dictRecord": null,
+  "ours": "spoɾ.d͡ʒuˈɫaɾ",
   "status": "success",
   "rulesOnly": "spoɾ.d͡ʒuˈɫaɾ"
  },
@@ -3546,8 +3546,8 @@
  {
   "word": "acentelik",
   "kaikki": "[ɑd͡ʒæntelic]",
-  "dictRecord": "/ɑd͡ʒæntelic/",
-  "ours": "/ɑd͡ʒæntelic/",
+  "dictRecord": null,
+  "ours": "a.d͡ʒen.teˈlic",
   "status": "success",
   "rulesOnly": "a.d͡ʒen.teˈlic"
  },
@@ -3586,16 +3586,16 @@
  {
   "word": "Adalet",
   "kaikki": "a.daːˈlet",
-  "dictRecord": "/a.daːˈlet/,/a.daː.let/,/ä.d̪äː.l̠ʲe̞t̪/",
-  "ours": "/a.daːˈlet/,/a.daː.let/,/ä.d̪äː.l̠ʲe̞t̪/",
+  "dictRecord": "/a.daːˈlet/,/a.daː.let/",
+  "ours": "/a.daːˈlet/,/a.daː.let/",
   "status": "success",
   "rulesOnly": "a.daˈlet"
  },
  {
   "word": "adaletli",
   "kaikki": "a.daː.let.li",
-  "dictRecord": "/a.daː.let.li/,/ä.d̪äː.l̠ʲe̞t̪.l̠ʲɪ/",
-  "ours": "/a.daː.let.li/,/ä.d̪äː.l̠ʲe̞t̪.l̠ʲɪ/",
+  "dictRecord": "/a.daː.let.li/",
+  "ours": "/a.daː.let.li/",
   "status": "success",
   "rulesOnly": "a.da.letˈli"
  },
@@ -3698,16 +3698,16 @@
  {
   "word": "fayton",
   "kaikki": "[fajˈton]",
-  "dictRecord": "/fajˈton/",
-  "ours": "/fajˈton/",
+  "dictRecord": null,
+  "ours": "fajˈton",
   "status": "success",
   "rulesOnly": "fajˈton"
  },
  {
   "word": "babalı",
   "kaikki": "[babaɫɯ]",
-  "dictRecord": "/babaɫɯ/",
-  "ours": "/babaɫɯ/",
+  "dictRecord": null,
+  "ours": "ba.baˈɫɯ",
   "status": "success",
   "rulesOnly": "ba.baˈɫɯ"
  },
@@ -3850,8 +3850,8 @@
  {
   "word": "devam",
   "kaikki": "[deˈvam]",
-  "dictRecord": "/deˈvam/",
-  "ours": "/deˈvam/",
+  "dictRecord": null,
+  "ours": "deˈvam",
   "status": "success",
   "rulesOnly": "deˈvam"
  },
@@ -3874,8 +3874,8 @@
  {
   "word": "ölümlülük",
   "kaikki": "[œɫymɫyɫyc]",
-  "dictRecord": "/œɫymɫyɫyc/",
-  "ours": "/œɫymɫyɫyc/",
+  "dictRecord": null,
+  "ours": "ø.lym.lyˈlyc",
   "status": "success",
   "rulesOnly": "ø.lym.lyˈlyc"
  },
@@ -3890,8 +3890,8 @@
  {
   "word": "Uygurca",
   "kaikki": "uj.ɡúɾ.d͡ʒä",
-  "dictRecord": "/uj.ɡúɾ.d͡ʒä/,/uj.ɡúɾ̞.d͡ʒä/",
-  "ours": "/uj.ɡúɾ.d͡ʒä/,/uj.ɡúɾ̞.d͡ʒä/",
+  "dictRecord": "/uj.ɡúɾ.d͡ʒä/",
+  "ours": "/uj.ɡúɾ.d͡ʒä/",
   "status": "success",
   "rulesOnly": "uj.ɡuɾˈd͡ʒa"
  },
@@ -3962,8 +3962,8 @@
  {
   "word": "vejetaryen",
   "kaikki": "veʒetɑɾˈjæn",
-  "dictRecord": "/veʒetɑɾˈjæn/,/ve̞ʒe̞tæɾˈjɑn/",
-  "ours": "/veʒetɑɾˈjæn/,/ve̞ʒe̞tæɾˈjɑn/",
+  "dictRecord": "/veʒetɑɾˈjæn/",
+  "ours": "/veʒetɑɾˈjæn/",
   "status": "success",
   "rulesOnly": "ve.ʒe.taɾˈjen"
  },
@@ -4138,8 +4138,8 @@
  {
   "word": "valör",
   "kaikki": "vaˈløɾ",
-  "dictRecord": "/vaˈløɾ/,/vɑˈlʲœɾ̞̊/",
-  "ours": "/vaˈløɾ/,/vɑˈlʲœɾ̞̊/",
+  "dictRecord": "/vaˈløɾ/",
+  "ours": "/vaˈløɾ/",
   "status": "success",
   "rulesOnly": "vaˈløɾ"
  },
@@ -4226,8 +4226,8 @@
  {
   "word": "spekülatör",
   "kaikki": "spe.cy.ɫaˈtøɾ",
-  "dictRecord": "/spe.cy.ɫaˈtøɾ/,/s̪pʰe̞cʰylʲɑˈt̪ʰœɾ̞̊/",
-  "ours": "/spe.cy.ɫaˈtøɾ/,/s̪pʰe̞cʰylʲɑˈt̪ʰœɾ̞̊/",
+  "dictRecord": "/spe.cy.ɫaˈtøɾ/",
+  "ours": "/spe.cy.ɫaˈtøɾ/",
   "status": "success",
   "rulesOnly": "spe.cy.ɫaˈtøɾ"
  },
@@ -4562,8 +4562,8 @@
  {
   "word": "müşahede",
   "kaikki": "[my.ʃaːheˈde]",
-  "dictRecord": "/my.ʃaːheˈde/",
-  "ours": "/my.ʃaːheˈde/",
+  "dictRecord": null,
+  "ours": "my.ʃa.heˈde",
   "status": "success",
   "rulesOnly": "my.ʃa.heˈde"
  },
@@ -5386,8 +5386,8 @@
  {
   "word": "fennî",
   "kaikki": "ˈfen.niː",
-  "dictRecord": "/ˈfen.niː/,/ˈfænːiː/",
-  "ours": "/ˈfen.niː/,/ˈfænːiː/",
+  "dictRecord": "/ˈfen.niː/",
+  "ours": "/ˈfen.niː/",
   "status": "success",
   "rulesOnly": "fenˈniː"
  },
@@ -5514,8 +5514,8 @@
  {
   "word": "telsiz",
   "kaikki": "telˈsiz",
-  "dictRecord": "/telˈsiz/,/t̪æl̠̊ʲˈs̪iz̪̊/",
-  "ours": "/telˈsiz/,/t̪æl̠̊ʲˈs̪iz̪̊/",
+  "dictRecord": "/telˈsiz/",
+  "ours": "/telˈsiz/",
   "status": "success",
   "rulesOnly": "telˈsiz"
  },
@@ -5658,24 +5658,24 @@
  {
   "word": "ahlaksızlaştırmak",
   "kaikki": "[ah.lak.sɯz.ɫaʃ.tɯɾˈmak]",
-  "dictRecord": "/ah.lak.sɯz.ɫaʃ.tɯɾˈmak/",
-  "ours": "/ah.lak.sɯz.ɫaʃ.tɯɾˈmak/",
+  "dictRecord": null,
+  "ours": "ah.ɫak.sɯz.ɫaʃ.tɯɾˈmak",
   "status": "success",
   "rulesOnly": "ah.ɫak.sɯz.ɫaʃ.tɯɾˈmak"
  },
  {
   "word": "zenginleştirmek",
   "kaikki": "[zeɲ.ɟin.leʃ.tiɾˈmec]",
-  "dictRecord": "/zeɲ.ɟin.leʃ.tiɾˈmec/",
-  "ours": "/zeɲ.ɟin.leʃ.tiɾˈmec/",
+  "dictRecord": null,
+  "ours": "zen.ɟin.leʃ.tiɾˈmec",
   "status": "success",
   "rulesOnly": "zen.ɟin.leʃ.tiɾˈmec"
  },
  {
   "word": "kararlaştırılmak",
   "kaikki": "[ka.ɾaɾ.ɫaʃ.tɯ.ɾɯɫˈmak]",
-  "dictRecord": "/ka.ɾaɾ.ɫaʃ.tɯ.ɾɯɫˈmak/",
-  "ours": "/ka.ɾaɾ.ɫaʃ.tɯ.ɾɯɫˈmak/",
+  "dictRecord": null,
+  "ours": "ka.ɾaɾ.ɫaʃ.tɯ.ɾɯɫˈmak",
   "status": "success",
   "rulesOnly": "ka.ɾaɾ.ɫaʃ.tɯ.ɾɯɫˈmak"
  },
@@ -6010,8 +6010,8 @@
  {
   "word": "atamak",
   "kaikki": "a.taˈmak",
-  "dictRecord": "/a.taˈmak/,/ɑ.tɑˈmɑk/",
-  "ours": "/a.taˈmak/,/ɑ.tɑˈmɑk/",
+  "dictRecord": "/a.taˈmak/",
+  "ours": "/a.taˈmak/",
   "status": "success",
   "rulesOnly": "a.taˈmak"
  },
@@ -6106,8 +6106,8 @@
  {
   "word": "devrimci",
   "kaikki": "[dɛvɾimˈd͡ʒi]",
-  "dictRecord": "/dɛvɾimˈd͡ʒi/",
-  "ours": "/dɛvɾimˈd͡ʒi/",
+  "dictRecord": null,
+  "ours": "dev.ɾimˈd͡ʒi",
   "status": "success",
   "rulesOnly": "dev.ɾimˈd͡ʒi"
  },
@@ -6130,8 +6130,8 @@
  {
   "word": "pişmaniye",
   "kaikki": "piʃ.maː.niˈje",
-  "dictRecord": "/piʃ.maː.niˈje/,/piʃ.mɑː.niˈjɛ/",
-  "ours": "/piʃ.maː.niˈje/,/piʃ.mɑː.niˈjɛ/",
+  "dictRecord": "/piʃ.maː.niˈje/",
+  "ours": "/piʃ.maː.niˈje/",
   "status": "success",
   "rulesOnly": "piʃ.ma.niˈje"
  },
@@ -6154,8 +6154,8 @@
  {
   "word": "kirti",
   "kaikki": "cirˈti",
-  "dictRecord": "/cirˈti/,/cerˈti/",
-  "ours": "/cirˈti/,/cerˈti/",
+  "dictRecord": "/cirˈti/",
+  "ours": "/cirˈti/",
   "status": "success",
   "rulesOnly": "ciɾˈti"
  },

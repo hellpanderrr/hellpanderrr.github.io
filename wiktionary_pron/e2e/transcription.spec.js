@@ -50,13 +50,17 @@ test.describe("IPA transcriber", () => {
   test("Turkish: lexicon lookup with rules fallback", async ({ page }) => {
     await page.goto(APP);
     await selectLanguage(page, "Turkish");
-    // kitap is in the Kaikki lexicon (first variant /ciˈtap/); commas from
-    // multi-variant records are stripped by the display layer.
+    // Phonemic-only lexicon (broad /…/ spans; narrow […] dropped by the
+    // builder). kitap's Kaikki record is /ciˈtap/ + [cʰiˈt̪ʰa̠p] — only the
+    // broad form is stored, so no .multiple-values and no cycling.
     await transcribe(page, "kitap");
     await expect(page.locator("#result .ipa").first()).toContainText(
       "ciˈtap",
       { timeout: 30_000 },
     );
+    await expect(
+      page.locator("#result .ipa.multiple-values"),
+    ).toHaveCount(0);
     // kâr proves the lexicon path: Kaikki lists /ˈcaːɾ/ (with length) while
     // the Lua rules alone give /ˈcaɾ/.
     await transcribe(page, "kâr");
@@ -64,13 +68,12 @@ test.describe("IPA transcriber", () => {
       "caːɾ",
       { timeout: 30_000 },
     );
-    // güzellik is in the lexicon as narrow [ɟyzælːic] (the platform-verified
-    // Wiktionary form). A word absent from the lexicon still transcribes via
-    // Lua rules — "güzellikler" (plural) exercises that fallback path:
-    // rules give /ɟy.zel.licˈleɾ/ (see validate.mjs Node probe).
+    // güzellik is attested ONLY as narrow [ɟyzælːic], so the phonemic-only
+    // lexicon omits it and the Lua rules supply /ɟy.zelˈlic/. The plural
+    // güzellikler (also absent) exercises the same fallback.
     await transcribe(page, "güzellik");
     await expect(page.locator("#result .ipa").first()).toContainText(
-      "ɟyzælːic",
+      "ɟy.zelˈlic",
       { timeout: 30_000 },
     );
     await transcribe(page, "güzellikler");
@@ -78,23 +81,29 @@ test.describe("IPA transcriber", () => {
       "ɟy.zel.licˈleɾ",
       { timeout: 30_000 },
     );
-    // Click-cycling: kitab has 2 lexicon variants; .multiple-values marks
-    // it and a click advances to the next variant (wraps after the last).
-    await transcribe(page, "kitap");
-    const kitapCell = page.locator("#result .ipa.multiple-values").first();
-    await expect(kitapCell).toBeVisible({ timeout: 30_000 });
-    const before = (await kitapCell.textContent()).trim();
-    await kitapCell.click();
+    // Click-cycling on a genuinely multi-variant broad entry: istanbul has
+    // three /…/ variants; click advances and wraps.
+    await transcribe(page, "istanbul");
+    const istCell = page.locator("#result .ipa.multiple-values").first();
+    await expect(istCell).toBeVisible({ timeout: 30_000 });
+    const before = (await istCell.textContent()).trim();
+    await istCell.click();
     await expect
-      .poll(async () => (await kitapCell.textContent()).trim(), {
+      .poll(async () => (await istCell.textContent()).trim(), {
         timeout: 10_000,
       })
       .not.toEqual(before);
-    const after1 = (await kitapCell.textContent()).trim();
-    expect(after1).toContain("t̪ʰa̠p"); // narrow second variant
-    await kitapCell.click();
+    const after1 = (await istCell.textContent()).trim();
+    expect(after1).toContain("tam"); // second broad variant /isˈtam.buɫ/
+    await istCell.click();
     await expect
-      .poll(async () => (await kitapCell.textContent()).trim(), {
+      .poll(async () => (await istCell.textContent()).trim(), {
+        timeout: 10_000,
+      })
+      .not.toEqual(after1);
+    await istCell.click();
+    await expect
+      .poll(async () => (await istCell.textContent()).trim(), {
         timeout: 10_000,
       })
       .toEqual(before); // wrapped to first variant

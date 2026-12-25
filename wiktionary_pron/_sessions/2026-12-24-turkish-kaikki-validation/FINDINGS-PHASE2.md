@@ -13,36 +13,40 @@ Validator harness: `validate_phase2.mjs` in this directory (reads
 `utils/tr_lexicon.zip` via local-file-header + `inflateRawSync`, then
 `JSON.parse` -> `Map`, matching `lexicon_loader_worker.js` and `loadLexicon()`).
 
+> **Amendment 2026-12-25 — phonemic only.** The first build kept narrow
+> bracketed transcriptions `[…]` as cycling variants next to broad `/…/`
+> forms (Wiktionary lists both: `IPA: /ciˈtap/, [cʰiˈt̪ʰa̠p]`). The site's
+> Turkish form is Phonemic, so mixing levels in one click-cycle is wrong —
+> the narrow forms also render as cramped pseudo-small text. The builder
+> now keeps **broad `/…/` spans only**; bracket-only words (1,799 in the
+> earlier count, e.g. `güzellik` `[ɟyzælːic]`) drop to rules fallback.
+> Numbers below are the amended build; the original counts are preserved
+> in the amendment note at the end.
+
 ## Build counts
 
 | item | count |
 |---|---|
 | total sense lines | 46,254 (42,452 distinct word strings; 462,889,173 bytes) |
 | sense lines with no `sounds` | 26,521 |
-| sense lines with `sounds` but no non-empty `ipa` | 663 |
+| sense lines with `sounds` but no **broad** `/…/` IPA | 2,358 (narrow-only or no IPA) |
 | sense lines dropped: word has spaces or chars outside Turkish alphabet + âîû | 2,388 |
 | sense lines with `bad_json` / `bad_word` | 0 / 0 |
-| distinct word strings with ≥1 usable IPA (before lowercase collision) | 14,550 |
-| **distinct words kept (lowercase keys)** | **14,356** (194 case-fold collisions) |
-| multi-variant words (comma-joined, max 3) | 2,278 (15.9%) |
+| distinct keys with ≥1 broad IPA (before Turkish-fold collision) | 12,844 |
+| **distinct words kept (Turkish-folded keys)** | **12,844** |
+| multi-variant words (comma-joined broad forms, max 3) | 1,219 (9.5%) |
 | empty/disallowed-IPA drops after normalization | 0 (`<`/`>`: 0 in this dump) |
-| `lexicon.json` / `tr_lexicon.zip` size | 437,391 B / **163,911 B** (160 KB, deflated, single member) |
+| `lexicon.json` / `tr_lexicon.zip` size | 372,830 B / **139,126 B** (136 KB, deflated, single member) |
 
-**Normalization & key decisions.** Surrounding `[]` or `//` stripped and
-re-wrapped in `/.../`; stress `ˈ`/`ˌ`, syllable `.` and length `ː` preserved.
-Multiple distinct IPAs per word are comma-joined (`/a/,/b/`, max 3), ordered
-by descending frequency across senses with ties preferring slash (broad)
-over bracket (narrow) forms, then first appearance. Keys are `word.lower()`,
-never Title-case: `lookupInLexicon` tries exact then `.toLowerCase()` only.
-Python `str.lower()` and JS `toLowerCase()` agree on `İ` -> `i` + U+0307, so
-capitalized `İstanbul` resolves to key `i̇stanbul`. Multiword and
-apostrophe-containing keys (e.g. `Kur'an`) are dropped as unreachable or
-outside the allowed alphabet. Narrow bracketed `[...]` transcriptions are
-kept as secondary variants (they carry real Wiktionary data and match the
-lt_lexicon.zip standard of retaining fine phonetic marks). Foreign-looking
-single words in Turkish spelling are **deliberately NOT filtered out** — the
-lexicon is a lookup cache, not a vocabulary whitelist, so an attested
-foreign word's IPA is preferable to rules guessing on it.
+**Normalization & key decisions.** Only slash-delimited broad spans are kept
+(`BROAD_SPAN = /([^/\[\]]+)/`); bracketed narrow spans are dropped. Stress
+`ˈ`/`ˌ`, syllable `.` and length `ː` preserved. Multiple distinct broad IPAs
+per word are comma-joined (`/a/,/b/`, max 3), ordered by descending frequency
+across senses, ties by first appearance. Keys use Turkish-aware folding
+(`I→ı`, `İ→i`, then lower; PR #16 review fix) in the builder and identically
+in `lookupInLexicon` + chunk prefetch, so `KIR → kır`, `İSTANBUL → istanbul`.
+Multiword/apostrophe keys are dropped as unreachable. Foreign-looking single
+words in Turkish spelling are **deliberately NOT filtered out**.
 
 ## Engine comparison (re-run of `validate.mjs`, 937 sampled words)
 
@@ -52,16 +56,16 @@ Ran `get_ipa_no_cache(word, "Turkish;Default;Phonemic")` with
 
 | metric | value |
 |---|---|
-| sampled words found in lexicon | **860/937 (91.8%)** |
-| sampled words falling back to rules | **77/937 (8.2%)** |
-| found words where engine returned the `dictRecord` verbatim | **860/860 (100%)** |
-| exact match, first variant vs Kaikki sample (incl. stress / ignoring stress & dots) | **856/860 (99.5%)** / **857/860 (99.7%)** |
-| exact match, **any** comma-joined variant vs Kaikki sample (incl. stress / ignoring stress & dots) | **859/860 (99.9%)** / **860/860 (100%)** |
-| exact match, full engine output string vs Kaikki first value | 732/860 (85.1%) — 128 found words have comma-joined variants, so the string intentionally includes alternatives |
-| rules fallback output identical to rules-only run | **77/77 (100%)** |
+| sampled words found in lexicon | **803/937 (85.7%)** |
+| sampled words falling back to rules | **134/937 (14.3%)** |
+| found words where engine returned the `dictRecord` verbatim | **803/803 (100%)** |
+| exact match, first variant vs Kaikki sample (incl. stress / ignoring stress & dots) | **800/803 (99.6%)** / **801/803 (99.8%)** |
+| exact match, **any** comma-joined broad variant vs Kaikki sample (incl. / ignoring stress) | **803/803 (100%)** / **803/803 (100%)** |
+| exact match, full engine output string vs Kaikki first value | 733/803 (91.3%) — found words with comma-joined variants intentionally include alternatives |
+| rules fallback output identical to rules-only run | **130/134 (97.0%)** — 4 narrow-only words now get rules output instead of their old narrow lexicon value |
 | throws / status != success | 0 / 0 |
 
-**Divergence classes (hand-verified).** The 4 first-variant differences
+**Divergence classes (hand-verified).** The first-variant differences
 (`bir`, `Yeter`, `Çakır`, and `he` under stress) are all multi-variant entries
 where frequency ranking promoted another attested variant ahead of the one
 `kaikki_sample.json` took (first `sounds[].ipa`); the sample's value is still
@@ -72,32 +76,35 @@ validation, confirming rules fallback is intact.
 
 **Not hand-verified.** No full-corpus IPA accuracy audit was performed; the
 937-word sample is the same range sample used in `FINDINGS.md`, so its
-91.8% coverage is sample-specific, not a claim about the whole 42k-word
-dictionary. Kaikki's `[...]` narrow transcriptions are included as variants
-and may differ from broad phonemic rules on stress/length/vowel quality.
+85.7% coverage is sample-specific, not a claim about the whole 42k-word
+dictionary. Narrow-only words (57 of the 134 fallbacks) now use rules
+output, which may differ from their Wiktionary narrow form on detail.
 
 ## Spot-check (unzipped `lexicon.json`, lookup semantics)
 
 | word | lookup key | value |
 |---|---|---|
-| kitap | `kitap` | `/ciˈtap/,/cʰiˈt̪ʰa̠p/` |
+| kitap | `kitap` | `/ciˈtap/` |
 | ev | `ev` | `/ˈev/` |
-| güzel | `güzel` | `/ɟyˈzel/,/ɟyˈz̪æl̠̊ʲ/` |
-| dağ | `dağ` | `/ˈdaː/,/ˈd̪ɑː/` |
+| güzel | `güzel` | `/ɟyˈzel/` |
+| dağ | `dağ` | `/ˈdaː/` |
 | kâr | `kâr` | `/ˈcaːɾ/` |
 | araba | `araba` | `/ɑ.ɾɑ.ˈbɑ/` |
-| okul | `okul` | `/oˈkuɫ/,/o̞ˈkuɫ̪/` |
-| İstanbul | `i̇stanbul` (`i` + U+0307) | `/isˈtan.buɫ/,/isˈtam.buɫ/,/ɯsˈtan.buɫ/` |
-| hâl (circumflex) | `hâl` | `/ˈhal/,/haːˈli/` |
-| günahkâr (ğ + circumflex) | `günahkâr` | `/ɟy.nahˈcaɾ/,/ɟy.nah.caːˈɾɯ/` |
+| okul | `okul` | `/oˈkuɫ/` |
+| İstanbul | `istanbul` | `/isˈtan.buɫ/,/isˈtam.buɫ/,/ɯsˈtan.buɫ/` |
+| hâl (circumflex) | `hâl` | `/hal/` |
+| günahkâr (ğ + circumflex) | `günahkâr` | `/ɟy.nahˈcaɾ/` |
+| güzellik (narrow-only `[ɟyzælːic]`) | — | *(absent → rules `/ɟy.zelˈlic/`)* |
 
 **Caveats to flag.** (1) Values include slashes (`/…/`), matching
-lt_lexicon.zip; callers expecting a bare IPA string must strip them or cycle
-comma-joined variants via `all_values`. (2) `İstanbul` matches only from the
-dotted capital `İ`; typed lowercase `istanbul` (plain ASCII `i`) does not
-match key `i̇stanbul` and falls back to rules, because Kaikki has no IPA for
-the ASCII-`I` headword `Istanbul`. (3) 14,356 keys is ~33.8% of the 42,452
-distinct words reported for this dump by the earlier FINDINGS.md sampling —
-the difference is words whose Kaikki senses have no `sounds[].ipa` plus
-dropped multiword/non-Turkish keys; the 91.8% sample hit rate is on the
-IPA-bearing sample, not on arbitrary Turkish vocabulary.
+lt_lexicon.zip; the display layer strips them (`processGermanIpa`) and cycles
+comma-joined variants via `all_values`. (2) Turkish-aware folding resolves
+`İSTANBUL`/`istanbul`/`Istanbul`-style inputs to the same key (wave-1 fix).
+(3) 12,844 keys is ~30.3% of the 42,452 distinct words in this dump — the
+rest have no broad IPA (narrow-only or none) or were dropped as
+multiword/non-Turkish keys; the hit rate is on the IPA-bearing sample.
+
+**Original build (superseded).** 14,356 keys incl. narrow variants (2,278
+multi-variant, 160 KB zip); sample hit 860/937; spot values included
+`kitap → /ciˈtap/,/cʰiˈt̪ʰa̠p/`, `güzellik → [ɟyzælːic]` re-wrapped. Kept for
+the audit trail; do not rebuild from it.

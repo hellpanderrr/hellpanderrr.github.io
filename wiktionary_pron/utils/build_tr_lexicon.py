@@ -10,23 +10,24 @@ Format decisions (matching the Lithuanian/Czech standard loaded by
 scripts/lexicon.js -> lexicon_loader_worker.js -> JSON.parse -> Map):
 
 * Flat JSON object with one member `lexicon.json`, deflated inside the zip.
-* Values are slash-delimited IPA strings, e.g. "/ciˈtap/". Surrounding `[]` or
-  `//` are stripped and re-wrapped in slashes; stress (ˈ, ˌ), syllable dots (.)
-  and length (ː) are kept as-is. A sound string containing several delimited
-  IPA spans (e.g. "/a/ [a]") yields one normalized IPA per span.
-* Multiple distinct IPAs for the same word are comma-joined as "/a/,/b/" in
-  the same string (the flat dict value is a string, as in lt_lexicon.zip),
-  capped at 3 variants. Order: descending frequency across all senses; ties
-  broken by preferring slash-delimited (broad phonemic) transcriptions over
-  bracketed (narrow phonetic) ones, then by first appearance. Using frequency
-  first keeps the most-attested pronunciation primary while the tie-break
-  avoids leading with narrow allophones when a broad form is equally common.
+* **Phonemic only.** Values are slash-delimited broad IPAs (`/…/`). Narrow
+  bracketed transcriptions (`[…]`) are DROPPED entirely: Wiktionary lists
+  phonemic and phonetic side by side (`IPA: /ciˈtap/, [cʰiˈt̪ʰa̠p]`), and
+  the site's Turkish form is Phonemic — mixing the two in one cycling list
+  (the first build did this) shows dental diacritics as pseudo-variants.
+  Words attested ONLY in brackets (`güzellik` `[ɟyzælːic]`) are omitted and
+  fall back to the Lua rules (`/ɟy.zelˈlic/`). Counts below track both.
+* Multiple distinct broad IPAs for the same word are comma-joined as
+  "/a/,/b/" (the flat dict value is a string, as in lt_lexicon.zip),
+  capped at 3 variants, ordered by descending frequency across senses,
+  ties by first appearance.
 * Keys are folded with Turkish-aware lowercasing (I -> ı, İ -> i, then
   lower). Plain lower() maps I -> i and İ -> i + U+0307, which poisoned the
   keys: "i" held the dotless-/ɯ/ value and "i̇stanbul" (with combining dot,
   71 keys) was unreachable from ASCII input. `lookupInLexicon`
   (scripts/utils.js) applies the identical fold for Turkish before lookup,
-  so capitalized KIR / İSTANBUL resolve to kır / istanbul.
+  so capitalized KIR / İSTANBUL resolve to kır / istanbul. The zip filename
+  is the chunk-store version key, so rebuilding invalidates stale chunks.
 * Word keys outside the Turkish alphabet + âîû and keys containing whitespace
   are dropped: sanitize() keeps letters/marks/hyphen/apostrophe and lookup is
   single-token, so multiword and non-Turkish-script keys are unreachable dead
@@ -62,30 +63,21 @@ ALLOWED_WORD_CHARS = frozenset(
     "âîûÂÎÛ"
 )
 
-# Either /.../ or [...]; allow multiple delimited spans in one sounds[].ipa.
-IPA_SPAN = re.compile(r"[/\[]([^/\[\]]+)[/\]]")
+# Slash-delimited (broad phonemic) spans only. Bracketed (narrow phonetic)
+# spans are ignored: the site's Turkish form is Phonemic.
+BROAD_SPAN = re.compile(r"/([^/\[\]]+)/")
 
 
-def normalize_ipa(raw):
-    """Return [(ipa, is_broad)] from a raw IPA field. is_broad = slash-delimited."""
+def normalize_broad(raw):
+    """Return cleaned broad-phonemic IPA strings from a raw IPA field."""
     if not isinstance(raw, str) or not raw.strip():
         return []
-    raw = raw.strip()
     out = []
-    for m in IPA_SPAN.finditer(raw):
-        ipa = m.group(1).strip().strip("/[]").strip()
+    for m in BROAD_SPAN.finditer(raw):
+        ipa = m.group(1).strip()
         if not ipa or "<" in ipa or ">" in ipa:
             continue
-        out.append((ipa, raw[m.start()] == "/"))
-    if not out:
-        # Unbalanced or undelimited: strip outer delimiters if paired.
-        body = raw
-        broad = body.startswith("/")
-        if len(body) >= 2 and body[0] in "/[" and body[-1] in "/]":
-            body = body[1:-1]
-        ipa = body.strip().strip("/[]").strip()
-        if ipa and "<" not in ipa and ">" not in ipa:
-            out.append((ipa, broad))
+        out.append(ipa)
     return out
 
 
@@ -97,10 +89,9 @@ def word_ok(word):
 
 def build(source, output):
     counts = collections.Counter()
-    # word -> ipa -> [count, first_seen_index, is_broad]
+    # key -> ipa -> [count, first_seen_index]
     per_word = collections.defaultdict(lambda: collections.defaultdict(list))
     all_words = set()
-    ipa_words = set()
     order = 0
 
     with open(source, "r", encoding="utf-8") as fh:
@@ -134,7 +125,6 @@ def build(source, output):
                 continue
 
             key = word.replace("I", "ı").replace("İ", "i").lower()
-            # Collect broad/narrow flag alongside frequency, keeping sound order.
             ipa_count = 0
             for sound in sounds:
                 if not isinstance(sound, dict):
@@ -142,27 +132,26 @@ def build(source, output):
                 raw = sound.get("ipa")
                 if not isinstance(raw, str) or not raw.strip():
                     continue
-                for ipa, is_broad in normalize_ipa(raw):
+                for ipa in normalize_broad(raw):
                     slot = per_word[key][ipa]
                     if not slot:
-                        slot.extend([0, order, 1 if is_broad else 0])
+                        slot.extend([0, order])
                     slot[0] += 1
                     order += 1
                     ipa_count += 1
             if ipa_count == 0:
-                counts["no_ipa"] += 1
+                counts["no_broad_ipa"] += 1
             else:
-                ipa_words.add(word)
+                counts["senses_with_broad_ipa"] += 1
 
     counts["distinct_words_total"] = len(all_words)
-    counts["distinct_words_with_ipa"] = len(ipa_words)
-    counts["words_with_ipa_before_ipa_filter"] = len(per_word)
+    counts["words_with_broad_ipa_before_collapse"] = len(per_word)
 
     lexicon = {}
     for key, variants in per_word.items():
         ranked = sorted(
             variants.items(),
-            key=lambda item: (-item[1][0], -item[1][2], item[1][1]),
+            key=lambda item: (-item[1][0], item[1][1]),
         )
         chosen = [ipa for ipa, _ in ranked[:MAX_VARIANTS]]
         chosen = ["/" + ipa + "/" for ipa in chosen if ipa]

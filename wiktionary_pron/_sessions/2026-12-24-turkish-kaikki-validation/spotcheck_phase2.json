@@ -2,7 +2,7 @@
  {
   "word": "kitap",
   "lookupKey": "kitap",
-  "ipa": "/ciˈtap/,/cʰiˈt̪ʰa̠p/"
+  "ipa": "/ciˈtap/"
  },
  {
   "word": "ev",
@@ -12,12 +12,12 @@
  {
   "word": "güzel",
   "lookupKey": "güzel",
-  "ipa": "/ɟyˈzel/,/ɟyˈz̪æl̠̊ʲ/"
+  "ipa": "/ɟyˈzel/"
  },
  {
   "word": "dağ",
   "lookupKey": "dağ",
-  "ipa": "/ˈdaː/,/ˈd̪ɑː/"
+  "ipa": "/ˈdaː/"
  },
  {
   "word": "kâr",
@@ -32,7 +32,7 @@
  {
   "word": "okul",
   "lookupKey": "okul",
-  "ipa": "/oˈkuɫ/,/o̞ˈkuɫ̪/"
+  "ipa": "/oˈkuɫ/"
  },
  {
   "word": "İstanbul",
