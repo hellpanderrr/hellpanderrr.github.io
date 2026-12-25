@@ -47,6 +47,68 @@ test.describe("IPA transcriber", () => {
     );
   });
 
+  test("Turkish: lexicon lookup with rules fallback", async ({ page }) => {
+    await page.goto(APP);
+    await selectLanguage(page, "Turkish");
+    // Phonemic-only lexicon (broad /…/ spans; narrow […] dropped by the
+    // builder). kitap's Kaikki record is /ciˈtap/ + [cʰiˈt̪ʰa̠p] — only the
+    // broad form is stored, so no .multiple-values and no cycling.
+    await transcribe(page, "kitap");
+    await expect(page.locator("#result .ipa").first()).toContainText(
+      "ciˈtap",
+      { timeout: 30_000 },
+    );
+    await expect(
+      page.locator("#result .ipa.multiple-values"),
+    ).toHaveCount(0);
+    // kâr proves the lexicon path: Kaikki lists /ˈcaːɾ/ (with length) while
+    // the Lua rules alone give /ˈcaɾ/.
+    await transcribe(page, "kâr");
+    await expect(page.locator("#result .ipa").first()).toContainText(
+      "caːɾ",
+      { timeout: 30_000 },
+    );
+    // güzellik is attested ONLY as narrow [ɟyzælːic], so the phonemic-only
+    // lexicon omits it and the Lua rules supply /ɟy.zelˈlic/. The plural
+    // güzellikler (also absent) exercises the same fallback.
+    await transcribe(page, "güzellik");
+    await expect(page.locator("#result .ipa").first()).toContainText(
+      "ɟy.zelˈlic",
+      { timeout: 30_000 },
+    );
+    await transcribe(page, "güzellikler");
+    await expect(page.locator("#result .ipa").first()).toContainText(
+      "ɟy.zel.licˈleɾ",
+      { timeout: 30_000 },
+    );
+    // Click-cycling on a genuinely multi-variant broad entry: istanbul has
+    // three /…/ variants; click advances and wraps.
+    await transcribe(page, "istanbul");
+    const istCell = page.locator("#result .ipa.multiple-values").first();
+    await expect(istCell).toBeVisible({ timeout: 30_000 });
+    const before = (await istCell.textContent()).trim();
+    await istCell.click();
+    await expect
+      .poll(async () => (await istCell.textContent()).trim(), {
+        timeout: 10_000,
+      })
+      .not.toEqual(before);
+    const after1 = (await istCell.textContent()).trim();
+    expect(after1).toContain("tam"); // second broad variant /isˈtam.buɫ/
+    await istCell.click();
+    await expect
+      .poll(async () => (await istCell.textContent()).trim(), {
+        timeout: 10_000,
+      })
+      .not.toEqual(after1);
+    await istCell.click();
+    await expect
+      .poll(async () => (await istCell.textContent()).trim(), {
+        timeout: 10_000,
+      })
+      .toEqual(before); // wrapped to first variant
+  });
+
   test("Irish: transcribes all three dialects", async ({ page }) => {
     await page.goto(APP);
     await selectLanguage(page, "Irish");

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turkish Pronunciation and IPA Transcription Guide</title>
+    <!-- seo:start -->
+    <meta name="description" content="Turkish pronunciation in IPA: soft g, palatal consonants, vowel harmony, circumflex length, final stress and syllable breaks, with a free converter.">
+    <link rel="canonical" href="https://hellpanderrr.github.io/wiktionary_pron/help/turkish.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="IPA Transcription Tool">
+    <meta property="og:title" content="Turkish Pronunciation and IPA Transcription Guide">
+    <meta property="og:description" content="Turkish pronunciation in IPA: soft g, palatal consonants, vowel harmony, circumflex length, final stress and syllable breaks, with a free converter.">
+    <meta property="og:url" content="https://hellpanderrr.github.io/wiktionary_pron/help/turkish.html">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Turkish Pronunciation and IPA Transcription Guide","description":"Turkish pronunciation in IPA: soft g, palatal consonants, vowel harmony, circumflex length, final stress and syllable breaks, with a free converter.","inLanguage":"en","url":"https://hellpanderrr.github.io/wiktionary_pron/help/turkish.html","dateModified":"2026-10-05","about":{"@type":"Language","name":"Turkish"},"isPartOf":{"@type":"WebSite","name":"IPA Transcription Tool","url":"https://hellpanderrr.github.io/wiktionary_pron/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IPA Transcription Tool","item":"https://hellpanderrr.github.io/wiktionary_pron/"},{"@type":"ListItem","position":2,"name":"Help","item":"https://hellpanderrr.github.io/wiktionary_pron/help/index.html"},{"@type":"ListItem","position":3,"name":"Turkish","item":"https://hellpanderrr.github.io/wiktionary_pron/help/turkish.html"}]}]}</script>
+    <!-- seo:end -->
+    <link href="../css/tacit-css-1.7.1.min.css" rel="stylesheet">
+    <link rel="apple-touch-icon" sizes="180x180" href="../icons/help/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../icons/help/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../icons/help/favicon-16x16.png">
+    <link rel="icon" href="../icons/help/favicon.ico">
+    <link href="help.css" rel="stylesheet">
+</head>
+<body>
+<div id="content">
+    <h1>Turkish Pronunciation and IPA Transcription Guide</h1>
+
+    <p style="display: flex; justify-content: space-between; align-items: center;">
+        <span><a href="../?lang=Turkish">← Back to Turkish transcription</a></span>
+        <span><a href="index.html">↑ All Languages</a></span>
+    </p>
+
+<h2>Table of Contents</h2>
+    <ul>
+        <li><strong>Getting Started</strong>
+            <ul>
+                <li><a href="#about">About This Tool</a></li>
+                <li><a href="#forms">Phonemic vs Phonetic</a></li>
+                <li><a href="#dialects">Dialects &amp; Limitations</a></li>
+            </ul>
+        </li>
+        <li><a href="#glossary">Quick Reference (Glossary)</a></li>
+        <li><a href="#reading-ipa">How to Read IPA Symbols</a>
+            <ul>
+                <li><a href="#vowels">Vowel Symbols</a></li>
+                <li><a href="#consonant-symbols">Consonant Symbols</a></li>
+                <li><a href="#diacritics">Diacritical Marks</a></li>
+                <li><a href="#interactive">Interactive Features</a></li>
+                <li><a href="#variants">Multiple Pronunciation Variants</a></li>
+            </ul>
+        </li>
+        <li><strong>Turkish Pronunciation Guide</strong>
+            <ul>
+                <li><a href="#vowels-guide">Vowels and Vowel Harmony</a></li>
+                <li><a href="#soft-g">Soft g (ğ)</a></li>
+                <li><a href="#palatalization">Palatalization: k, g, l Before Front Vowels</a></li>
+                <li><a href="#circumflex">Circumflex Vowels (â, î, û)</a></li>
+                <li><a href="#affricates">Affricates: c and ç</a></li>
+                <li><a href="#liquids">Liquids: l and r</a></li>
+                <li><a href="#stress">Stress</a></li>
+                <li><a href="#syllables">Syllable Breaks</a></li>
+            </ul>
+        </li>
+        <li><strong>Orthography to IPA Mapping</strong>
+            <ul>
+                <li><a href="#comprehensive-mapping">Comprehensive Mapping Tables</a></li>
+            </ul>
+        </li>
+        <li><a href="#faq">Using the Tool: Practical Notes</a></li>
+        <li><strong>For Developers</strong>
+            <ul>
+                <li><a href="#technical">Implementation Details</a></li>
+                <li><a href="#issues">Common Issues &amp; Limitations</a></li>
+            </ul>
+        </li>
+        <li><a href="#related">Related Pronunciation Guides</a></li>
+    </ul>
+
+    <h2 id="about">About This Tool</h2>
+    <p>This <a href="../?lang=Turkish">Turkish transcription app</a> uses a modified version of the <a
+            href="https://en.wiktionary.org/wiki/Module:tr-IPA" target="_blank" rel="noopener noreferrer">Wiktionary
+        Turkish Pronunciation Module</a> (<code>Module:tr-IPA</code>, the module behind the template
+        <code>{{tr-IPA}}</code>) running inside the browser via <a href="https://github.com/ceifa/wasmoon"
+        target="_blank" rel="noopener noreferrer">Wasmoon</a> (Lua 5.4 WebAssembly). It converts Turkish spelling
+        into the International Phonetic Alphabet (IPA). Turkish spelling is famously regular: once you know that
+        <em>c</em> is <em>j</em>, <em>ç</em> is <em>ch</em> and <em>ş</em> is <em>sh</em>, almost every letter says
+        exactly what it sounds like.</p>
+
+    <p>Like German and French in this app, Turkish uses a <b>dictionary lexicon</b> first and falls back to rules. The lexicon is built from Kaikki (machine-extracted broad phonemic Wiktionary IPA, ~12,800 words); words it does not cover are generated by the module's rules alone (the app calls <code>window.tr_ipa.toIPA(cleanText)</code>). <b>This page's examples are rules-only output</b> (produced with the Node harness, which loads no lexicon), so a lexicon-covered word may show a different attested form in the browser. For <em>kâr</em>, <span class="ipa">/ˈcaːɾ/</span> (browser lexicon) vs. <span class="ipa">/ˈcaɾ/</span> (rules-only, shown here). Add <code>?dict=false</code> to the app URL to see the rules-only mode. For example (rules-only), <em>kitap</em> <span
+                class="ipa">/ciˈtap/</span> ("book"), <em>ev</em> <span class="ipa">/ˈev/</span> ("house") and
+        <em>dağ</em> <span class="ipa">/ˈdaː/</span> ("mountain").</p>
+
+    <h2 id="forms">Phonemic vs Phonetic</h2>
+    <ul>
+        <li><strong>Phonemic</strong> (the only form offered): a broad transcription showing only the sounds that
+            distinguish meaning. Turkish has one phoneme per letter for most of the alphabet, plus the palatal
+            variants of <em>k, g, l</em> before front vowels: <em>kitap</em> <span class="ipa">/ciˈtap/</span>
+            begins with palatal <span class="ipa">c</span>, while <em>kalem</em> <span
+                    class="ipa">/kaˈlem/</span> ("pen") keeps velar <span class="ipa">k</span>.
+        </li>
+        <li><strong>Phonetic</strong>: not available for Turkish.</li>
+    </ul>
+
+    <h2 id="dialects">Dialects &amp; Limitations</h2>
+    <ul>
+        <li><strong>Supported:</strong> <strong>Default</strong> = Istanbul (standard) Turkish, the variety
+            <code>{{tr-IPA}}</code> transcribes. Orthography is the Latin-based Turkish alphabet (29 letters).
+        </li>
+        <li><strong>Not supported:</strong> regional dialects (Azerbaijani-influenced eastern varieties, Thracian,
+            Cypriot Turkish), and Ottoman Turkish in Arabic script.</li>
+        <li><strong>Edge cases:</strong> loanwords whose <em>k, g, l</em> stay velar before front vowels (they are
+            marked with <code>*</code> on Wiktionary, e.g. <em>kâr</em>), words with exceptional non-final stress,
+            and the definite-accusative alternation of vowel-final stems (<em>su</em> "water" vs. <em>suyu</em>)
+            are not generated from plain spelling. See <a href="#palatalization">Palatalization</a> and
+            <a href="#issues">Common Issues</a>.
+        </li>
+    </ul>
+
+    <h2 id="glossary">Quick Reference (Glossary)</h2>
+    <dl>
+        <dt>Phoneme</dt>
+        <dd>The smallest unit of sound that distinguishes meaning. Turkish distinguishes palatal from velar stops:
+            <em>kâr</em> <span class="ipa">/ˈcaɾ/</span> ("profit") begins with palatal <span class="ipa">c</span>,
+            while <em>kalem</em> <span class="ipa">/kaˈlem/</span> keeps velar <span class="ipa">k</span>.
+        </dd>
+
+        <dt>Soft g (yumuşak ge)</dt>
+        <dd>The letter <em>ğ</em>. Before a syllable boundary it vanishes and lengthens the preceding vowel:
+            <em>sağlık</em> <span class="ipa">/saːˈɫɯk/</span> ("health"); word-finally after a vowel it likewise
+            lengthens it: <em>dağ</em> <span class="ipa">/ˈdaː/</span>. Intervocalically, with no boundary after
+            it, there is no lengthening — the vowel stays short: <em>uğur</em> <span class="ipa">/uˈuɾ/</span>
+            ("luck"). After a consonant there is nothing to lengthen either.
+        </dd>
+
+        <dt>Palatalization</dt>
+        <dd>Fronting of <em>k, g, l</em> before front vowels (<em>e, i, ö, ü</em> and the circumflex vowels).
+            <em>güzel</em> <span class="ipa">/ɟyˈzel/</span> ("beautiful") begins with palatal <span
+                    class="ipa">ɟ</span>; <em>kitap</em> <span class="ipa">/ciˈtap/</span> with palatal
+            <span class="ipa">c</span>; in <em>güzellik</em> <span class="ipa">/ɟy.zelˈlic/</span> ("beauty") the
+            final <em>k</em> is palatal too.
+        </dd>
+
+        <dt>Circumflex</dt>
+        <dd>The hat accent on <em>â, î, û</em>. It marks a long vowel (and, in careful speech, palatalization of a
+            preceding <em>k</em> or <em>g</em>): the vowel in <em>dağ</em> <span class="ipa">/ˈdaː/</span>, and in
+            <em>kârın</em> <span class="ipa">/caːˈɾɯn/</span> ("of profit") the <em>â</em> is long. In the bare
+            rules-only citation form the length is not realized (<em>kâr</em> <span class="ipa">/ˈcaɾ/</span>,
+            exactly as Wiktionary prints it); the browser lexicon lists the long vowel instead.
+        </dd>
+
+        <dt>Vowel harmony</dt>
+        <dd>The rule that suffix vowels agree in backness and rounding with the stem vowels. It is a property of
+            Turkish spelling itself, so the converter needs no special handling: <em>evler</em> <span
+                    class="ipa">/evˈleɾ/</span> ("houses") takes front <em>e</em> after front-vowel <em>ev</em>,
+            while <em>kitaplar</em> <span class="ipa">/ci.tapˈɫaɾ/</span> ("books") takes back <em>a</em>.
+        </dd>
+
+        <dt>Final stress</dt>
+        <dd>Default Turkish word stress falls on the last syllable: <em>araba</em> <span
+                class="ipa">/a.ɾaˈba/</span> ("car"), <em>okul</em> <span class="ipa">/oˈkuɫ/</span> ("school").
+        </dd>
+    </dl>
+
+    <h2 id="reading-ipa">How to Read IPA Symbols</h2>
+    <p>The tables below list the symbols this engine actually emits for Turkish, each with a real word
+        transcribed by the engine.</p>
+
+    <h3 id="vowels">Vowel Symbols</h3>
+    <table>
+        <thead>
+        <tr><th>IPA</th><th>Example</th><th>English Approximation</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+        <tr><td><span class="ipa">/a/</span></td><td><em>araba</em> <span class="ipa">/a.ɾaˈba/</span></td><td>"father"</td><td>Letter a</td></tr>
+        <tr><td><span class="ipa">/aː/</span></td><td><em>dağ</em> <span class="ipa">/ˈdaː/</span></td><td>"father" (long)</td><td>Circumflex â before a boundary, and ğ-lengthening: <em>dağ</em> <span class="ipa">/ˈdaː/</span></td></tr>
+        <tr><td><span class="ipa">/e/</span></td><td><em>ev</em> <span class="ipa">/ˈev/</span></td><td>"bed"</td><td>Letter e</td></tr>
+        <tr><td><span class="ipa">/ɯ/</span></td><td><em>ışık</em> <span class="ipa">/ɯˈʃɯk/</span></td><td>"rose" (unrounded)</td><td>Dotless ı; no English equivalent</td></tr>
+        <tr><td><span class="ipa">/i/</span></td><td><em>insan</em> <span class="ipa">/inˈsan/</span></td><td>"see"</td><td>Dotted i</td></tr>
+        <tr><td><span class="ipa">/iː/</span></td><td><em>sîret</em> <span class="ipa">/siːˈɾet/</span></td><td>"see" (long)</td><td>Circumflex î (long i)</td></tr>
+        <tr><td><span class="ipa">/o/</span></td><td><em>okul</em> <span class="ipa">/oˈkuɫ/</span></td><td>"go"</td><td>Letter o</td></tr>
+        <tr><td><span class="ipa">/ø/</span></td><td><em>özen</em> <span class="ipa">/øˈzen/</span></td><td>No English equivalent</td><td>Letter ö, like French <em>deux</em></td></tr>
+        <tr><td><span class="ipa">/u/</span></td><td><em>su</em> <span class="ipa">/ˈsu/</span></td><td>"food"</td><td>Letter u</td></tr>
+        <tr><td><span class="ipa">/uː/</span></td><td><em>û</em> <span class="ipa">/ˈuː/</span></td><td>"food" (long)</td><td>Circumflex û</td></tr>
+        <tr><td><span class="ipa">/y/</span></td><td><em>güzel</em> <span class="ipa">/ɟyˈzel/</span></td><td>No English equivalent</td><td>Letter ü, like French <em>tu</em></td></tr>
+        </tbody>
+    </table>
+
+    <h3 id="consonant-symbols">Consonant Symbols</h3>
+    <table>
+        <thead>
+        <tr><th>IPA</th><th>Example</th><th>English Approximation</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+        <tr><td><span class="ipa">/b/</span></td><td><em>baba</em> <span class="ipa">/baˈba/</span></td><td>"bee"</td><td>Letter b</td></tr>
+        <tr><td><span class="ipa">/p/</span></td><td><em>kitap</em> <span class="ipa">/ciˈtap/</span></td><td>"pie"</td><td>Letter p</td></tr>
+        <tr><td><span class="ipa">/t/</span></td><td><em>dost</em> <span class="ipa">/ˈdost/</span></td><td>"tie"</td><td>Letter t</td></tr>
+        <tr><td><span class="ipa">/d/</span></td><td><em>dost</em> <span class="ipa">/ˈdost/</span></td><td>"die"</td><td>Letter d</td></tr>
+        <tr><td><span class="ipa">/k/</span></td><td><em>okul</em> <span class="ipa">/oˈkuɫ/</span></td><td>"kite"</td><td>Velar k before back vowels: <em>okul</em>, <em>kalem</em></td></tr>
+        <tr><td><span class="ipa">/c/</span></td><td><em>kitap</em> <span class="ipa">/ciˈtap/</span></td><td>No English equivalent</td><td>Palatal k before front vowels; written k, transcribed c: <em>kelime</em> <span class="ipa">/ce.liˈme/</span></td></tr>
+        <tr><td><span class="ipa">/ɡ/</span></td><td><em>gavur</em> <span class="ipa">/ɡaˈvuɾ/</span></td><td>"go"</td><td>Velar g before back vowels (rare in sources because front context palatalizes)</td></tr>
+        <tr><td><span class="ipa">/ɟ/</span></td><td><em>güzel</em> <span class="ipa">/ɟyˈzel/</span></td><td>"dune" (palatal)</td><td>Palatal g before front vowels; written g, transcribed ɟ</td></tr>
+        <tr><td><span class="ipa">/d͡ʒ/</span></td><td><em>önce</em> <span class="ipa">/ønˈd͡ʒe/</span></td><td>"judge"</td><td>Letter c</td></tr>
+        <tr><td><span class="ipa">/t͡ʃ/</span></td><td><em>çok</em> <span class="ipa">/ˈt͡ʃok/</span></td><td>"church"</td><td>Letter ç</td></tr>
+        <tr><td><span class="ipa">/ʒ/</span></td><td><em>j</em> <span class="ipa">/ˈʒ/</span></td><td>"measure"</td><td>Letter j (loanwords)</td></tr>
+        <tr><td><span class="ipa">/ʃ/</span></td><td><em>şeker</em> <span class="ipa">/ʃeˈceɾ/</span></td><td>"she"</td><td>Letter ş</td></tr>
+        <tr><td><span class="ipa">/z/</span></td><td><em>zaman</em> <span class="ipa">/zaˈman/</span></td><td>"zoo"</td><td>Letter z</td></tr>
+        <tr><td><span class="ipa">/s/</span></td><td><em>sessiz</em> <span class="ipa">/sesˈsiz/</span></td><td>"see"</td><td>Letter s</td></tr>
+        <tr><td><span class="ipa">/f/</span></td><td><em>defter</em> <span class="ipa">/defˈteɾ/</span></td><td>"fan"</td><td>Letter f</td></tr>
+        <tr><td><span class="ipa">/v/</span></td><td><em>ev</em> <span class="ipa">/ˈev/</span></td><td>"van"</td><td>Letter v</td></tr>
+        <tr><td><span class="ipa">/h/</span></td><td><em>sabah</em> <span class="ipa">/saˈbah/</span></td><td>"hat"</td><td>Letter h</td></tr>
+        <tr><td><span class="ipa">/m/</span></td><td><em>insan</em> <span class="ipa">/inˈsan/</span></td><td>"man"</td><td>Letter m</td></tr>
+        <tr><td><span class="ipa">/n/</span></td><td><em>anne</em> <span class="ipa">/anˈne/</span></td><td>"no"</td><td>Letter n</td></tr>
+        <tr><td><span class="ipa">/ɫ/</span></td><td><em>okul</em> <span class="ipa">/oˈkuɫ/</span></td><td>No English equivalent</td><td>Velarized ("dark") l before back vowels</td></tr>
+        <tr><td><span class="ipa">/l/</span></td><td><em>evler</em> <span class="ipa">/evˈleɾ/</span></td><td>"leaf"</td><td>Palatal l before front vowels</td></tr>
+        <tr><td><span class="ipa">/ɾ/</span></td><td><em>araba</em> <span class="ipa">/a.ɾaˈba/</span></td><td>Spanish "pero" (tap)</td><td>Letter r; a single tap, not a trill</td></tr>
+        <tr><td><span class="ipa">/j/</span></td><td><em>yemek</em> <span class="ipa">/jeˈmec/</span></td><td>"yes"</td><td>Letter y</td></tr>
+        <tr><td><span class="ipa">(j)</span></td><td><em>düğün</em> <span class="ipa">/dyˈ(j)yn/</span></td><td>"yes" (optional)</td><td>Post-vocalic Ğ when palatalized; the glide may or may not be pronounced</td></tr>
+        <tr><td><span class="ipa">/ˈ(ʔ)/</span></td><td><em>q</em> <span class="ipa">/ˈ(ʔ)/</span></td><td>"uh-oh" (catch in throat)</td><td>Letter q (foreign names only)</td></tr>
+        </tbody>
+    </table>
+
+    <h3 id="diacritics">Diacritical Marks</h3>
+    <table>
+        <thead>
+        <tr><th>Mark</th><th>Example</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+        <tr><td><span class="ipa">ˈ</span></td><td><em>kitap</em> <span class="ipa">/ciˈtap/</span></td><td>Primary stress: here on the final syllable, the Turkish default</td></tr>
+        <tr><td><span class="ipa">.</span></td><td><em>araba</em> <span class="ipa">/a.ɾaˈba/</span></td><td>Syllable break</td></tr>
+        <tr><td><span class="ipa">ː</span></td><td><em>dağ</em> <span class="ipa">/ˈdaː/</span></td><td>Long vowel</td></tr>
+        <tr><td><span class="ipa">͡</span></td><td><em>çok</em> <span class="ipa">/ˈt͡ʃok/</span></td><td>Tie bar joining an affricate (ç, c)</td></tr>
+        </tbody>
+    </table>
+
+    <h3 id="interactive">Interactive Features</h3>
+    <ul>
+        <li><strong>Audio playback:</strong> Click the speaker icon next to any word or line to hear text-to-speech pronunciation (requires browser TTS support; Turkish uses the <code>tr-TR</code> voice).</li>
+        <li><strong>Export results:</strong> Use the PDF or CSV buttons to save transcriptions in your preferred format.</li>
+        <li><strong>Copy:</strong> The output is real text — select it, or use the copy button, to reuse a transcription.</li>
+    </ul>
+
+    <h3 id="variants">Multiple Pronunciation Variants</h3>
+    <p>Each word gets exactly one transcription. Lexicon entries may carry comma-joined variants from Wiktionary;
+        there is no clicking to cycle variants: Turkish spelling, the lexicon, and these rules determine the result.</p>
+
+    <h3 id="vowels-guide">Vowels and Vowel Harmony</h3>
+    <p>Turkish has eight vowels — <em>a, e, ı, i, o, ö, u, ü</em> — forming a front/back and rounded/unrounded
+        system. Native words harmonize: suffix vowels copy the backness (and, for high vowels, rounding) of the
+        stem, which is why the <em>same</em> suffix appears as <em>-lar</em> or <em>-ler</em>. <em>evler</em>
+        <span class="ipa">/evˈleɾ/</span> follows front-vowel <em>ev</em>; <em>kitaplar</em> <span
+                class="ipa">/ci.tapˈɫaɾ/</span> follows back-vowel <em>kitap</em>. The IPA values themselves never
+        harmonize — each letter maps to one sound — so the rule needs no code in the converter.</p>
+    <ul>
+        <li>Back unrounded: <em>ı</em> <span class="ipa">/ɯ/</span> — <em>ışık</em> <span class="ipa">/ɯˈʃɯk/</span> ("light"), <em>ılık</em> <span class="ipa">/ɯˈɫɯk/</span> ("warm").</li>
+        <li>Front rounded: <em>ö</em> <span class="ipa">/ø/</span> and <em>ü</em> <span class="ipa">/y/</span> — <em>özen</em> <span class="ipa">/øˈzen/</span> ("care"), <em>üzüm</em> <span class="ipa">/yˈzym/</span> ("grape"). Neither exists in English.</li>
+        <li>Two written vowels in a row are two syllables: <em>aile</em> <span class="ipa">/a.iˈle/</span> ("family") splits as <em>a·i·le</em>; hiatus is normal in loanwords.</li>
+    </ul>
+
+    <h3 id="soft-g">Soft g (ğ)</h3>
+    <p>The letter <em>ğ</em> has no consonant of its own. It vanishes, and lengthens the preceding vowel
+        <b>only when a syllable boundary (or word end) follows it</b> — the module's rule checks for that
+        following boundary (<code>[ğĞ](['./ ])</code>): <em>dağ</em> <span class="ipa">/ˈdaː/</span>,
+        <em>sağlık</em> <span class="ipa">/saːˈɫɯk/</span>. Between vowels with no following boundary there is
+        no lengthening: <em>uğur</em> <span class="ipa">/uˈuɾ/</span> ("luck") keeps short <em>u</em>; in palatal
+        context it leaves an optional glide instead: <em>düğün</em> <span class="ipa">/dyˈ(j)yn/</span>
+        ("wedding"). After a consonant there is nothing to lengthen. Capital <em>Ğ</em> in palatal position
+        becomes the optional glide shown in <em>düğün</em> above.</p>
+
+    <h3 id="palatalization">Palatalization: k, g, l Before Front Vowels</h3>
+    <p>Before front vowels (<em>e, i, ö, ü</em> and <em>â, î, û</em>), the velars <em>k</em> and <em>g</em> and the
+        lateral <em>l</em> are pronounced with the tongue body raised toward the hard palate. The module writes
+        them with the palatal symbols: <em>kitap</em> <span class="ipa">/ciˈtap/</span> (k → <span
+                class="ipa">c</span>), <em>güzel</em> <span class="ipa">/ɟyˈzel/</span> (g → <span
+                class="ipa">ɟ</span>), <em>güzellik</em> <span class="ipa">/ɟy.zelˈlic/</span> (final k → <span
+                class="ipa">c</span>). Before back vowels they stay velar: <em>okul</em> <span
+                class="ipa">/oˈkuɫ/</span>, <em>kalem</em> <span class="ipa">/kaˈlem/</span>.</p>
+    <p>The alternation also applies predictably inside suffixes whose first consonant follows a front vowel in the
+        stem, and adjacent <em>l</em>s agree with each other (a palatal <em>l</em> makes a preceding velar one
+        palatal, and vice versa — the dorsal/lateral assimilation rules). <strong>Exception class:</strong> in
+        some loanwords the velars stubbornly stay velar before front vowels. On Wiktionary those are flagged
+        with <code>*</code> after the letter; from plain spelling the converter cannot know, so it palatalizes —
+        that is the main known-divergence class (see <a href="#issues">Common Issues</a>).</p>
+
+    <h3 id="circumflex">Circumflex Vowels (â, î, û)</h3>
+    <p>The circumflex marks a long vowel in loans from Arabic and Persian: <em>â</em> <span
+            class="ipa">/ˈaː/</span>, <em>î</em> <span class="ipa">/ˈiː/</span>, <em>û</em> <span
+            class="ipa">/ˈuː/</span>. It also signals that a preceding <em>k</em> or <em>g</em> is palatal:
+        <em>kâğıt</em> <span class="ipa">/caːˈɯt/</span> ("paper"). The length itself is realized when the vowel is
+        followed by a syllable boundary, stress or the end of a suffixed form — <em>kârın</em> <span
+                class="ipa">/caːˈɾɯn/</span> — but in the bare citation form the module (like Wiktionary) drops it:
+        <em>kâr</em> <span class="ipa">/ˈcaɾ/</span>. See <a href="#issues">Common Issues</a>.</p>
+
+    <h3 id="affricates">Affricates: c and ç</h3>
+    <p>Turkish has two affricate phonemes, written as single letters: <em>c</em> is voiced <span
+            class="ipa">d͡ʒ</span> (<em>önce</em> <span class="ipa">/ønˈd͡ʒe/</span> "before", <em>gece</em>
+        <span class="ipa">/ɟeˈd͡ʒe/</span> "night") and <em>ç</em> is voiceless (the sound in <em>çok</em>)
+        (<em>çok</em> <span class="ipa">/ˈt͡ʃok/</span> "many"). Doubled affricates across a syllable boundary are
+        re-split by the module (<em>çç</em> → <em>tç</em>, <em>cc</em> → <em>dc</em>) so each syllable keeps its
+        own onset.</p>
+
+    <h3 id="liquids">Liquids: l and r</h3>
+    <p><em>l</em> is dark (velarized <span class="ipa">ɫ</span>) before back vowels and clear (<span
+            class="ipa">l</span>) before front vowels — the same palatalization split as <em>k/g</em>:
+        <em>okul</em> <span class="ipa">/oˈkuɫ/</span> vs. <em>evler</em> <span class="ipa">/evˈleɾ/</span>.
+        <em>r</em> is a single tap <span class="ipa">ɾ</span>, never a trill: <em>araba</em> <span
+                class="ipa">/a.ɾaˈba/</span>, <em>kardeş</em> <span class="ipa">/kaɾˈdeʃ/</span> ("sibling").</p>
+
+    <h3 id="stress">Stress</h3>
+    <p>Default stress is on the <strong>final syllable</strong>: <em>araba</em> <span
+            class="ipa">/a.ɾaˈba/</span>, <em>kitap</em> <span class="ipa">/ciˈtap/</span>, <em>okul</em>
+        <span class="ipa">/oˈkuɫ/</span>. Monosyllables simply carry the mark on their only syllable:
+        <em>ev</em> <span class="ipa">/ˈev/</span>, <em>su</em> <span class="ipa">/ˈsu/</span>. A stated
+        <code>'</code> in the input pins stress instead (the <code>{{tr-IPA}}</code> convention), and
+        <code>nostress</code> suppresses it — the app always uses the default. Known exception classes are
+        listed under <a href="#issues">Common Issues</a>.</p>
+
+    <h3 id="syllables">Syllable Breaks</h3>
+    <p>Breaks follow the usual Turkish maximal-onset-once pattern: a single consonant between vowels goes with
+        the following syllable (<em>araba</em> <span class="ipa">/a.ɾaˈba/</span>), a cluster splits so the last
+        consonant onsets the next syllable (<em>arkadaşlar</em> <span class="ipa">/aɾ.ka.daʃˈɫaɾ/</span>,
+        "friends"), and two vowels in hiatus each get their own syllable (<em>aile</em> <span
+                class="ipa">/a.iˈle/</span>). The break marks are written <span class="ipa">.</span> throughout
+        the output.</p>
+
+    <h2 id="comprehensive-mapping">Comprehensive Spelling-to-IPA Mapping</h2>
+    <p>These tables reflect the actual <code>phonemes</code> map in <code>tr-pron_wasm.lua</code> (copied from
+        <code>Module:tr-IPA</code>).</p>
+
+    <h3>1. Letters and Sounds</h3>
+    <table>
+        <thead>
+        <tr><th>Letter(s)</th><th>IPA</th><th>Example</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+        <tr><td><strong>a</strong></td><td><span class="ipa">a</span></td><td><em>araba</em> <span class="ipa">/a.ɾaˈba/</span></td><td></td></tr>
+        <tr><td><strong>e</strong></td><td><span class="ipa">e</span></td><td><em>ev</em> <span class="ipa">/ˈev/</span></td><td></td></tr>
+        <tr><td><strong>ı</strong></td><td><span class="ipa">ɯ</span></td><td><em>ışık</em> <span class="ipa">/ɯˈʃɯk/</span></td><td>Dotless ı</td></tr>
+        <tr><td><strong>i</strong></td><td><span class="ipa">i</span></td><td><em>insan</em> <span class="ipa">/inˈsan/</span></td><td>Dotted i</td></tr>
+        <tr><td><strong>o</strong></td><td><span class="ipa">o</span></td><td><em>okul</em> <span class="ipa">/oˈkuɫ/</span></td><td></td></tr>
+        <tr><td><strong>ö</strong></td><td><span class="ipa">ø</span></td><td><em>özen</em> <span class="ipa">/øˈzen/</span></td><td></td></tr>
+        <tr><td><strong>u</strong></td><td><span class="ipa">u</span></td><td><em>su</em> <span class="ipa">/ˈsu/</span></td><td></td></tr>
+        <tr><td><strong>ü</strong></td><td><span class="ipa">y</span></td><td><em>üzüm</em> <span class="ipa">/yˈzym/</span></td><td></td></tr>
+        <tr><td><strong>â, î, û</strong></td><td><span class="ipa">a, i, u</span></td><td><em>kârın</em> <span class="ipa">/caːˈɾɯn/</span></td><td>Long (ː) before a boundary; see <a href="#circumflex">Circumflex</a></td></tr>
+        <tr><td><strong>b, p, t, d</strong></td><td><span class="ipa">b, p, t, d</span></td><td><em>baba</em> <span class="ipa">/baˈba/</span>, <em>kitap</em> <span class="ipa">/ciˈtap/</span></td><td>Plain values pass through</td></tr>
+        <tr><td><strong>k</strong> (before back vowel)</td><td><span class="ipa">k</span></td><td><em>okul</em> <span class="ipa">/oˈkuɫ/</span></td><td>Velar</td></tr>
+        <tr><td><strong>k</strong> (before front vowel)</td><td><span class="ipa">c</span></td><td><em>kitap</em> <span class="ipa">/ciˈtap/</span></td><td>Palatal; predictable palatalization</td></tr>
+        <tr><td><strong>g</strong> (before back vowel)</td><td><span class="ipa">ɡ</span></td><td><em>g</em> <span class="ipa">/ˈɡ/</span></td><td>Velar (isolated-letter probe)</td></tr>
+        <tr><td><strong>g</strong> (before front vowel)</td><td><span class="ipa">ɟ</span></td><td><em>güzel</em> <span class="ipa">/ɟyˈzel/</span></td><td>Palatal</td></tr>
+        <tr><td><strong>ğ</strong></td><td><span class="ipa"></span></td><td><em>dağ</em> <span class="ipa">/ˈdaː/</span></td><td>Silent; lengthens a preceding vowel before a boundary</td></tr>
+        <tr><td><strong>Ğ</strong> (palatal)</td><td><span class="ipa">(j)</span></td><td><em>düğün</em> <span class="ipa">/dyˈ(j)yn/</span></td><td>Optional glide</td></tr>
+        <tr><td><strong>c</strong></td><td><span class="ipa">d͡ʒ</span></td><td><em>önce</em> <span class="ipa">/ønˈd͡ʒe/</span></td><td>Voiced affricate</td></tr>
+        <tr><td><strong>ç</strong></td><td><span class="ipa">t͡ʃ</span></td><td><em>çok</em> <span class="ipa">/ˈt͡ʃok/</span></td><td>Voiceless affricate</td></tr>
+        <tr><td><strong>j</strong></td><td><span class="ipa">ʒ</span></td><td><em>j</em> <span class="ipa">/ˈʒ/</span></td><td>Loanwords</td></tr>
+        <tr><td><strong>ş</strong></td><td><span class="ipa">ʃ</span></td><td><em>şeker</em> <span class="ipa">/ʃeˈceɾ/</span></td><td></td></tr>
+        <tr><td><strong>z, s, f, v, h, m, n</strong></td><td><span class="ipa">z, s, f, v, h, m, n</span></td><td><em>zaman</em> <span class="ipa">/zaˈman/</span>, <em>sessiz</em> <span class="ipa">/sesˈsiz/</span></td><td>Plain values pass through</td></tr>
+        <tr><td><strong>l</strong> (back context)</td><td><span class="ipa">ɫ</span></td><td><em>okul</em> <span class="ipa">/oˈkuɫ/</span></td><td>Dark l</td></tr>
+        <tr><td><strong>l</strong> (front context)</td><td><span class="ipa">l</span></td><td><em>evler</em> <span class="ipa">/evˈleɾ/</span></td><td>Clear l</td></tr>
+        <tr><td><strong>r</strong></td><td><span class="ipa">ɾ</span></td><td><em>araba</em> <span class="ipa">/a.ɾaˈba/</span></td><td>Single tap</td></tr>
+        <tr><td><strong>y</strong></td><td><span class="ipa">j</span></td><td><em>yemek</em> <span class="ipa">/jeˈmec/</span></td><td></td></tr>
+        <tr><td><strong>q</strong></td><td><span class="ipa">(ʔ)</span></td><td><em>q</em> <span class="ipa">/ˈ(ʔ)/</span></td><td>Foreign names only</td></tr>
+        <tr><td><strong>w, x</strong></td><td><span class="ipa">w, x</span></td><td><em>w</em> <span class="ipa">/ˈw/</span>, <em>x</em> <span class="ipa">/ˈx/</span></td><td>Not in the Turkish alphabet; passed through unchanged</td></tr>
+        <tr><td><strong>'</strong></td><td><span class="ipa">ˈ</span></td><td><em>kitap</em> <span class="ipa">/ciˈtap/</span></td><td>Upstream stress pin; final stress is added when absent</td></tr>
+        <tr><td><strong>çç, cc</strong></td><td><span class="ipa">tç, dc</span></td><td>(boundary re-split before phoneme mapping)</td><td>Doubled affricates keep one onset per syllable</td></tr>
+        </tbody>
+    </table>
+
+    <h2 id="faq">Using the Tool: Practical Notes</h2>
+
+    <h3>Do I need to mark the stress?</h3>
+    <p>No. The module adds final stress itself: <em>kitap</em> <span class="ipa">/ciˈtap/</span>, <em>araba</em> <span class="ipa">/a.ɾaˈba/</span>. To pin stress elsewhere, put an apostrophe before the stressed syllable in the input (the <code>{{tr-IPA}}</code> convention) — for example, typing <em>kitap</em> with the apostrophe before the second syllable reproduces the default; before the first syllable it moves the mark. Capital <em>I</em> is read as dotless <em>ı</em> and <em>İ</em> as dotted <em>i</em>, per Turkish casing: <em>Işık</em> <span class="ipa">/ɯˈʃɯk/</span>.</p>
+
+    <h3>Why is there no dictionary, and why only one result per word?</h3>
+    <p>Turkish spelling is regular enough that the rules alone determine most pronunciations. The app first
+        consults a Kaikki-built lexicon (broad phonemic Wiktionary IPA for ~12,800 words, covering exceptional stress and loanword
+        palatalization) and falls back to the rules for everything else, so a word in neither still transcribes.
+        There are no alternative readings to cycle through. See <a href="#about">About This Tool</a>.</p>
+
+    <h3>Why does <em>dağ</em> lose its ğ, and <em>kâr</em> its length?</h3>
+    <p><em>ğ</em> is <a href="#soft-g">silent</a> and lengthens the vowel before it: <em>dağ</em> <span
+            class="ipa">/ˈdaː/</span>. The circumflex vowel is long before a following boundary (<em>kârın</em>
+        <span class="ipa">/caːˈɾɯn/</span>) but short in the bare citation form (<em>kâr</em> <span
+                class="ipa">/ˈcaɾ/</span>) — that is exactly what Wiktionary prints, so the converter matches it
+        rather than "fixing" it. See <a href="#circumflex">Circumflex</a>.</p>
+
+    <h3>Why might a loanword sound wrong?</h3>
+    <p>Some loanwords keep velar <em>k/g/l</em> before front vowels, or carry non-final stress. Those facts are
+        lexical, not orthographic. The Kaikki lexicon covers the common ones; a loanword absent from it is
+        palatalized uniformly and stressed finally by the rules. <em>İstanbul</em> <span
+                class="ipa">/is.tanˈbuɫ/</span> (rules) differs from the browser lexicon form,
+        <span class="ipa">/isˈtan.buɫ/</span>. See <a href="#issues">Common Issues</a>.</p>
+
+    <h2 id="technical">Implementation Details (for Developers)</h2>
+
+    <p>The lexicon is consulted first (`lookupInLexicon` in `utils.js`, via the standard zip loader in
+        `lexicon.js` — `tr_lexicon.zip`, built by `utils/build_tr_lexicon.py` from Kaikki); on a miss the
+        pipeline is the local <code>transcribe(value, isUnstressed)</code> in
+        <code>lua_modules/tr-pron_wasm.lua</code> (about 60 lines), copied from <code>Module:tr-IPA</code>. The
+        JavaScript handler in <code>utils.js</code> calls it only for the Phonemic form:
+        <code>window.tr_ipa.toIPA(cleanText)</code>. Turkish is registered in Group 3 (lexicon lookup with
+        generation fallback), like German and French; the standard loader persists chunks in IndexedDB, so
+        return visits skip the download. The adapter also
+        pre-warms ustring's lazy sub-modules at load time (the same fix as <code>ga-pron_wasm.lua</code>):
+        <code>transcribe</code> calls <code>mw.ustring.upper</code> inside gsub callbacks, and a lazy require
+        there would yield across a C-call boundary and fail.</p>
+
+    <p>Deliberately not ported from upstream: the <code>export.main(frame)</code> template entry (frame args,
+        <code>headword/data</code> fallback), the <code>+</code>/<code>-</code> definite-accusative alternate
+        (<em>su</em> → <em>suyu</em>), and multi-word qualifier handling. The <code>*</code>
+        unpredictable-palatalization marker is kept harmless (it uppercases like upstream, so
+        <code>kar*</code> behaves as <code>kar</code>).</p>
+
+    <ol>
+        <li><strong>Normalization:</strong> NFC; <code>I → ı</code>, <code>i̇ → i</code>; lowercase with
+            <code>mw.ustring.lower</code>.</li>
+        <li><strong>Double affricates:</strong> <code>çç → tç</code>, <code>cc → dc</code>.</li>
+        <li><strong>Unpredictable palatalization:</strong> <code>[gkl]*</code> uppercased.</li>
+        <li><strong>Syllable divisors:</strong> between vowel-final and onset material, and between hiatus vowels.</li>
+        <li><strong>Predictable palatalization:</strong> <code>[gğkl]</code> before front vowels uppercased.</li>
+        <li><strong>Length:</strong> circumflex vowels and <em>ğ</em> before a boundary become <code>:</code>.</li>
+        <li><strong>Assimilations:</strong> <em>g/k</em> across a boundary, <em>l/L</em> agreement.</li>
+        <li><strong>Stress:</strong> final-syllable <code>'</code> unless present or unstressed.</li>
+        <li><strong>Phoneme mapping:</strong> per-character substitution through the <code>phonemes</code> map;
+            the <code>/…/</code> wrapper is stripped for JS.</li>
+    </ol>
+
+    <h3>Stage 1: Normalization and dotted I</h3>
+    <table>
+        <thead>
+        <tr><th>Rule</th><th>Example Input</th><th>Output</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+        <tr><td><code>toNFC</code>, <code>I → ı</code>, <code>i̇ → i</code>, <code>lower</code></td><td><em>Işık</em></td><td><span class="ipa">ɯˈʃɯk</span></td><td>Capital I is dotless ı in Turkish; JS <code>lower()</code> is locale-insensitive, so this must happen in Lua before folding.</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Stage 2: Syllabification and Palatalization</h3>
+    <table>
+        <thead>
+        <tr><th>Rule</th><th>Example Input</th><th>Output</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+        <tr><td><code>çç → tç</code>, <code>cc → dc</code></td><td><em>çok</em></td><td><span class="ipa">/ˈt͡ʃok/</span></td><td>Doubled affricates re-split so each syllable keeps one onset.</td></tr>
+        <tr><td><code>[gkl]*</code> → uppercase</td><td><em>kitap</em></td><td><span class="ipa">ciˈtap</span></td><td>Upstream unpredictable-palatalization marker; plain input needs no marker.</td></tr>
+        <tr><td>Syllable divisors after vowels, between hiatus vowels</td><td><em>aile</em></td><td><span class="ipa">a.iˈle</span></td><td>Breaks are inserted before phoneme mapping, so later rules can see boundaries.</td></tr>
+        <tr><td><code>[gğkl]</code> before front vowels → uppercase</td><td><em>güzel</em></td><td><span class="ipa">ɟyˈzel</span></td><td>Predictable palatalization: the trigger syllable's dorsals/lateral go palatal.</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Stage 3: Length, Assimilation, Stress, Mapping</h3>
+    <table>
+        <thead>
+        <tr><th>Rule</th><th>Example Input</th><th>Output</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+        <tr><td><code>([âîû])(['./ ])</code> → <code>%1:</code></td><td><em>kârın</em></td><td><span class="ipa">caːˈɾɯn</span></td><td>Circumflex length before a boundary.</td></tr>
+        <tr><td><code>[ğĞ](['./ ])</code> → <code>:</code></td><td><em>dağ</em></td><td><span class="ipa">ˈdaː</span></td><td>Soft-g lengthening; <em>ğ</em> itself maps to the empty string.</td></tr>
+        <tr><td><code>[gG](['.])([gG])</code>, <code>[kK](['.])([kK])</code></td><td><em>kitaplar</em></td><td><span class="ipa">ci.tapˈɫaɾ</span></td><td>Dorsal assimilation across a syllable boundary.</td></tr>
+        <tr><td><code>l(['.])L</code>, <code>L(['.])l</code></td><td><em>güzellik</em></td><td><span class="ipa">ɟy.zelˈlic</span></td><td>Adjacent <em>l</em>s agree in palatality.</td></tr>
+        <tr><td>Final <code>'</code> insertion</td><td><em>araba</em></td><td><span class="ipa">a.ɾaˈba</span></td><td>Default final stress.</td></tr>
+        <tr><td><code>.</code> → <code>phonemes</code> map</td><td><em>şeker</em></td><td><span class="ipa">ʃeˈceɾ</span></td><td>Per-character substitution; <code>/…/</code> wrapper stripped.</td></tr>
+        </tbody>
+    </table>
+
+    <h3 id="issues">Common Issues &amp; Limitations</h3>
+    <ul>
+        <li><strong>Velar loanwords:</strong> Arabic/Persian loans that keep <em>k/g/l</em> velar before front
+            vowels are flagged <code>*</code> on Wiktionary. The Kaikki lexicon carries their listed IPA; a loan
+            absent from it is palatalized by the rules anyway.</li>
+        <li><strong>Exceptional stress:</strong> a class of (mostly) loanwords and some native words carry
+            non-final stress. The lexicon overrides it where listed; otherwise the rules add final stress
+            unless the input pins it with <code>'</code>.</li>
+        <li><strong>Circumflex in citation form (rules-only):</strong> <em>kâr</em> <span class="ipa">/ˈcaɾ/</span>
+            loses its length bare, but <em>kârın</em> <span class="ipa">/caːˈɾɯn/</span> keeps it — upstream
+            behavior, matched deliberately. The browser lexicon lists <em>kâr</em> with length
+            (<span class="ipa">/ˈcaːɾ/</span>); use <code>?dict=false</code> for the rules form.</li>
+        <li><strong>Definite accusative not generated:</strong> upstream's <code>+</code>/<code>-</code>
+            alternates (<em>su</em> vs. <em>suyu</em>) need template arguments the app does not pass.</li>
+        <li><strong>Foreign letters:</strong> <em>q</em> alone maps to a glottal stop; <em>w</em> and
+            <em>x</em> pass through unmapped. Neither is in the Turkish alphabet.</li>
+    </ul>
+
+    <h2 id="related">Related Pronunciation Guides</h2>
+    <p>Turkish is in the Turkic family; its closest relative with a guide here is Mongolian (they share vowel
+        harmony and an agglutinative suffix system, though the scripts differ):</p>
+    <ul>
+        <li><a href="mongolian.html">Mongolian</a></li>
+        <li><a href="index.html">All languages</a></li>
+    </ul>
+
+    <hr>
+    <p><small>For technical issues or suggestions, please visit our <a
+            href="https://github.com/hellpanderrr/hellpanderrr.github.io/tree/main/wiktionary_pron" target="_blank"
+            rel="noopener noreferrer">GitHub
+        repository</a>.</small></p>
+</div>
+</body>
+</html>

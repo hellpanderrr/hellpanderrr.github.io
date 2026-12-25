@@ -29,6 +29,7 @@ const PLAN = {
   Belorussian: { code: "be", argsList: ["Belorussian;Default;Phonemic"], words: ["добры", "дзень", "горад", "вада"] },
   Bulgarian: { code: "bg", argsList: ["Bulgarian;Default;Phonemic"], words: ["добър", "ден", "приятел", "град", "вода"] },
   Mongolian: { code: "mn", argsList: ["Mongolian;Default;Phonemic"], words: ["сайн", "найз", "хот", "ус"] },
+  Turkish: { code: "tr", argsList: ["Turkish;Default;Phonemic"], words: ["kitap", "ev", "güzel", "dağ", "kâr", "Işık"] },
   Armenian: {
     code: "hy",
     argsList: ["Armenian;Eastern;Phonemic", "Armenian;Western;Phonemic"],

@@ -32,6 +32,8 @@ const translatedMeta = {
     "Íslenska yfir í IPA: Hljóðritunarbreytir og rafall á netinu. Breyttu texta í hljóðfræðilega umritun.",
   Irish:
     "Gaeilge go IPA: Gineadóir agus tiontaire tras-scríbhneoireachta foghraíochta ar líne. Tiontaigh téacs Gaeilge go tras-scríbhinn fhóinéimeach.",
+  Turkish:
+    "Türkçe IPA: Çevrimiçi sesbirim transkripsiyon oluşturucusu ve dönüştürücüsü. Türkçe metni IPA sesbirim yazısına çevirin.",
 
   // --- Languages with ONLY Phonetic ---
   Russian:
@@ -61,6 +63,8 @@ Esta transcrição normalmente se aproxima de maneira padrão de pronunciar dete
   Icelandic: `Með alþjóðlega hljóðstafrófinu er leitast við að lýsa áþreifanlegum eiginleikum mælts máls, þá hljóðönum, hljómfalli og niðurgreiningu í orð og atkvæði. Því eru þó takmörk sett þegar kemur að smæstu smáatriðum, en reynt hefur verið að auka á notagildi þess með viðbótartáknum.
 Þau grunntákn sem stuðst er við í alþjóðlega hljóðstafrófinu eru stafir og sérmerki. Hægt er að hljóðrita af mismikilli nákvæmni og stöðugt er unnið að því að bæta nákvæmni stafrófsins. Alþjóðlega hljóðfræðifélagið bætir við, fjarlægir og breytir táknum eftir þörf. Núorðið eru stafirnir alls 107, sérmerkin 52 og hljómfallstákn fjögur í stafrófinu.`,
   Irish: `Is córas nodaireachta é an Aibítir Fhoghraíochta Idirnáisiúnta a chruthaigh teangeolaithe chun fuaimeanna na gcanúintí go léir a scríobh síos go cruinn. Baintear úsáid as chun foghraíocht na Gaeilge a léiriú, agus na trí phríomhchanúint san áireamh: Connachta, an Mhumhain agus Ulaidh. Tá difríochtaí móra idir na canúintí ó thaobh na ngutaí agus na gconsan caol agus leathan de.`,
+  Turkish: `Uluslararası Fonetik Alfabe (kısaca IPA), dilbilimcilerin tüm dillerin seslerini tek bir sistemle yazmak için oluşturduğu bir alfabedir. 1888'de Uluslararası Fonetik Birliği tarafından yayımlanan ilk taslağı, dillerin belli belirsiz seslerinin bile neredeyse doğru bir biçimde gösterilmesine olanak tanır.`,
+
 };
 
 function updateMeta(selectedLanguage) {

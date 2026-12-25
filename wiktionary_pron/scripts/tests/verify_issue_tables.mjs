@@ -10,7 +10,7 @@ const [page, lang, style, form] = process.argv.slice(2);
 const html = readFileSync(page, "utf8");
 const CODES = { German: "de", French: "fr", Polish: "pl", Spanish: "es", Latin: "la", Armenian: "hy", Greek: "grc",
   Irish: "ga", Russian: "ru", Ukrainian: "uk", Belorussian: "be", Bulgarian: "bg", Icelandic: "is",
-  Lithuanian: "lt", Mongolian: "mn", Portuguese: "pt", Czech: "cs" };
+  Lithuanian: "lt", Mongolian: "mn", Portuguese: "pt", Czech: "cs", Turkish: "tr" };
 const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim();
 const norm = (s) => s.normalize("NFC").replace(/^[\/\[]+|[\/\]]+$/g, "").trim();
 

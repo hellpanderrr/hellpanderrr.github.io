@@ -46,6 +46,11 @@ const PAGES = {
     title: "Mongolian Pronunciation and IPA Transcription Guide",
     desc: "Khalkha Mongolian pronunciation in IPA: vowel harmony, long vowels, aspirated stops, palatalized consonants and the velar nasal, with a free converter.",
   },
+  turkish: {
+    lang: "Turkish",
+    title: "Turkish Pronunciation and IPA Transcription Guide",
+    desc: "Turkish pronunciation in IPA: soft g, palatal consonants, vowel harmony, circumflex length, final stress and syllable breaks, with a free converter.",
+  },
   portuguese: {
     lang: "Portuguese",
     title: "Brazilian and European Portuguese Pronunciation: IPA Guide",
