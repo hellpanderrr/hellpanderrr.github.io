@@ -282,10 +282,14 @@ async function transcribe(mode, translate = false, inputText = null) {
           lang === "German" ||
           lang === "Czech" ||
           lang === "Ukrainian" ||
+          lang === "Lithuanian" ||
           lang === "Lituanian" ||
           lang === "Russian" ||
           lang === "French" ||
-          lang === "Turkish"
+          lang === "Turkish" ||
+          lang === "Bulgarian" ||
+          lang === "Belorussian" ||
+          lang === "Portuguese"
         ) {
           [value, values] = processGermanIpa(value);
         }
