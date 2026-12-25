@@ -4,7 +4,7 @@ Findings that outlived the session in which they were discovered. IDs are
 stable and never renumbered; fixed rows stay, with `Status: FIXED` and the
 evidence that closed them.
 
-Totals (machine-counted from `**Status:**` lines, 2026-10-12): 10 open, 1 needs-decision, 42 fixed, 1 partial; 55 entries, some of which mark status only in their heading.
+Totals (machine-counted from **Status:** lines, 2026-12-24, post-merge with origin/main PR #13): 9 open, 2 needs-decision, 46 fixed, 1 partial; 58 **Status:** lines (55 ## M- headings; recount: 9 OPEN + 2 NEEDS-DECISION + 46 FIXED + 1 PARTIALLY FIXED = 58).
 
 ---
 
@@ -1578,7 +1578,10 @@ Missae prayers: `effuget→effugo`, `irradiet→irradio`, `redimente→redimo`,
 - Measured on the local page: wrong-word tokens 12 → 0, strict 99.14% → 99.49%.
 
 ## M-032 — The page writes æ/œ back as ae/oe (2026-10-11)
-**Status: OPEN.** Pre-existing display issue, both modes. 176 of 192 gold
+**Status: FIXED** (2026-10-17: the page now displays the engine's own aligned text —
+`displayForm()` in `macronizer.html` calls `alignMacronized`, the call
+`Tokenization.macronizeToken` makes — so the typed letters survive: æ/œ, case,
+Basan, XXXVIII; engine `c828181`/`d39452f`; e2e `stress accents`). Was: pre-existing display issue, both modes. 176 of 192 gold
 tokens spelled with a ligature come back expanded (`vitæ→vitae`,
 `prǽmiis→práemiis`, `cælórum→caelórum`). The page renders from the wordlist
 candidate (`candidateToDisplay`), and `applyOrtho` mirrors the user's i/j and
@@ -1638,7 +1641,9 @@ closed the tab mid-persist. Fix if ever needed: clear `extra` in the `!meta`
 branch of `isPopulated()`.
 
 ## M-036 — Roman numerals get a stress accent; the page lowercases all-caps words (2026-10-12)
-**Status: OPEN.** Found in the full-corpus test (the user spotted
+**Status: FIXED** (2026-10-17: engine skips well-formed capital Roman numerals,
+`Stress.ts` `ROMAN_NUMERAL`, unit tests; page shows the engine's aligned text, so
+an all-caps word keeps its case; e2e `stress accents`). Found in the full-corpus test (the user spotted
 `XXXVIII → Xxxviíi` in the Regula's chapter numbers). Two defects:
 - **Engine:** Roman numerals are stressed as Latin words — `III → ÍII`,
   `VIII → VÍII`, `XIII → XÍII` (stressedText). Accenteur leaves them bare.
@@ -1650,6 +1655,40 @@ branch of `isPopulated()`.
   re-renders from the wordlist candidate instead of the engine's aligned text).
 The accent test now excludes numerals and the `V.`/`R.`/`N.` markers (206
 tokens); see `_sessions/2026-10-11-prayer-test/FINDINGS.md`.
+
+## M-037 — Stress accent: what is left after the four general fixes (2026-10-17)
+**Status: OPEN** (the remainder is hard or contradictory, not unexamined). Full-corpus
+re-run on the same 73,755 tokens with the unchanged scorer
+(`_sessions/2026-10-11-prayer-test/FINDINGS.md`, "Fixes and re-measure"):
+page output matches the books at **99.69%** with *Accent capitals* off and
+**99.34%** with it on (the default); was 99.12%; Accenteur 91823fe 99.19%.
+Fixed generally: capital-first-letter option, Vulgate proper-name lexicon
+(`StressNames.ts`, 3,178 names, BrRoman/vulgate MIT), compounds stressed as
+one word, Roman numerals, page shows the engine's text. By the scorer's own
+correctness criteria (present + same base word + acute match) 421 tokens
+improved with the option off (150 with it on); the earlier `before-after.py`
+acute-only comparison said 413 — it credited the wrong-word page output
+`Mádia` (gold `Mádian`) as correct, fixed 2026-12-24 (PR #15 review). 2 got
+worse with it on, both names where the lexicon disagrees with the books
+(`Mádian`, `Cáipham`), and a third with it off (`Ángelum`, a capital
+exception).
+What remains (187 real + 39 books-contradict-themselves): the tagger/wordlist
+chooses the wrong one of two readings (`agámus`, `érue`, `decóra`, `audiéritis`,
+`irascéris`, `Convértere`, `pervénit`), wordlist length data that the books do
+not follow (`circúmdabunt`, `solíus`), names outside the Vulgate list
+(`Martínus`, `Meríba`), and `útraque`. None is fixable by rule; per-word
+overrides would be tuning on the test set and were not added. Measured 2026-10-24: a corpus-mined exceptions list tested
+leave-one-section-out gains +19 tokens (0.026 points) at best, since the misses
+are words that occur once or twice (FINDINGS, "Would a corpus-mined exceptions
+list generalize?").
+
+## M-038 — Default of the *Accent capitals* option (2026-10-17)
+**Status: NEEDS-DECISION.** The page writes the acute on a capital first letter
+by default (`Ángelus`), as the help page has always said; the Solesmes/Vatican
+books leave it off (`Angelus`). Ticked: 99.34% match with the books; unticked:
+99.69% (the 263 tokens in between are exactly the capital-first-letter ones). The engine option `accentCapitals` defaults to true for API
+compatibility; flipping the *page* default is one attribute (`checked` on
+`#accentcap`) plus the e2e and the help sentence. The user's call.
 
 ## M-037 — `StreamingTTS.speak()` races, cache-key collisions for non-Latin text, leaked timeouts (2026-11-20)
 **Status: FIXED** (2026-11-20, PR `fix/tts-robustness`)

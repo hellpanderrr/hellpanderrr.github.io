@@ -107,5 +107,11 @@ export const languages = {
     langCode: "ga",
     ttsCode: "ga-IE",
   },
+  Turkish: {
+    styles: ["Default"],
+    forms: ["Phonemic"],
+    langCode: "tr",
+    ttsCode: "tr-TR",
+  },
 };
 export default { languages };

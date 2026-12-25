@@ -17,6 +17,7 @@ const LEXICON_LANGUAGES = {
   Bulgarian: "bg_lexicon_v6.zip",
   Belorussian: "be_lexicon_v6.zip",
   Portuguese: "pt_lexicon_v4.zip",
+  Turkish: "tr_lexicon.zip",
 };
 
 const LEXICON_FOLDER = "./utils/";
@@ -340,7 +341,11 @@ class ChunkedLexicon {
       if (this.language === "Bulgarian") keys.push(dictionaryLookupKey(this.language, normalizeBulgarianStress(String(raw))));
       for (const cleaned of keys) {
         if (!cleaned) continue;
-        for (const candidate of [cleaned, cleaned.toLowerCase()]) {
+        const folded =
+          this.language === "Turkish"
+            ? cleaned.replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase()
+            : cleaned.toLowerCase();
+        for (const candidate of [cleaned, folded]) {
           const chunkKey = this.chunkKeyFor(candidate);
           if (chunkKey !== null && !this.chunkCache.has(chunkKey)) {
             needed.add(chunkKey);

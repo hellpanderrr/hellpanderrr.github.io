@@ -127,10 +127,12 @@ async function transcribe(mode, translate = false, inputText = null) {
           lang === "Czech" ||
           lang === "Russian" ||
           lang === "Lithuanian" ||
+          lang === "Lituanian" ||
           lang === "Bulgarian" ||
           lang === "Belorussian" ||
           lang === "Portuguese" ||
-          lang === "French"
+          lang === "French" ||
+          lang === "Turkish"
         ) {
           [value, values] = processGermanIpa(value);
         }
@@ -171,6 +173,12 @@ async function transcribe(mode, translate = false, inputText = null) {
     }
 
     function processGermanIpa(value) {
+      // Display convention: the browser never shows IPA delimiters (slashes
+      // or brackets) around a transcription — handlers return "/ipa/" (or
+      // "/a/,/b/" for variants) and this strips them for display, keeping
+      // the variants in all_values for click-cycling. Brackets appearing in
+      // output are a bug: lexicon builders normalize [] -> //, and Lua
+      // handlers return bare IPA (tr_ipa.toIPA strips its wrapper).
       let values = "";
       if (value?.includes("/,")) {
         console.log(value);
@@ -212,7 +220,8 @@ async function transcribe(mode, translate = false, inputText = null) {
           lang === "Portuguese" ||
           lang === "Russian" ||
           lang === "Ukrainian" ||
-          lang === "French"
+          lang === "French" ||
+          lang === "Turkish"
         ) {
           [value, values] = processGermanIpa(value);
         } else {
@@ -261,11 +270,29 @@ async function transcribe(mode, translate = false, inputText = null) {
         }),
       );
 
-      const formattedResults = results.map((result) =>
-        result.status === "error"
-          ? `<td class="error">${result.value} </td>`
-          : `<td class="ipa">${result.value} </td>`,
-      );
+      const formattedResults = results.map((result) => {
+        if (result.status === "error") {
+          return `<td class="error">${result.value} </td>`;
+        }
+        // Column mode previously skipped processGermanIpa for every
+        // language, leaking /…/ delimiters (+ comma joins) into the table.
+        let value = result.value;
+        let values = "";
+        if (
+          lang === "German" ||
+          lang === "Czech" ||
+          lang === "Ukrainian" ||
+          lang === "Lituanian" ||
+          lang === "Russian" ||
+          lang === "French" ||
+          lang === "Turkish"
+        ) {
+          [value, values] = processGermanIpa(value);
+        }
+        return values !== ""
+          ? `<td class="ipa" all_values="${values}">${value} </td>`
+          : `<td class="ipa">${value} </td>`;
+      });
 
       function insertRow(div, cells) {
         const row = resultDiv.insertRow(-1);
@@ -350,7 +377,8 @@ async function transcribe(mode, translate = false, inputText = null) {
           lang === "Belorussian" ||
           lang === "Portuguese" ||
           lang === "Russian" ||
-          lang === "French"
+          lang === "French" ||
+          lang === "Turkish"
         ) {
           [value, values] = processGermanIpa(results[i]?.value || "");
         } else {
@@ -431,12 +459,14 @@ async function transcribe(mode, translate = false, inputText = null) {
       lang === "German" ||
       lang === "Czech" ||
       lang === "Lithuanian" ||
+      lang === "Lituanian" ||
       lang === "Bulgarian" ||
       lang === "Belorussian" ||
       lang === "Portuguese" ||
       lang === "Russian" ||
       lang === "Ukrainian" ||
-      lang === "French"
+      lang === "French" ||
+      lang === "Turkish"
     ) {
       Array.from(document.querySelectorAll(".ipa")).map((x) => {
         if (
@@ -744,6 +774,7 @@ async function updateOptionsUponLanguageSelection(event) {
       "Bulgarian",
       "Belorussian",
       "Portuguese",
+      "Turkish",
     ];
     if (dictLanguages.includes(selectedLanguage) && useDictionary === "true") {
       updateLoadingText(`${selectedLanguage} lexicon`, "");

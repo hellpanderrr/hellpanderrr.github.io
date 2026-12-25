@@ -55,7 +55,8 @@ export class MacronizerAPI {
             performutov: options.performutov || false,
             performitoj: options.performitoj || false,
             scan: options.scan || 'prose',
-            accent: options.accent || false
+            accent: options.accent || false,
+            accentCapitals: options.accentCapitals !== false
         });
         // Convert Token objects to plain JSON for serialization
         const tokens = result.taggedTokens.map((t) => ({
@@ -86,6 +87,7 @@ export class MacronizerAPI {
             accentedSources: t.accentedSources,
             hasenclitic: t.hasenclitic,
             isenclitic: t.isenclitic,
+            compound: t.compound,
             startssentence: t.startssentence
         }));
         return {

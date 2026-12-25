@@ -1,0 +1,52 @@
+[
+ {
+  "word": "kitap",
+  "lookupKey": "kitap",
+  "ipa": "/ciˈtap/"
+ },
+ {
+  "word": "ev",
+  "lookupKey": "ev",
+  "ipa": "/ˈev/"
+ },
+ {
+  "word": "güzel",
+  "lookupKey": "güzel",
+  "ipa": "/ɟyˈzel/"
+ },
+ {
+  "word": "dağ",
+  "lookupKey": "dağ",
+  "ipa": "/ˈdaː/"
+ },
+ {
+  "word": "kâr",
+  "lookupKey": "kâr",
+  "ipa": "/ˈcaːɾ/"
+ },
+ {
+  "word": "araba",
+  "lookupKey": "araba",
+  "ipa": "/ɑ.ɾɑ.ˈbɑ/"
+ },
+ {
+  "word": "okul",
+  "lookupKey": "okul",
+  "ipa": "/oˈkuɫ/"
+ },
+ {
+  "word": "İstanbul",
+  "lookupKey": "istanbul",
+  "ipa": "/isˈtan.buɫ/,/isˈtam.buɫ/,/ɯsˈtan.buɫ/"
+ },
+ {
+  "word": "hâl",
+  "lookupKey": "hâl",
+  "ipa": "/ˈhal/,/haːˈli/"
+ },
+ {
+  "word": "günahkâr",
+  "lookupKey": "günahkâr",
+  "ipa": "/ɟy.nahˈcaɾ/,/ɟy.nah.caːˈɾɯ/"
+ }
+]

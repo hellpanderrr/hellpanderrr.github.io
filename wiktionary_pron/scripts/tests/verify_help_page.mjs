@@ -43,7 +43,7 @@ await initTest();
 const { get_ipa_no_cache } = await import("../utils.js");
 const CODES = { Russian: "ru", Belorussian: "be", Bulgarian: "bg", Ukrainian: "uk", Lithuanian: "lt",
   Icelandic: "is", Mongolian: "mn", Portuguese: "pt", Armenian: "hy", German: "de", French: "fr",
-  Greek: "grc", Irish: "ga", Latin: "la", Polish: "pl", Spanish: "es", Czech: "cs" };
+  Greek: "grc", Irish: "ga", Latin: "la", Polish: "pl", Spanish: "es", Czech: "cs", Turkish: "tr" };
 // Style/Form may be comma lists ("Classical,Ecclesiastical" "Phonetic,Phonemic"); a pair passes if ANY combination matches.
 const styles = style.split(",");
 const forms = form.split(",");

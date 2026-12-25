@@ -162,3 +162,91 @@ the numbers were described above:
 **Live after deploy** (`records-live-fix.json`, 2026-10-11, merges `831cf70`/`81595ad`):
 identical to the local run — strict 3136/3152 = 99.49%, 0 wrong-word tokens,
 16 misses, 11 of them shared with Accenteur 91823fe.
+
+## Fixes and re-measure (2026-10-17)
+
+**Question.** Can the 647 misses be fixed? Four general fixes were made in the
+engine (`latin-macronizer-wasm` `c828181`, `d39452f` and the follow-up) and the page:
+(1) *Accent capitals* option — leave the acute off a capital FIRST LETTER, as
+the books do; (2) a proper-name lexicon (`StressNames.ts`, 3,178 Vulgate
+names from BrRoman/vulgate, MIT; a bare row = accent on the capital first
+vowel; 26 spelled two ways with different accents dropped); (3) split
+compounds (verum|tamen, semet|ipsum, huius|modi, unus|quisque) stressed as one
+word, the acute handed to whichever half holds it; (4) the page displays the
+engine's aligned text (`alignMacronized`) instead of the wordlist candidate,
+which keeps the typed letters (Basan, XXXVIII, æ/œ). Also: capital Roman
+numerals take no accent; `Maríam` and `unicuíque` join the exceptions.
+No per-word overrides for `agámus`, `érue`, … — that would tune on the test set.
+
+**Method.** Same 345 files, same 73,755 tokens, same scorer
+(`corpus-analyze.py`, unchanged), run against the local build
+(`python -m http.server` on the repo root) twice: *Accent capitals* on (the
+page default) and off. `corpus-run.mjs` got one switch (`ACCENT_CAPITALS=0`).
+Token-by-token comparison with the pre-fix run: `before-after.py`.
+
+| | correct | capital | inconsistent | real |
+|---|---:|---:|---:|---:|
+| before (2026-10-12) | 99.12% | 264 | 33 | 335 |
+| after, *Accent capitals* **on** (default) | **99.34%** | 263 | 39 | 186 |
+| after, *Accent capitals* **off** (books' convention) | **99.69%** | 0 | 39 | 187 |
+| Accenteur 91823fe | 99.19% | 0 | 33 | 441 |
+
+- *On* vs before: 150 tokens (39 words) better, 2 worse. *Off* vs before: 421
+  tokens better, 3 worse by the scorer's correctness criteria (the committed
+  txt files say 413: `before-after.py` originally compared acute position
+  alone and credited wrong-word output `Mádia` for gold `Mádian` as correct;
+  fixed 2026-12-24, PR #15 review — the raw corpus JSONs are no longer on
+  disk, so the txt files were not regenerated). Two are names where the
+  Collatinus-made list disagrees with the books (`Mádian`, `Cáipham`); the
+  third, `Ángelum`, is one of the books' two capital exceptions, lost to the
+  option (`after/before-after-capitals-{on,off}.txt`).
+- **A first build scored *on* at 99.07%, below the old 99.12%.** The
+  before/after diff showed why: 190 tokens `Israel/Iacob/Ioseph/Iuda → Ísrael/Íacob/…`.
+  The name list marks a name with no acute when the accent is on the capital
+  first letter, but 123 of its 379 bare rows begin with a consonantal *I*
+  (`Iacob`, `Iudas`, `Iesse`: two syllables, no accent) and `Israel` is two
+  syllables to the engine (the diphthong *ae*). Fixed in the generator
+  (bare I+vowel rows store "no accent") and with a three-syllable guard on
+  bare rows; unit-tested.
+- The 187 remaining real misses are the reading-choice and wordlist-data
+  classes (ISSUES M-037). `after/errors.md` lists every one.
+- "inconsistent" 33 → 39 is the scorer's majority vote shifting with the
+  larger set of names; both numbers are the books contradicting themselves.
+
+**Hand-verified vs not.** Hand-checked: the compound splits (5 words), the
+name examples, the three regressions. Not independent: the name list is
+Collatinus-made (as is `psalms/vatican`, excluded for that reason), so its
+agreement with the Solesmes prose is evidence, not proof; the earlier review's
+caveats (in-sample Ordo, 9% duplicated lines, CI by file) still apply to the
+absolute numbers. Wording to use: "accent-position accuracy on a
+Solesmes/Vatican prose subset, ae/oe respelling ignored".
+
+Files: `after/corpus-analysis-capitals-{on,off}.txt`, `after/before-after-capitals-{on,off}.txt`,
+`after/errors.{md,csv}`, `after/divergences.{md,csv}` (capitals off).
+
+## Would a corpus-mined exceptions list generalize? (2026-10-24)
+
+**Question.** Can more exceptions (word -> accent) be collected from the corpus
+to fix the remaining misses? **Method.** `mine-exceptions.py`: leave-one-section-out
+over the 7 sections (antiphons, missal/ordo, missal/prefaces, psalms/special,
+responsories, Regula, Rogationes) — mine from six, score on the seventh, so a
+text duplicated across files stays on one side. Mining rule: the books give the
+same accent in >= 90% of the word's train occurrences and we missed it
+>= `min_miss` times. An exception also overrides tokens we had right; those
+count as losses. Run on the capitals-off run (`corpus-run-v3-off`).
+
+| min misses in train | exceptions per fold | held-out fixed | broken | net |
+|---:|---:|---:|---:|---:|
+| 1 | 117 | 22 | 3 | **+19 (+0.026 points)** |
+| 2 | 24 | 4 | 0 | +4 (+0.005) |
+| 3 | 11 | 1 | 0 | +1 (+0.001) |
+
+**Result.** Almost none. The remaining misses are words that occur once or twice
+in the whole corpus (the 187 real misses are 142 distinct words), so an
+exception mined from other books almost never meets the word again. The same
+list scored on its own corpus would look like +100 tokens — the gap is
+exactly the overfit the split exists to expose. Not added to the engine.
+Full-corpus candidates at min 2: 29 words (not committed).
+**What would help instead:** rules for families (e.g. *circum-* + *do*, whose
+wordlist length data the books do not follow), or a bigger/different accented
+text so the held-out words are not rare; neither is a word list.

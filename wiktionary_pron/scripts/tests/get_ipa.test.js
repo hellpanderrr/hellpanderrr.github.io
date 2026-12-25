@@ -141,6 +141,22 @@ describe("get_ipa_no_cache", function () {
     testCases(tests);
   });
 
+  describe("Turkish", function () {
+    before(async function () {
+      await loadLanguage("tr");
+    });
+    const tests = [
+      { text: "kitap", args: "Turkish;Default;Phonemic", expected: "ciˈtap" },
+      { text: "ev", args: "Turkish;Default;Phonemic", expected: "ˈev" },
+      { text: "güzel", args: "Turkish;Default;Phonemic", expected: "ɟyˈzel" },
+      { text: "dağ", args: "Turkish;Default;Phonemic", expected: "ˈdaː" },
+      { text: "kâr", args: "Turkish;Default;Phonemic", expected: "ˈcaɾ" },
+      { text: "Işık", args: "Turkish;Default;Phonemic", expected: "ɯˈʃɯk" },
+      { text: "güzellik", args: "Turkish;Default;Phonemic", expected: "ɟy.zelˈlic" },
+    ];
+    testCases(tests);
+  });
+
   describe("Ancient Greek", function () {
     before(async function () {
       await loadLanguage("grc");

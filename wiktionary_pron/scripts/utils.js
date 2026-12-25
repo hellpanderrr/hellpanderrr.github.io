@@ -203,7 +203,15 @@ function lookupInLexicon(lexiconName, text) {
 
   let dictRecord = lexicon.get(cleanedForLookup);
   if (!dictRecord) {
-    dictRecord = lexicon.get(cleanedForLookup.toLowerCase());
+    // Turkish-aware fold: plain toLowerCase() maps I -> i (dotted) and
+    // İ -> i + combining dot, so KIR would hit dotted kir (/ciɾ/) instead
+    // of dotless kır (/ˈkɯɾ/), and İSTANBUL never matches istanbul. Map
+    // I->ı and İ->i BEFORE folding; keys are built the same way.
+    const folded =
+      lexiconName === "Turkish"
+        ? cleanedForLookup.replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase()
+        : cleanedForLookup.toLowerCase();
+    dictRecord = lexicon.get(folded);
   }
 
   console.log(`Lexicon lookup for "${text}" in ${lexiconName}:`, dictRecord);
@@ -513,7 +521,7 @@ const ipaHandlers = {
 
   // --- Group 3: Lexicon Lookup with Generation Fallback ---
   ...Object.fromEntries(
-    ["German", "French", "Czech", "Lithuanian", "Icelandic", "Bulgarian", "Belorussian"].map((lang) => [
+    ["German", "French", "Czech", "Lithuanian", "Icelandic", "Bulgarian", "Belorussian", "Turkish"].map((lang) => [
       lang,
       ({ cleanText, langForm, langStyle }) => {
         // langStyle needed for French post-processing
@@ -529,19 +537,26 @@ const ipaHandlers = {
         // Step 1: Attempt lexicon lookup for Phonemic form
         let stressedForms = null;
         if (langForm === "Phonemic") {
-          const dictRecord = lookupInLexicon(lang, cleanText);
-          if (dictRecord) {
-            // Bulgarian/Belorussian: a record is either IPA (the word has its own Wiktionary
-            // entry; the builder writes every IPA as "/ˈrabotɐ/") or stressed spelling from an
-            // inflection table ("прия́тели"), which the rules transcribe below, like Russian/Ukrainian.
-            // INVARIANT (tools/lexicon/build_kaikki_ipa.mjs in hellpanderrr/orthoepicus): IPA values
-            // begin with "/" (or "["), stressed spellings never do (they are plain Cyrillic).
-            if (/^[[/]/.test(dictRecord) || !["Bulgarian", "Belorussian"].includes(lang)) {
-              // an IPA record may carry "|<stressed spelling>" (used only to show the word with its
-              // stress mark, main.js); the IPA is what comes before it
-              ipa = ["Bulgarian", "Belorussian"].includes(lang) ? dictRecord.split("|")[0] : dictRecord;
-            } else {
-              stressedForms = dictRecord.split(",").map((f) => f.trim()).filter(Boolean);
+          // An explicit "'" pins stress for the Lua generator (tr-IPA
+          // convention). Lookup strips the apostrophe, so it would
+          // silently discard the pin — bypass the lexicon then, and let
+          // the generator honor it. (PR #16 review.)
+          const pinned = lang === "Turkish" && cleanText.includes("'");
+          if (!pinned) {
+            const dictRecord = lookupInLexicon(lang, cleanText);
+            if (dictRecord) {
+              // Bulgarian/Belorussian: a record is either IPA (the word has its own Wiktionary
+              // entry; the builder writes every IPA as "/ˈrabotɐ/") or stressed spelling from an
+              // inflection table ("прия́тели"), which the rules transcribe below, like Russian/Ukrainian.
+              // INVARIANT (tools/lexicon/build_kaikki_ipa.mjs in hellpanderrr/orthoepicus): IPA values
+              // begin with "/" (or "["), stressed spellings never do (they are plain Cyrillic).
+              if (/^[[/]/.test(dictRecord) || !["Bulgarian", "Belorussian"].includes(lang)) {
+                // an IPA record may carry "|<stressed spelling>" (used only to show the word with its
+                // stress mark, main.js); the IPA is what comes before it
+                ipa = ["Bulgarian", "Belorussian"].includes(lang) ? dictRecord.split("|")[0] : dictRecord;
+              } else {
+                stressedForms = dictRecord.split(",").map((f) => f.trim()).filter(Boolean);
+              }
             }
           }
         }
@@ -572,6 +587,9 @@ const ipaHandlers = {
             },
             Belorussian: {
               Phonemic: () => window.be_ipa.toIPA(cleanText),
+            },
+            Turkish: {
+              Phonemic: () => window.tr_ipa.toIPA(cleanText),
             },
           };
           const langGenerator = generators[lang]?.[langForm];

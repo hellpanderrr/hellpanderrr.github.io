@@ -32,6 +32,8 @@ export interface TokenOptions {
     endssentence?: boolean;
     hasenclitic?: boolean;
     isenclitic?: boolean;
+    /** Half of a compound the tokenizer split (verum|tamen): stressed as one word. */
+    compound?: 'head' | 'tail';
     isWord?: boolean;
     isSpace?: boolean;
     startIndex?: number;
@@ -58,6 +60,7 @@ export declare class Token {
     readonly endssentence?: boolean;
     readonly hasenclitic?: boolean;
     readonly isenclitic?: boolean;
+    readonly compound?: 'head' | 'tail';
     readonly isWord?: boolean;
     readonly isSpace?: boolean;
     readonly startIndex?: number;

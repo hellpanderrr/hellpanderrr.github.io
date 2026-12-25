@@ -1,25 +1,34 @@
 # Next
 
-_Updated 2026-10-11 — fix merged (engine PR #2 `831cf70`, site PR #11 `81595ad`) and deployed_
+_Updated 2026-10-17 — branch fix/accent-general (site) + fix/accent-general (engine), PRs not yet opened_
 
 ## State
-Morpheus words no longer display as their lemma (`effuget → effugo`, M-031),
-live-verified. Full-prayer token test on the live page: wrong-word tokens
-12 → 0, strict 99.14% → 99.49%, 11 of 16 remaining misses shared with
-Accenteur (M-033). Green: engine jest 70/70, gold 98.86%, parity EXACT;
-site 2075 + 348, e2e 5/5.
+Four general stress fixes built, tested and re-measured on the full corpus
+(73,755 tokens, same scorer): books-match **99.69%** with *Accent capitals* off,
+**99.34%** on (default), Accenteur 99.19% (was 99.12%). Names lexicon
+(`StressNames.ts`, BrRoman/vulgate MIT), compounds stressed whole, capital-initial
+option, Roman numerals, page shows the engine's aligned text (M-032, M-036 fixed).
+Green: engine jest 83/83, parity EXACT, site e2e macronizer 5/5 + editing/popup 16/16
++ exports 2/2. Results: `_sessions/2026-10-11-prayer-test/FINDINGS.md` ("Fixes and re-measure").
 
 ## Open threads
-- Latin SE 27176, answer 27340: moderator cmw commented "concerned about the
-  2-3% difference". Reply with per-token strict numbers from M-033 (n=3152,
-  revision-labeled), never mixed with the 1140-word figures. User posts it.
-- M-032: the page writes æ/œ back as ae/oe (176/192 ligature tokens) — mirror
-  them from the input in `applyOrtho`, by position, like j/v.
-- M-034: wire `filterAccents` into `parseAnalysisLine` (Python parity), re-measure.
-- ISSUES H-002, H-003, M-023m `meneni` still need owner decisions.
+- Open the two PRs (engine `fix/accent-general` 3 commits; site same branch name),
+  wait for CodeRabbit AND Pullfrog, then merge engine first, then site; deploy with
+  `gh workflow run jekyll-gh-pages.yml --ref main`; verify live.
+- **User decision (M-038):** default of *Accent capitals* — ticked = documented
+  convention (99.34%), unticked = the books' (99.69%).
+- Latin SE 27176, answer 27340: moderator cmw's "2-3% difference" comment is still
+  unanswered. Honest framing: on par on accent position (now ours 99.34-99.69 vs
+  Accenteur 99.19), ours stronger on ambiguous/unknown words. User posts it.
+- M-037: what is left (187 real misses) is reading choice and wordlist data — no rule.
+- M-034 `filterAccents`, M-035; ISSUES H-002, H-003, M-023m still need owner decisions.
+- SEO audit (Ahrefs + Bing CSV + breadcrumbs): findings in the 2026-10-12 chat only —
+  app page served under 35 URLs, home page without title/description, visible
+  breadcrumbs missing, `transcription/data.js` 404. Nothing changed yet.
 
 ## Running / unfinished
-- `python -m http.server 8000` (PID 12644 on 2026-10-11). Before killing, confirm
+- `python -m http.server 8000 --bind 127.0.0.1` from the repo root (restarted 2026-10-17;
+  the 10-11 server was gone). Before killing, confirm
   the PID still owns port 8000:
   `Get-NetTCPConnection -LocalPort 8000 -State Listen` → `OwningProcess`.
 - Deploys are manual: `gh workflow run jekyll-gh-pages.yml --ref main`.
@@ -39,5 +48,5 @@ site 2075 + 348, e2e 5/5.
 - **`seipsum` split** is Python-identical (dividenda on an OOV compound) — not a bug.
 - `/adv`: `solar` times out on ~270K-char transcripts; `muse` works.
 - Don't `git add -A` at the repo root (2,416 untracked scratch files).
-- e2e: `npx playwright test -c playwright.chrome.config.js` — the default config
-  needs a Playwright browser install that isn't present.
+- e2e: Playwright chromium was installed 2026-10-17 (`npx playwright install chromium`);
+  the default config now works. `playwright.chrome.config.js` uses installed Chrome.
