@@ -249,7 +249,9 @@ describe("tts.js StreamingTTS", function () {
             signals.push(init.signal);
             return new Promise(() => {}); // never answers
           },
-          { requestDelayMs: 0, workerTimeoutMs: 40 },
+          // retryBaseMs 0: the point here is abort-on-timeout, not backoff
+          // (covered below); default backoff would add ~22s across 7 tries.
+          { requestDelayMs: 0, workerTimeoutMs: 40, retryBaseMs: 0 },
         );
         await t.speak({ text: `Zeit ${Math.random()}`, voice: VOICE });
         assert.ok(signals.length >= 2, "should have tried several workers");
@@ -258,6 +260,42 @@ describe("tts.js StreamingTTS", function () {
           `${signals.filter((s) => !s.aborted).length} of ${signals.length} timed-out requests were left running`,
         );
         assert.strictEqual(globalThis.Audio.plays, 0);
+      } finally {
+        console.warn = realWarn;
+        console.error = realError;
+      }
+    });
+
+    it("backs off between retries and honors Retry-After (1010 burst ban must not be re-hammered)", async function () {
+      const realWarn = console.warn;
+      const realError = console.error;
+      console.warn = console.error = () => {};
+      try {
+        const stamps = [];
+        let calls = 0;
+        const t = await make(
+          async () => {
+            stamps.push(Date.now());
+            calls++;
+            if (calls === 1) {
+              return {
+                ok: false,
+                status: 403,
+                headers: { get: () => "1" }, // Retry-After: 1s
+                text: async () => "error code: 1010",
+              };
+            }
+            if (calls === 2) return { ok: false, status: 403, text: async () => "error code: 1010" };
+            return { ok: true, blob: async () => audio() };
+          },
+          { requestDelayMs: 0, retryBaseMs: 60 },
+        );
+        globalThis.Audio.plays = 0;
+        await t.speak({ text: `Ban ${Math.random()}`, voice: VOICE });
+        assert.strictEqual(calls, 3, "should succeed on the third attempt");
+        assert.ok(stamps[1] - stamps[0] >= 900, `Retry-After ignored: gap ${stamps[1] - stamps[0]}ms`);
+        assert.ok(stamps[2] - stamps[1] >= 100, `no backoff after 2nd failure: gap ${stamps[2] - stamps[1]}ms`);
+        assert.strictEqual(globalThis.Audio.plays, 1);
       } finally {
         console.warn = realWarn;
         console.error = realError;

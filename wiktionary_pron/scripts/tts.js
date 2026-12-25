@@ -109,12 +109,19 @@ class StreamingTTS {
   }
 
   #getBestWorker() {
-    // Round-robin starting from a random point, so concurrent requests spread
-    // across the whole farm instead of piling onto whichever worker has the
-    // oldest lastUsed timestamp (which stacks concurrent jobs on one worker
-    // and trips Cloudflare's ~21s request ceiling -> the observed hangs).
-    const startIdx = Math.floor(Math.random() * this.#workers.length);
-    return this.#workers[(startIdx + 1) % this.#workers.length];
+    // Least-recently-used worker (ties shuffled): concurrent requests spread
+    // across the farm instead of stacking on one worker. The previous
+    // "random start + 1" picker ignored lastUsed entirely, so retries could
+    // hit the same just-failed worker while others sat idle — and under a
+    // burst ban (Cloudflare 1010) the no-backoff retry loop kept hammering
+    // every endpoint in turn. Shuffling the tie order keeps bursts spread.
+    let best = null;
+    for (const w of this.#workers) {
+      if (!best || w.lastUsed < best.lastUsed || (w.lastUsed === best.lastUsed && Math.random() < 0.5)) {
+        best = w;
+      }
+    }
+    return best;
   }
 
   // Abort a request to one worker after this long so a hung worker fails fast
@@ -127,11 +134,33 @@ class StreamingTTS {
   // request can never play over a newer one (or after the reader pressed stop).
   #speakSeq = 0;
 
-  // Tuning / test hook: { requestDelayMs, workerTimeoutMs, enableCache }.
+  // Tuning / test hook: { requestDelayMs, workerTimeoutMs, enableCache, retryBaseMs }.
   configure(opts = {}) {
     if (opts.requestDelayMs !== undefined) this.#requestDelayMs = opts.requestDelayMs;
     if (opts.workerTimeoutMs !== undefined) this.#workerTimeoutMs = opts.workerTimeoutMs;
     if (opts.enableCache !== undefined) this.#enableCache = opts.enableCache;
+    if (opts.retryBaseMs !== undefined) this.#retryBaseMs = opts.retryBaseMs;
+  }
+
+  // Backoff between worker retries. A burst of concurrent speaks trips
+  // Cloudflare error 1010 (browser-signature ban) on every worker at once
+  // (observed Dec 2026: single requests fine at ~1s, 6-way concurrent POSTs
+  // all 403/1010, recovery after a quiet gap). Retrying with no delay just
+  // re-hammers the ban; exponential backoff (base * 2^n, capped) lets it
+  // lapse. A Retry-After header on a 429/503 overrides the computed delay.
+  #retryBaseMs = 1500;
+
+  async #sleepBackoff(ms, ctl) {
+    // Sleep unless the speak is aborted/superseded meanwhile (stop()).
+    await new Promise((resolve) => {
+      const timer = setTimeout(resolve, ms);
+      if (ctl.signal.aborted) {
+        clearTimeout(timer);
+        resolve();
+        return;
+      }
+      ctl.signal.addEventListener("abort", () => { clearTimeout(timer); resolve(); }, { once: true });
+    });
   }
 
   // Fetch with a per-worker timeout. The request runs on a CHILD controller that is
@@ -304,7 +333,12 @@ class StreamingTTS {
 
         if (!response.ok) {
           const errorText = await response.text();
-          throw new Error(`Worker Error ${response.status}: ${errorText}`);
+          const err = new Error(`Worker Error ${response.status}: ${errorText}`);
+          err.status = response.status;
+          const retryAfter = response.headers?.get("Retry-After");
+          const secs = retryAfter ? Number(retryAfter) : NaN;
+          if (Number.isFinite(secs)) err.retryAfterMs = secs * 1000;
+          throw err;
         }
 
         const blob = await response.blob();
@@ -322,6 +356,12 @@ class StreamingTTS {
         } else {
           attempts++;
           console.warn(`Worker ${worker.base} failed. Attempt ${attempts}/${maxAttempts}. Error:`, error.message);
+          if (attempts < maxAttempts && !stale()) {
+            const backoff = error.retryAfterMs !== undefined
+              ? error.retryAfterMs
+              : Math.min(15000, this.#retryBaseMs * 2 ** (attempts - 1));
+            if (backoff > 0) await this.#sleepBackoff(backoff, ctl);
+          }
         }
       }
     }
