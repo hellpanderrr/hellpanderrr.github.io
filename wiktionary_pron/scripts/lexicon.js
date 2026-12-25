@@ -1,4 +1,6 @@
 import {
+  dictionaryLookupKey,
+  normalizeBulgarianStress,
   fetchWithCache,
   loadFileFromZipOrPath,
   updateLoadingText,
@@ -12,6 +14,9 @@ const LEXICON_LANGUAGES = {
   Ukrainian: "uk_lexicon_v4.zip",
   Russian: "ru_lexicon_v4.zip",
   Icelandic: "is_lexicon.zip",
+  Bulgarian: "bg_lexicon_v6.zip",
+  Belorussian: "be_lexicon_v6.zip",
+  Portuguese: "pt_lexicon_v4.zip",
   Turkish: "tr_lexicon.zip",
 };
 
@@ -330,21 +335,34 @@ class ChunkedLexicon {
 
     const needed = new Set();
     for (const raw of words) {
-      const cleaned = String(raw).replace(/[^\p{Letter}\p{Mark}-]+/gu, "");
-      if (!cleaned) continue;
-      // Turkish-aware fold mirrors lookupInLexicon (utils.js): I->ı, İ->i
-      // before lowercasing, so chunk ranges align with the folded keys.
-      const folded =
-        this.language === "Turkish"
-          ? cleaned.replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase()
-          : cleaned.toLowerCase();
-      for (const candidate of [cleaned, folded]) {
-        const chunkKey = this.chunkKeyFor(candidate);
-        if (chunkKey !== null && !this.chunkCache.has(chunkKey)) {
-          needed.add(chunkKey);
+      // The key the look-up reads (utils.js dictionaryLookupKey), and for Bulgarian also the form its handler looks
+      // up after rewriting ѝ -> и and a lone grave -> acute.
+      const keys = [dictionaryLookupKey(this.language, raw)];
+      // The handler (get_ipa_no_cache -> sanitize) NFKC-normalizes before lookup, so a decomposed
+      // input (e.g. Bulgarian ga + combining breve) looks up under its composed key. Prefetch that
+      // form too, or its chunk may stay unloaded while a nearer decomposed chunk loads (PR #14 review).
+      const nfkc = dictionaryLookupKey(this.language, String(raw).normalize("NFKC"));
+      if (nfkc && !keys.includes(nfkc)) keys.push(nfkc);
+      if (this.language === "Bulgarian") {
+        keys.push(dictionaryLookupKey(this.language, normalizeBulgarianStress(String(raw))));
+        const bgNfkc = dictionaryLookupKey(this.language, normalizeBulgarianStress(String(raw).normalize("NFKC")));
+        if (bgNfkc && !keys.includes(bgNfkc)) keys.push(bgNfkc);
+      }
+      for (const cleaned of keys) {
+        if (!cleaned) continue;
+        const folded =
+          this.language === "Turkish"
+            ? cleaned.replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase()
+            : cleaned.toLowerCase();
+        for (const candidate of [cleaned, folded]) {
+          const chunkKey = this.chunkKeyFor(candidate);
+          if (chunkKey !== null && !this.chunkCache.has(chunkKey)) {
+            needed.add(chunkKey);
+          }
         }
       }
     }
+    this.prefetchFailed = false;
     if (needed.size === 0) return;
 
     // Non-fatal like every other IDB path here: a blocked/broken IndexedDB
@@ -362,6 +380,9 @@ class ChunkedLexicon {
         }),
       );
     } catch (e) {
+      // Remembered: the look-ups after this miss, and the answer is the rules' - main.js getIpa must not cache it as
+      // a dictionary-backed one.
+      this.prefetchFailed = true;
       console.warn(`[ChunkedLexicon:${this.language}] prefetch failed`, e);
     }
   }
