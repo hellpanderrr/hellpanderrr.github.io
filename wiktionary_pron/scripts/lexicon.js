@@ -332,7 +332,13 @@ class ChunkedLexicon {
     for (const raw of words) {
       const cleaned = String(raw).replace(/[^\p{Letter}\p{Mark}-]+/gu, "");
       if (!cleaned) continue;
-      for (const candidate of [cleaned, cleaned.toLowerCase()]) {
+      // Turkish-aware fold mirrors lookupInLexicon (utils.js): I->ı, İ->i
+      // before lowercasing, so chunk ranges align with the folded keys.
+      const folded =
+        this.language === "Turkish"
+          ? cleaned.replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase()
+          : cleaned.toLowerCase();
+      for (const candidate of [cleaned, folded]) {
         const chunkKey = this.chunkKeyFor(candidate);
         if (chunkKey !== null && !this.chunkCache.has(chunkKey)) {
           needed.add(chunkKey);

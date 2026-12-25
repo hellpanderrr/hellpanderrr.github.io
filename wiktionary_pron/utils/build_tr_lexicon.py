@@ -21,11 +21,12 @@ scripts/lexicon.js -> lexicon_loader_worker.js -> JSON.parse -> Map):
   bracketed (narrow phonetic) ones, then by first appearance. Using frequency
   first keeps the most-attested pronunciation primary while the tie-break
   avoids leading with narrow allophones when a broad form is equally common.
-* Keys are lowercased Kaikki `word` values. `lookupInLexicon`
-  (scripts/utils.js) tries exact `cleanedForLookup` and then `.toLowerCase()`
-  only — never a title-case variant — so lowercase keys are required for
-  capitalized input to match. Python str.lower() and JS toLowerCase() agree
-  on Turkish dotted capital I (İ -> i + U+0307 COMBINING DOT ABOVE).
+* Keys are folded with Turkish-aware lowercasing (I -> ı, İ -> i, then
+  lower). Plain lower() maps I -> i and İ -> i + U+0307, which poisoned the
+  keys: "i" held the dotless-/ɯ/ value and "i̇stanbul" (with combining dot,
+  71 keys) was unreachable from ASCII input. `lookupInLexicon`
+  (scripts/utils.js) applies the identical fold for Turkish before lookup,
+  so capitalized KIR / İSTANBUL resolve to kır / istanbul.
 * Word keys outside the Turkish alphabet + âîû and keys containing whitespace
   are dropped: sanitize() keeps letters/marks/hyphen/apostrophe and lookup is
   single-token, so multiword and non-Turkish-script keys are unreachable dead
@@ -66,22 +67,25 @@ IPA_SPAN = re.compile(r"[/\[]([^/\[\]]+)[/\]]")
 
 
 def normalize_ipa(raw):
-    """Return a list of cleaned, slash-ready IPA strings from a raw IPA field."""
+    """Return [(ipa, is_broad)] from a raw IPA field. is_broad = slash-delimited."""
     if not isinstance(raw, str) or not raw.strip():
         return []
     raw = raw.strip()
-    spans = IPA_SPAN.findall(raw)
-    if not spans:
-        # Unbalanced or undelimited: strip outer delimiters if paired.
-        if len(raw) >= 2 and raw[0] in "/[" and raw[-1] in "/]":
-            raw = raw[1:-1]
-        spans = [raw]
     out = []
-    for span in spans:
-        ipa = span.strip().strip("/[]").strip()
+    for m in IPA_SPAN.finditer(raw):
+        ipa = m.group(1).strip().strip("/[]").strip()
         if not ipa or "<" in ipa or ">" in ipa:
             continue
-        out.append(ipa)
+        out.append((ipa, raw[m.start()] == "/"))
+    if not out:
+        # Unbalanced or undelimited: strip outer delimiters if paired.
+        body = raw
+        broad = body.startswith("/")
+        if len(body) >= 2 and body[0] in "/[" and body[-1] in "/]":
+            body = body[1:-1]
+        ipa = body.strip().strip("/[]").strip()
+        if ipa and "<" not in ipa and ">" not in ipa:
+            out.append((ipa, broad))
     return out
 
 
@@ -129,7 +133,7 @@ def build(source, output):
                 counts["dropped_word_chars_or_spaces"] += 1
                 continue
 
-            key = word.lower()
+            key = word.replace("I", "ı").replace("İ", "i").lower()
             # Collect broad/narrow flag alongside frequency, keeping sound order.
             ipa_count = 0
             for sound in sounds:
@@ -138,8 +142,7 @@ def build(source, output):
                 raw = sound.get("ipa")
                 if not isinstance(raw, str) or not raw.strip():
                     continue
-                is_broad = raw.lstrip().startswith("/")
-                for ipa in normalize_ipa(raw):
+                for ipa, is_broad in normalize_ipa(raw):
                     slot = per_word[key][ipa]
                     if not slot:
                         slot.extend([0, order, 1 if is_broad else 0])

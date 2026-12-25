@@ -187,7 +187,15 @@ function lookupInLexicon(lexiconName, text) {
 
   let dictRecord = lexicon.get(cleanedForLookup);
   if (!dictRecord) {
-    dictRecord = lexicon.get(cleanedForLookup.toLowerCase());
+    // Turkish-aware fold: plain toLowerCase() maps I -> i (dotted) and
+    // İ -> i + combining dot, so KIR would hit dotted kir (/ciɾ/) instead
+    // of dotless kır (/ˈkɯɾ/), and İSTANBUL never matches istanbul. Map
+    // I->ı and İ->i BEFORE folding; keys are built the same way.
+    const folded =
+      lexiconName === "Turkish"
+        ? cleanedForLookup.replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase()
+        : cleanedForLookup.toLowerCase();
+    dictRecord = lexicon.get(folded);
   }
 
   console.log(`Lexicon lookup for "${text}" in ${lexiconName}:`, dictRecord);
@@ -465,9 +473,16 @@ const ipaHandlers = {
 
         // Step 1: Attempt lexicon lookup for Phonemic form
         if (langForm === "Phonemic") {
-          const dictRecord = lookupInLexicon(lang, cleanText);
-          if (dictRecord) {
-            ipa = dictRecord;
+          // An explicit "'" pins stress for the Lua generator (tr-IPA
+          // convention). Lookup strips the apostrophe, so it would
+          // silently discard the pin — bypass the lexicon then, and let
+          // the generator honor it. (PR #16 review.)
+          const pinned = lang === "Turkish" && cleanText.includes("'");
+          if (!pinned) {
+            const dictRecord = lookupInLexicon(lang, cleanText);
+            if (dictRecord) {
+              ipa = dictRecord;
+            }
           }
         }
 

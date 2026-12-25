@@ -97,11 +97,16 @@ const report = {
   exact_lexicon_first_vs_kaikki_ignoring_stress: countExact(found, (r) => clean(firstVariant(r)) === clean(r.kaikki)),
   exact_engine_vs_kaikki_incl_stress: countExact(found, (r) => cleanKeepStress(r.ours) === cleanKeepStress(r.kaikki)),
   exact_engine_vs_kaikki_ignoring_stress: countExact(found, (r) => clean(r.ours) === clean(r.kaikki)),
+  // Measure from the ENGINE output (r.ours), not the dict record: a
+  // diverged engine result must not get credit for a dict variant
+  // (PR #16 review). Require success status too.
   exact_engine_vs_kaikki_incl_stress_any_variant: countExact(found, (r) =>
-    r.dictRecord.split(",").some((v) => cleanKeepStress(v) === cleanKeepStress(r.kaikki))
+    r.status === "success" &&
+    String(r.ours).split(",").some((v) => cleanKeepStress(v) === cleanKeepStress(r.kaikki))
   ),
   exact_engine_vs_kaikki_ignoring_stress_any_variant: countExact(found, (r) =>
-    r.dictRecord.split(",").some((v) => clean(v) === clean(r.kaikki))
+    r.status === "success" &&
+    String(r.ours).split(",").some((v) => clean(v) === clean(r.kaikki))
   ),
   status_throws: rows.filter((r) => r.status === "throws").length,
   fallback_identical_to_rules_only: countExact(missing, (r) => r.ours === r.rulesOnly),

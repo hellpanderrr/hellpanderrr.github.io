@@ -1,7 +1,4 @@
 // Shim: the test harness imports scripts/tests/setup.cjs for localStorage.
-// validate.mjs lives outside scripts/tests, so it cannot `import "../setup.cjs"`
-// relatively. This re-exports the real setup by absolute Windows file URL.
-import { pathToFileURL } from "node:url";
-import path from "node:path";
-const HERE = path.dirname(new URL(import.meta.url).pathname.replace(/^\//, ""));
-await import(pathToFileURL(path.join(HERE, "../../scripts/tests/setup.cjs")).href);
+// validate.mjs lives outside scripts/tests; resolve relatively to this file
+// (URL resolution, not cwd-relative paths — correct on Windows too).
+await import(new URL("../../scripts/tests/setup.cjs", import.meta.url).href);

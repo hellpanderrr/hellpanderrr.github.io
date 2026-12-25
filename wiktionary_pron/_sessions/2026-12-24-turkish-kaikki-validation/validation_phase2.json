@@ -2914,7 +2914,7 @@
  {
   "word": "İ",
   "kaikki": "i",
-  "dictRecord": "/i/",
+  "dictRecord": null,
   "ours": "/i/",
   "status": "success",
   "rulesOnly": "ˈi"
@@ -3298,7 +3298,7 @@
  {
   "word": "İsmet",
   "kaikki": "isˈmet",
-  "dictRecord": "/isˈmet/",
+  "dictRecord": null,
   "ours": "/isˈmet/",
   "status": "success",
   "rulesOnly": "isˈmet"
@@ -3346,7 +3346,7 @@
  {
   "word": "İdil",
   "kaikki": "iˈdil",
-  "dictRecord": "/iˈdil/",
+  "dictRecord": null,
   "ours": "/iˈdil/",
   "status": "success",
   "rulesOnly": "iˈdil"
@@ -3730,7 +3730,7 @@
  {
   "word": "İslam",
   "kaikki": "is.laːm",
-  "dictRecord": "/is.laːm/,/is.ɫaːm/",
+  "dictRecord": null,
   "ours": "/is.laːm/,/is.ɫaːm/",
   "status": "success",
   "rulesOnly": "isˈɫam"
