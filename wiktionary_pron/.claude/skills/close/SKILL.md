@@ -107,8 +107,10 @@ closing, and record the sweep result, not just the point fix.
 
 Update the project's `NEXT.md` — in this repo that is `wiktionary_pron/NEXT.md`
 (the project lives in the `wiktionary_pron/` subdir of the git repo; the repo
-root has no `NEXT.md`). Overwrite it, it is a baton and not a journal. Keep it
-under ~30 lines, four sections:
+root has no `NEXT.md`). Read the current handoff first and carry forward
+every unresolved open thread into the new one — overwriting without
+reading drops decisions the next session needs. Then overwrite: it is a
+baton and not a journal. Keep it under ~30 lines, four sections:
 
 ```markdown
 # Next
@@ -140,9 +142,14 @@ changed and why. Do not push unless asked.
 
 ## 6. Tell the user how to resume
 
-Close with exactly this, filled in:
+Close with exactly this, filled in — only the committed variant, and only
+when step 5 actually produced a commit:
 
 > Committed `<sha>`. Safe to `/clear`.
 > To pick this up: **`read NEXT.md and continue`**
 
-Then stop. Do not start new work after closing.
+If the commit failed or was skipped, say so plainly instead (what remains
+uncommitted, which step failed) — never claim a sha that does not exist,
+and do not call `/clear` safe when state is still only in the conversation.
+Verification failures from step 2 are reported either way. Then stop. Do
+not start new work after closing.

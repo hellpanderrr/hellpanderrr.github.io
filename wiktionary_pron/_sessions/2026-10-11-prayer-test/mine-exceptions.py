@@ -79,8 +79,15 @@ for min_miss in (1, 2, 3):
             k = key(r)
             if k not in exc:
                 continue
+            # An exception only moves the acute: it cannot create a missing
+            # output or repair a different base word. Credit it only when
+            # the output is present and its base matches the gold (PR #15
+            # review: ours=None via the dropped-span path must not count
+            # as "fixed").
+            out = r.get('ours')
+            eligible = out is not None and base(out) == base(r['gold'])
             old_ok = judge(r, 'ours') is None
-            new_ok = idx(r['gold']) == exc[k]
+            new_ok = eligible and idx(r['gold']) == exc[k]
             if new_ok and not old_ok:
                 g += 1
             elif old_ok and not new_ok:

@@ -10,6 +10,10 @@ capitals off). Base-word normalization follows corpus-analyze.base():
 strip acutes, expand ligatures, j->i. Outputs missing on either side are
 never correct.
 
+Examples are kept in separate worse/better maps: gold seen in both
+directions (one token improved, another regressed) would otherwise
+overwrite the regression example with the improvement one (PR #15 review).
+
 Usage: python -I before-after.py BEFORE_DIR AFTER_DIR
 """
 import glob
@@ -48,7 +52,7 @@ def correct(out, gold):
 
 before_dir, after_dir = sys.argv[1], sys.argv[2]
 worse, better = Counter(), Counter()
-example = {}
+worse_example, better_example = {}, {}
 total = 0
 for f in sorted(glob.glob(os.path.join(before_dir, '*.json'))):
     a = json.load(open(f, encoding='utf-8'))
@@ -63,14 +67,14 @@ for f in sorted(glob.glob(os.path.join(before_dir, '*.json'))):
         ok_a, ok_b = correct(ra['ours'], g), correct(rb['ours'], g)
         if ok_a and not ok_b:
             worse[g] += 1
-            example[g] = (ra['ours'], rb['ours'])
+            worse_example[g] = (ra['ours'], rb['ours'])
         elif ok_b and not ok_a:
             better[g] += 1
-            example[g] = (ra['ours'], rb['ours'])
+            better_example[g] = (ra['ours'], rb['ours'])
 print(f'tokens {total}: got worse {sum(worse.values())} ({len(worse)} words), got better {sum(better.values())} ({len(better)} words)')
 print('\nGOT WORSE (gold: before -> after)')
 for w, n in worse.most_common(60):
-    print(f'  {n:4d}  {w}: {example[w][0]} -> {example[w][1]}')
+    print(f'  {n:4d}  {w}: {worse_example[w][0]} -> {worse_example[w][1]}')
 print('\nGOT BETTER, top 25')
 for w, n in better.most_common(25):
-    print(f'  {n:4d}  {w}: {example[w][0]} -> {example[w][1]}')
+    print(f'  {n:4d}  {w}: {better_example[w][0]} -> {better_example[w][1]}')
