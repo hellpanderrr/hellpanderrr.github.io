@@ -435,9 +435,11 @@ async function transcribe(mode, translate = false, inputText = null) {
       lang === "German" ||
       lang === "Czech" ||
       lang === "Lituanian" ||
+      lang === "Lithuanian" ||
       lang === "Russian" ||
       lang === "Ukrainian" ||
-      lang === "French"
+      lang === "French" ||
+      lang === "Turkish"
     ) {
       Array.from(document.querySelectorAll(".ipa")).map((x) => {
         if (

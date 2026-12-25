@@ -78,6 +78,26 @@ test.describe("IPA transcriber", () => {
       "ɟy.zel.licˈleɾ",
       { timeout: 30_000 },
     );
+    // Click-cycling: kitab has 2 lexicon variants; .multiple-values marks
+    // it and a click advances to the next variant (wraps after the last).
+    await transcribe(page, "kitap");
+    const kitapCell = page.locator("#result .ipa.multiple-values").first();
+    await expect(kitapCell).toBeVisible({ timeout: 30_000 });
+    const before = (await kitapCell.textContent()).trim();
+    await kitapCell.click();
+    await expect
+      .poll(async () => (await kitapCell.textContent()).trim(), {
+        timeout: 10_000,
+      })
+      .not.toEqual(before);
+    const after1 = (await kitapCell.textContent()).trim();
+    expect(after1).toContain("t̪ʰa̠p"); // narrow second variant
+    await kitapCell.click();
+    await expect
+      .poll(async () => (await kitapCell.textContent()).trim(), {
+        timeout: 10_000,
+      })
+      .toEqual(before); // wrapped to first variant
   });
 
   test("Irish: transcribes all three dialects", async ({ page }) => {
