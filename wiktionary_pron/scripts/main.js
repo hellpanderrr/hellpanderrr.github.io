@@ -564,7 +564,7 @@ async function transcribe(mode, translate = false, inputText = null) {
       // (letter runs joined by INTERNAL apostrophes only: a quote around the word stays outside the match)
       const WORD_RE =
         lang === "Belorussian"
-          ? /[\p{Letter}\p{Mark}-]+(?:['’ʼ][\p{Letter}\p{Mark}-]+)*/gu
+          ? /[\p{Letter}\p{Mark}-]+(?:['’ʼ`][\p{Letter}\p{Mark}-]+)*/gu
           : /[\p{Letter}\p{Mark}-]+/gu;
       document.querySelectorAll(".input_text").forEach((element) => {
         element.textContent = element.textContent.replace(

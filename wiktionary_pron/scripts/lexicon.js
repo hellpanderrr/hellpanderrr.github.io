@@ -338,7 +338,16 @@ class ChunkedLexicon {
       // The key the look-up reads (utils.js dictionaryLookupKey), and for Bulgarian also the form its handler looks
       // up after rewriting ѝ -> и and a lone grave -> acute.
       const keys = [dictionaryLookupKey(this.language, raw)];
-      if (this.language === "Bulgarian") keys.push(dictionaryLookupKey(this.language, normalizeBulgarianStress(String(raw))));
+      // The handler (get_ipa_no_cache -> sanitize) NFKC-normalizes before lookup, so a decomposed
+      // input (e.g. Bulgarian ga + combining breve) looks up under its composed key. Prefetch that
+      // form too, or its chunk may stay unloaded while a nearer decomposed chunk loads (PR #14 review).
+      const nfkc = dictionaryLookupKey(this.language, String(raw).normalize("NFKC"));
+      if (nfkc && !keys.includes(nfkc)) keys.push(nfkc);
+      if (this.language === "Bulgarian") {
+        keys.push(dictionaryLookupKey(this.language, normalizeBulgarianStress(String(raw))));
+        const bgNfkc = dictionaryLookupKey(this.language, normalizeBulgarianStress(String(raw).normalize("NFKC")));
+        if (bgNfkc && !keys.includes(bgNfkc)) keys.push(bgNfkc);
+      }
       for (const cleaned of keys) {
         if (!cleaned) continue;
         const folded =
