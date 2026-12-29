@@ -291,10 +291,17 @@ describe("tts.js StreamingTTS", function () {
           { requestDelayMs: 0, retryBaseMs: 60 },
         );
         globalThis.Audio.plays = 0;
-        await t.speak({ text: `Ban ${Math.random()}`, voice: VOICE });
+        // Full jitter (no floor): pin the draw near the top so the gap assertion
+        // is deterministic; base 60ms * 2 = 120ms nominal, draw 0.99 -> ~119ms.
+        const origRandom = Math.random;
+        Math.random = () => 0.99;
+        try {
+          await t.speak({ text: `Ban ${Math.random()}`, voice: VOICE });
+        } finally {
+          Math.random = origRandom;
+        }
         assert.strictEqual(calls, 3, "should succeed on the third attempt");
         assert.ok(stamps[1] - stamps[0] >= 900, `Retry-After ignored: gap ${stamps[1] - stamps[0]}ms`);
-        // Jittered backoff: base 60ms * 2 = 120ms nominal, jitter floor 0.5x = 60ms.
         assert.ok(stamps[2] - stamps[1] >= 50, `no backoff after 2nd failure: gap ${stamps[2] - stamps[1]}ms`);
         assert.strictEqual(globalThis.Audio.plays, 1);
       } finally {
@@ -322,12 +329,11 @@ describe("tts.js StreamingTTS", function () {
           { requestDelayMs: 0, retryBaseMs: 1 },
         );
         globalThis.Audio.plays = 0;
-        // Deterministic start: warm every worker's lastUsed except one CF
-        // worker, so attempt 1 is that CF worker and Vercel is reserved.
-        // (#workers is private; seed via a warmup speak against each base is
-        // overkill — instead stub Math.random so LRU ties pick CF first.)
+        // Deterministic start: attempt 1 must be a CF worker so its 403 can
+        // trigger promotion. Ties for oldest lastUsed are picked uniformly, so
+        // draw 0 -> index 0 of the tied list (the first CF worker).
         const origRandom = Math.random;
-        Math.random = () => 0.99; // tie-break keeps the first candidate (CF list order)
+        Math.random = () => 0; // uniform pick -> first tied candidate (CF list order)
         try {
           await t.speak({ text: `Promote ${Math.random()}`, voice: VOICE });
         } finally {
@@ -336,6 +342,116 @@ describe("tts.js StreamingTTS", function () {
         assert.ok(urls[0].includes("workers.dev"), `first attempt should be a CF worker, got ${urls[0]}`);
         assert.ok(urls[1].includes("vercel.app"), `after 403 the next attempt must be Vercel, got ${urls[1]}`);
         assert.strictEqual(globalThis.Audio.plays, 1);
+      } finally {
+        console.warn = realWarn;
+        console.error = realError;
+      }
+    });
+
+    it("a status-less CF failure still leaves the last attempt for Vercel", async function () {
+      const realWarn = console.warn;
+      const realError = console.error;
+      console.warn = console.error = () => {};
+      try {
+        const urls = [];
+        let calls = 0;
+        const t = await make(
+          async (url) => {
+            urls.push(String(url));
+            calls++;
+            // CF workers reject with no HTTP status (timeout/network): the 403
+            // promotion never fires, so without the reservation the 3-attempt
+            // budget could expire without trying the surviving endpoint.
+            if (String(url).includes("workers.dev")) throw new Error("Worker timeout");
+            return { ok: true, blob: async () => audio() };
+          },
+          { requestDelayMs: 0, retryBaseMs: 1 },
+        );
+        globalThis.Audio.plays = 0;
+        const origRandom = Math.random;
+        Math.random = () => 0; // uniform pick -> first tied candidate (CF first)
+        try {
+          await t.speak({ text: `Reserve ${Math.random()}`, voice: VOICE });
+        } finally {
+          Math.random = origRandom;
+        }
+        assert.strictEqual(calls, 3, "should succeed on the third attempt");
+        assert.ok(urls[0].includes("workers.dev"), `first attempt should be CF, got ${urls[0]}`);
+        assert.ok(urls[1].includes("workers.dev"), `second attempt should be CF, got ${urls[1]}`);
+        assert.ok(urls[2].includes("vercel.app"), `last attempt must be reserved for Vercel, got ${urls[2]}`);
+        assert.strictEqual(globalThis.Audio.plays, 1);
+      } finally {
+        console.warn = realWarn;
+        console.error = realError;
+      }
+    });
+
+    it("honors the HTTP-date form of Retry-After", async function () {
+      const realWarn = console.warn;
+      const realError = console.error;
+      console.warn = console.error = () => {};
+      try {
+        const stamps = [];
+        let calls = 0;
+        const t = await make(
+          async () => {
+            stamps.push(Date.now());
+            calls++;
+            if (calls === 1) {
+              return {
+                ok: false,
+                status: 503,
+                // HTTP-date has 1s resolution: +2500ms guarantees >=1500ms
+                // survives truncation to whole seconds (retryBaseMs is 1, so a
+                // gap this large can only come from honoring the header).
+                headers: { get: () => new Date(Date.now() + 2500).toUTCString() },
+                text: async () => "busy",
+              };
+            }
+            return { ok: true, blob: async () => audio() };
+          },
+          { requestDelayMs: 0, retryBaseMs: 1 },
+        );
+        globalThis.Audio.plays = 0;
+        await t.speak({ text: `Date ${Math.random()}`, voice: VOICE });
+        assert.strictEqual(calls, 2, "should succeed on the second attempt");
+        assert.ok(stamps[1] - stamps[0] >= 1400, `date-form Retry-After ignored: gap ${stamps[1] - stamps[0]}ms`);
+        assert.strictEqual(globalThis.Audio.plays, 1);
+      } finally {
+        console.warn = realWarn;
+        console.error = realError;
+      }
+    });
+
+    it("does not bypass cooldown when every worker is cooling down", async function () {
+      const realWarn = console.warn;
+      const realError = console.error;
+      console.warn = console.error = () => {};
+      try {
+        const urls = [];
+        let calls = 0;
+        const t = await make(
+          async (url) => {
+            urls.push(String(url));
+            calls++;
+            // Every attempt 403s: attempt 1 cools its CF worker and promotes
+            // Vercel, attempt 2 cools Vercel too — then no worker is eligible
+            // and the speak must stop instead of selecting a cooled-down one.
+            return { ok: false, status: 403, text: async () => "error code: 1010" };
+          },
+          { requestDelayMs: 0, retryBaseMs: 1 },
+        );
+        globalThis.Audio.plays = 0;
+        const origRandom = Math.random;
+        Math.random = () => 0;
+        try {
+          await t.speak({ text: `Cool ${Math.random()}`, voice: VOICE });
+        } finally {
+          Math.random = origRandom;
+        }
+        const vercelCalls = urls.filter((u) => u.includes("vercel.app")).length;
+        assert.strictEqual(vercelCalls, 1, `Vercel must be tried exactly once, got ${vercelCalls} of ${urls.length} calls`);
+        assert.strictEqual(globalThis.Audio.plays, 0);
       } finally {
         console.warn = realWarn;
         console.error = realError;
