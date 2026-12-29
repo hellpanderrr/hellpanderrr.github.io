@@ -108,15 +108,24 @@ class StreamingTTS {
     document.body.appendChild(this.#audioPlayer);
   }
 
-  #getBestWorker() {
-    // Least-recently-used worker (ties shuffled): concurrent requests spread
-    // across the farm instead of stacking on one worker. The previous
-    // "random start + 1" picker ignored lastUsed entirely, so retries could
-    // hit the same just-failed worker while others sat idle — and under a
-    // burst ban (Cloudflare 1010) the no-backoff retry loop kept hammering
-    // every endpoint in turn. Shuffling the tie order keeps bursts spread.
+  #getBestWorker(promoteVercel = false) {
+    // Least-recently-used worker not in cooldown (ties shuffled): concurrent
+    // requests spread across the farm instead of stacking on one worker.
+    // The previous "random start + 1" picker ignored lastUsed entirely, so
+    // retries could hit the same just-failed worker while others sat idle.
+    // On a 403/1010 (signature ban) the just-failed worker is cooled down
+    // for a minute and the Vercel endpoint — the only one outside the
+    // workers.dev failure domain — is promoted next, instead of burning
+    // the remaining CF workers first (panel recommendation, Dec 2026).
+    const now = Date.now();
+    const pool = this.#workers.filter((w) => !w.cooldownUntil || w.cooldownUntil <= now);
+    const candidates = pool.length ? pool : this.#workers;
+    if (promoteVercel) {
+      const vercel = candidates.find((w) => w.token);
+      if (vercel) return vercel;
+    }
     let best = null;
-    for (const w of this.#workers) {
+    for (const w of candidates) {
       if (!best || w.lastUsed < best.lastUsed || (w.lastUsed === best.lastUsed && Math.random() < 0.5)) {
         best = w;
       }
@@ -305,14 +314,21 @@ class StreamingTTS {
     this.#lastGlobalRequestTime = Date.now();
 
     let attempts = 0;
-    const maxAttempts = this.#workers.length;
+    // Budget cap (panel, Dec 2026): at most 3 workers per speak(). Seven
+    // attempts with 9s timeouts + backoff measured ~2min worst-case before
+    // failing — pointless for a UI with a Browser-engine fallback and a
+    // user who can re-click. The Vercel endpoint is tried inside the budget
+    // whenever a 403 shows the workers.dev domain is the problem (≈2nd try).
+    const maxAttempts = Math.min(3, this.#workers.length);
     let audioBlob = null;
+    let promoteVercel = false;
 
     // 2. Worker rotation loop
     while (attempts < maxAttempts) {
       if (stale()) return;
 
-      const worker = this.#getBestWorker();
+      const worker = this.#getBestWorker(promoteVercel);
+      promoteVercel = false;
       worker.lastUsed = Date.now();
 
       try {
@@ -356,10 +372,19 @@ class StreamingTTS {
         } else {
           attempts++;
           console.warn(`Worker ${worker.base} failed. Attempt ${attempts}/${maxAttempts}. Error:`, error.message);
+          // 403 = signature ban (Cloudflare 1010) or Microsoft reject: this
+          // worker is useless for a while. Cool it down, and route the next
+          // attempt to Vercel (outside the workers.dev failure domain).
+          if (error.status === 403) {
+            worker.cooldownUntil = Date.now() + 60000;
+            promoteVercel = true;
+          }
           if (attempts < maxAttempts && !stale()) {
+            // Full jitter: deterministic delays re-trip the ban in lockstep
+            // across tabs/clients. Retry-After is server-mandated — no jitter.
             const backoff = error.retryAfterMs !== undefined
               ? error.retryAfterMs
-              : Math.min(15000, this.#retryBaseMs * 2 ** (attempts - 1));
+              : Math.min(15000, this.#retryBaseMs * 2 ** (attempts - 1)) * (0.5 + Math.random() * 0.5);
             if (backoff > 0) await this.#sleepBackoff(backoff, ctl);
           }
         }

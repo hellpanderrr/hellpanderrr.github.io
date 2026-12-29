@@ -294,7 +294,47 @@ describe("tts.js StreamingTTS", function () {
         await t.speak({ text: `Ban ${Math.random()}`, voice: VOICE });
         assert.strictEqual(calls, 3, "should succeed on the third attempt");
         assert.ok(stamps[1] - stamps[0] >= 900, `Retry-After ignored: gap ${stamps[1] - stamps[0]}ms`);
-        assert.ok(stamps[2] - stamps[1] >= 100, `no backoff after 2nd failure: gap ${stamps[2] - stamps[1]}ms`);
+        // Jittered backoff: base 60ms * 2 = 120ms nominal, jitter floor 0.5x = 60ms.
+        assert.ok(stamps[2] - stamps[1] >= 50, `no backoff after 2nd failure: gap ${stamps[2] - stamps[1]}ms`);
+        assert.strictEqual(globalThis.Audio.plays, 1);
+      } finally {
+        console.warn = realWarn;
+        console.error = realError;
+      }
+    });
+
+    it("403 cools the worker down and the next attempt goes to Vercel", async function () {
+      const realWarn = console.warn;
+      const realError = console.error;
+      console.warn = console.error = () => {};
+      try {
+        const urls = [];
+        let calls = 0;
+        const t = await make(
+          async (url) => {
+            urls.push(String(url));
+            calls++;
+            if (calls === 1) {
+              return { ok: false, status: 403, text: async () => "error code: 1010" };
+            }
+            return { ok: true, blob: async () => audio() };
+          },
+          { requestDelayMs: 0, retryBaseMs: 1 },
+        );
+        globalThis.Audio.plays = 0;
+        // Deterministic start: warm every worker's lastUsed except one CF
+        // worker, so attempt 1 is that CF worker and Vercel is reserved.
+        // (#workers is private; seed via a warmup speak against each base is
+        // overkill — instead stub Math.random so LRU ties pick CF first.)
+        const origRandom = Math.random;
+        Math.random = () => 0.99; // tie-break keeps the first candidate (CF list order)
+        try {
+          await t.speak({ text: `Promote ${Math.random()}`, voice: VOICE });
+        } finally {
+          Math.random = origRandom;
+        }
+        assert.ok(urls[0].includes("workers.dev"), `first attempt should be a CF worker, got ${urls[0]}`);
+        assert.ok(urls[1].includes("vercel.app"), `after 403 the next attempt must be Vercel, got ${urls[1]}`);
         assert.strictEqual(globalThis.Audio.plays, 1);
       } finally {
         console.warn = realWarn;
