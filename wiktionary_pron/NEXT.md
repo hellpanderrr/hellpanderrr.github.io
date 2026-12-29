@@ -1,52 +1,32 @@
 # Next
 
-_Updated 2026-10-17 — branch fix/accent-general (site) + fix/accent-general (engine), PRs not yet opened_
+_Updated 2026-12-29 — branch fix/tts-backoff (site PR #17 open), main at 74c0f57 (PRs #14/#15/#16 merged + deployed)_
 
 ## State
-Four general stress fixes built, tested and re-measured on the full corpus
-(73,755 tokens, same scorer): books-match **99.69%** with *Accent capitals* off,
-**99.34%** on (default), Accenteur 99.19% (was 99.12%). Names lexicon
-(`StressNames.ts`, BrRoman/vulgate MIT), compounds stressed whole, capital-initial
-option, Roman numerals, page shows the engine's aligned text (M-032, M-036 fixed).
-Green: engine jest 83/83, parity EXACT, site e2e macronizer 5/5 + editing/popup 16/16
-+ exports 2/2. Results: `_sessions/2026-10-11-prayer-test/FINDINGS.md` ("Fixes and re-measure").
+PRs #14 (BG/BE/PT dictionaries), #15 (stress), #16 (Turkish: rules + phonemic-only Kaikki lexicon) merged and deployed live (verified assets 200). Workers synced: CF `workers/index.js` gained the MUID cookie, deployed to all six (canary-first), probe 7/7 (`12268f1` in edge-tts-vercel). PR #17 (TTS backoff/jitter/403-cooldown/Vercel-promotion/3-attempt budget + hardened browser e2e) is CI-green on `6e7af6c`, NOT merged.
 
 ## Open threads
-- Open the two PRs (engine `fix/accent-general` 3 commits; site same branch name),
-  wait for CodeRabbit AND Pullfrog, then merge engine first, then site; deploy with
-  `gh workflow run jekyll-gh-pages.yml --ref main`; verify live.
-- **User decision (M-038):** default of *Accent capitals* — ticked = documented
-  convention (99.34%), unticked = the books' (99.69%).
-- Latin SE 27176, answer 27340: moderator cmw's "2-3% difference" comment is still
-  unanswered. Honest framing: on par on accent position (now ours 99.34-99.69 vs
-  Accenteur 99.19), ours stronger on ambiguous/unknown words. User posts it.
-- M-037: what is left (187 real misses) is reading choice and wordlist data — no rule.
-- M-034 `filterAccents`, M-035; ISSUES H-002, H-003, M-023m still need owner decisions.
-- SEO audit (Ahrefs + Bing CSV + breadcrumbs): findings in the 2026-10-12 chat only —
-  app page served under 35 URLs, home page without title/description, visible
-  breadcrumbs missing, `transcription/data.js` 404. Nothing changed yet.
+- **Merge PR #17** (`fix/tts-backoff`), then deploy (`gh workflow run jekyll-gh-pages.yml --ref main`) and verify live TTS. Bots: Pullfrog clean on latest; CodeRabbit nitpick (extract shared lang set) skipped as pre-existing duplication.
+- **Revoke the `edit_workers` Cloudflare token** after any further worker deploys (created for the Dec 29 rollout; Workers Scripts Edit scope).
+- **User decision (M-038):** default of *Accent capitals* — ticked 99.34% / unticked 99.69%.
+- Latin SE 27176, answer 27340: moderator cmw's "2-3% difference" comment still unanswered; user posts it.
+- M-037 (187 real misses: reading choice/data, no rule), M-034, M-035, H-002/H-003/M-023m need owner decisions.
+- SEO audit findings (2026-10-12 chat only): app under 35 URLs, home without title/description, missing breadcrumbs, `transcription/data.js` 404. Nothing changed yet.
+- Custom domains + BIC-skip for the 6 TTS workers (panel fix #2): retires 1010 for non-browser clients; needs a domain on the CF account (~$0–10/yr). Not started.
+- Extension fork `tts_engine.js` (orthoepicus): still pre-backoff client; port by hand if desired.
 
 ## Running / unfinished
-- `python -m http.server 8000 --bind 127.0.0.1` from the repo root (restarted 2026-10-17;
-  the 10-11 server was gone). Before killing, confirm
-  the PID still owns port 8000:
-  `Get-NetTCPConnection -LocalPort 8000 -State Listen` → `OwningProcess`.
-- Deploys are manual: `gh workflow run jekyll-gh-pages.yml --ref main`.
-- Prayer harness + findings: `_sessions/2026-10-11-prayer-test/`; it reads the
-  Accenteur copies from `F:/temp/lea/accenteur/` (re-fetch steps in FINDINGS.md).
-- Not yet seen in a real browser: the stale-row clear on a RETURNING visit
-  (only unit-tested). Check in your own Chrome: console line
-  `stored Morpheus analyses are stale, clearing them`, then `effuget` → `effuget`.
+- Local demo servers (ports 8993/8000) keep getting reaped under memory pressure — restart only on request: `python -m http.server 8993 --bind 127.0.0.1 --directory <worktree-root>`.
+- Claude npm-global install is fragile: 7 locked running exes block updates; binary was repaired manually from a retained `.old` copy (2.1.354). Proper reinstall needs all sessions closed. Details in session chat 2026-12-25, not in repo.
+- Prayer harness Accenteur copies: `F:/temp/lea/accenteur/`; raw corpus JSONs are GONE (dirs empty) — before/after txts cannot be regenerated.
 
 ## Don't redo
-- **Bare-lemma Morpheus lines echo the typed word** (Python postags.py 426-436);
-  `EXTRAS_VERSION` clears old rows. Pinned: `test/unit/morpheus.test.ts`, e2e.
-- **Distinct-word gold (98.86%) can't see Morpheus words or wrong-word output** —
-  it's a regression gate; accuracy claims come from the full-prayer test, strict.
-- **Gentium Plus** + manual mark drawing in the PDF (pdf-lib ignores GPOS, M-030).
-- **qu/gu counting**, **one stress mode** (no classical/ecclesiastical switch).
-- **`seipsum` split** is Python-identical (dividenda on an OOV compound) — not a bug.
+- **1010 ≠ rate limit, ≠ browser timeouts.** 1010 is UA-signature BIC (fix = descriptive client UA or custom domain + BIC skip; unfixable from inside a `workers.dev` worker). Browser timeouts were the worker→Microsoft leg + blind retries. See LESSONS 2026-12-29.
+- **Worker constants were NOT stale** — `speech.platform.bing.com` + `2-143.0.3650.75` matches upstream master and synthesizes live. Don't chase a "7.4.3 sync" without evidence the host/pin changed.
+- **Turkish lexicon is phonemic-only by design** (broad `/…/` spans only; narrow `[…]` dropped). Bracket-only words (e.g. `güzellik`) fall back to rules deliberately.
+- **`güzellik` rules output is `/ɟy.zelˈlic/`**; the narrow `[ɟyzælːic]` is Wiktionary-only and intentionally not served.
+- **`kâr`**: rules `/ˈcaɾ/` vs lexicon `/ˈcaːɾ/` — both correct at their layer; help page labels rules-only examples + `?dict=false`.
+- Bare-lemma Morpheus lines echo typed word; distinct-word gold is a regression gate only; Gentium Plus for macron+acute stacking; one stress mode; `seipsum` split is Python-identical.
 - `/adv`: `solar` times out on ~270K-char transcripts; `muse` works.
-- Don't `git add -A` at the repo root (2,416 untracked scratch files).
-- e2e: Playwright chromium was installed 2026-10-17 (`npx playwright install chromium`);
-  the default config now works. `playwright.chrome.config.js` uses installed Chrome.
+- Don't `git add -A` at the repo root (thousands of untracked scratch files).
+- **Verify edits landed in the worktree you intend** (`git diff --stat` there) — this session's wrong-worktree edits passed green tests in the wrong tree three times.
