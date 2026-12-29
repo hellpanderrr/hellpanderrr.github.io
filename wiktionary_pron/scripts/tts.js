@@ -108,13 +108,31 @@ class StreamingTTS {
     document.body.appendChild(this.#audioPlayer);
   }
 
-  #getBestWorker() {
-    // Round-robin starting from a random point, so concurrent requests spread
-    // across the whole farm instead of piling onto whichever worker has the
-    // oldest lastUsed timestamp (which stacks concurrent jobs on one worker
-    // and trips Cloudflare's ~21s request ceiling -> the observed hangs).
-    const startIdx = Math.floor(Math.random() * this.#workers.length);
-    return this.#workers[(startIdx + 1) % this.#workers.length];
+  #getBestWorker(promoteVercel = false) {
+    // Least-recently-used worker not in cooldown: concurrent requests spread
+    // across the farm instead of stacking on one worker. Ties for the oldest
+    // lastUsed are picked UNIFORMLY (the old "replace with p=0.5" walk favored
+    // later entries — on a fresh pool the last worker won half the picks) so
+    // cold-start load distributes evenly. The "random start + 1" picker before
+    // that ignored lastUsed entirely, so retries could hit the same
+    // just-failed worker while others sat idle.
+    // On a 403/1010 (signature ban) the just-failed worker is cooled down
+    // for a minute and the Vercel endpoint — the only one outside the
+    // workers.dev failure domain — is promoted next, instead of burning
+    // the remaining CF workers first (panel recommendation, Dec 2026).
+    // Cooldown is never bypassed to force a promotion: when every worker is
+    // cooling down there is no eligible worker (null) and the caller stops
+    // instead of hammering a banned endpoint.
+    const now = Date.now();
+    const candidates = this.#workers.filter((w) => !w.cooldownUntil || w.cooldownUntil <= now);
+    if (!candidates.length) return null;
+    if (promoteVercel) {
+      const vercel = candidates.find((w) => w.token);
+      if (vercel) return vercel;
+    }
+    const oldest = Math.min(...candidates.map((w) => w.lastUsed));
+    const tied = candidates.filter((w) => w.lastUsed === oldest);
+    return tied[Math.min(tied.length - 1, Math.floor(Math.random() * tied.length))];
   }
 
   // Abort a request to one worker after this long so a hung worker fails fast
@@ -127,11 +145,46 @@ class StreamingTTS {
   // request can never play over a newer one (or after the reader pressed stop).
   #speakSeq = 0;
 
-  // Tuning / test hook: { requestDelayMs, workerTimeoutMs, enableCache }.
+  // Tuning / test hook: { requestDelayMs, workerTimeoutMs, enableCache, retryBaseMs }.
   configure(opts = {}) {
     if (opts.requestDelayMs !== undefined) this.#requestDelayMs = opts.requestDelayMs;
     if (opts.workerTimeoutMs !== undefined) this.#workerTimeoutMs = opts.workerTimeoutMs;
     if (opts.enableCache !== undefined) this.#enableCache = opts.enableCache;
+    if (opts.retryBaseMs !== undefined) this.#retryBaseMs = opts.retryBaseMs;
+  }
+
+  // Backoff between worker retries. A burst of concurrent speaks trips
+  // Cloudflare error 1010 (browser-signature ban) on every worker at once
+  // (observed Dec 2026: single requests fine at ~1s, 6-way concurrent POSTs
+  // all 403/1010, recovery after a quiet gap). Retrying with no delay just
+  // re-hammers the ban; exponential backoff (base * 2^n, capped) lets it
+  // lapse. A Retry-After header on a 429/503 overrides the computed delay.
+  #retryBaseMs = 1500;
+
+  async #sleepBackoff(ms, ctl) {
+    // Sleep unless the speak is aborted/superseded meanwhile (stop()), waiting
+    // to a deadline in chunks: setTimeout overflows above 2^31-1 ms and fires
+    // immediately, which would retry far earlier than a huge Retry-After asked.
+    const deadline = Date.now() + ms;
+    let remaining = ms;
+    while (remaining > 0) {
+      if (ctl.signal.aborted) return;
+      const chunk = Math.min(remaining, 2147483647);
+      await new Promise((resolve) => {
+        const onAbort = () => { clearTimeout(timer); resolve(); };
+        const timer = setTimeout(() => {
+          ctl.signal.removeEventListener("abort", onAbort);
+          resolve();
+        }, chunk);
+        if (ctl.signal.aborted) {
+          clearTimeout(timer);
+          resolve();
+          return;
+        }
+        ctl.signal.addEventListener("abort", onAbort, { once: true });
+      });
+      remaining = deadline - Date.now();
+    }
   }
 
   // Fetch with a per-worker timeout. The request runs on a CHILD controller that is
@@ -276,14 +329,35 @@ class StreamingTTS {
     this.#lastGlobalRequestTime = Date.now();
 
     let attempts = 0;
-    const maxAttempts = this.#workers.length;
+    // Budget cap (panel, Dec 2026): at most 3 workers per speak(). Seven
+    // attempts with 9s timeouts + backoff measured ~2min worst-case before
+    // failing — pointless for a UI with a Browser-engine fallback and a
+    // user who can re-click. The Vercel endpoint is tried inside the budget
+    // whenever a 403 shows the workers.dev domain is the problem (≈2nd try).
+    const maxAttempts = Math.min(3, this.#workers.length);
     let audioBlob = null;
+    let promoteVercel = false;
+    // Vercel is the only endpoint outside the workers.dev failure domain, so
+    // the speak budget always keeps an attempt for it: status-less CF failures
+    // (timeouts, network errors) never set the 403 promotion, and without this
+    // the budget could expire without ever trying the one surviving endpoint.
+    let vercelTried = false;
 
     // 2. Worker rotation loop
     while (attempts < maxAttempts) {
       if (stale()) return;
 
-      const worker = this.#getBestWorker();
+      // Last attempt: spend it on Vercel if it is still untried and eligible
+      // (outside cooldown). Never retry an attempted Vercel or bypass cooldown.
+      const reserveVercel = attempts === maxAttempts - 1 && !vercelTried &&
+        this.#workers.some((w) => w.token && (!w.cooldownUntil || w.cooldownUntil <= Date.now()));
+      const worker = this.#getBestWorker(promoteVercel || reserveVercel);
+      if (!worker) {
+        console.error("All workers cooling down; no eligible worker.");
+        break;
+      }
+      if (worker.token) vercelTried = true;
+      promoteVercel = false;
       worker.lastUsed = Date.now();
 
       try {
@@ -304,7 +378,21 @@ class StreamingTTS {
 
         if (!response.ok) {
           const errorText = await response.text();
-          throw new Error(`Worker Error ${response.status}: ${errorText}`);
+          const err = new Error(`Worker Error ${response.status}: ${errorText}`);
+          err.status = response.status;
+          // Retry-After is either delta-seconds or an HTTP-date; Number() turns
+          // the date form into NaN and would silently ignore the server's wait.
+          const retryAfter = response.headers?.get("Retry-After")?.trim();
+          if (retryAfter) {
+            const secs = Number(retryAfter);
+            if (Number.isFinite(secs)) {
+              err.retryAfterMs = Math.max(0, secs * 1000);
+            } else {
+              const when = Date.parse(retryAfter);
+              if (Number.isFinite(when)) err.retryAfterMs = Math.max(0, when - Date.now());
+            }
+          }
+          throw err;
         }
 
         const blob = await response.blob();
@@ -322,6 +410,21 @@ class StreamingTTS {
         } else {
           attempts++;
           console.warn(`Worker ${worker.base} failed. Attempt ${attempts}/${maxAttempts}. Error:`, error.message);
+          // 403 = signature ban (Cloudflare 1010) or Microsoft reject: this
+          // worker is useless for a while. Cool it down, and route the next
+          // attempt to Vercel (outside the workers.dev failure domain).
+          if (error.status === 403) {
+            worker.cooldownUntil = Date.now() + 60000;
+            promoteVercel = true;
+          }
+          if (attempts < maxAttempts && !stale()) {
+            // Full jitter: deterministic delays re-trip the ban in lockstep
+            // across tabs/clients. Retry-After is server-mandated — no jitter.
+            const backoff = error.retryAfterMs !== undefined
+              ? error.retryAfterMs
+              : Math.min(15000, this.#retryBaseMs * 2 ** (attempts - 1)) * Math.random();
+            if (backoff > 0) await this.#sleepBackoff(backoff, ctl);
+          }
         }
       }
     }
