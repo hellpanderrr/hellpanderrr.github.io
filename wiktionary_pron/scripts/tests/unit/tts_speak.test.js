@@ -78,6 +78,10 @@ describe("tts.js StreamingTTS", function () {
       readyState: "complete",
       querySelector: () => el(),
       querySelectorAll: () => [],
+      // lexicon.js schedules updateLoadingText() on a 4s timer after a persist;
+      // when it fires inside this suite it needs getElementById to exist and
+      // return a dummy element (utils.updateLoadingText dereferences it).
+      getElementById: () => ({ innerHTML: "", style: {} }),
       addEventListener() {},
     };
     ({ StreamingTTS, ttsCacheKey } = await import("../../tts.js"));
@@ -401,10 +405,10 @@ describe("tts.js StreamingTTS", function () {
               return {
                 ok: false,
                 status: 503,
-                // HTTP-date has 1s resolution: +2500ms guarantees >=1500ms
+                // HTTP-date has 1s resolution: +1600ms guarantees >=600ms
                 // survives truncation to whole seconds (retryBaseMs is 1, so a
                 // gap this large can only come from honoring the header).
-                headers: { get: () => new Date(Date.now() + 2500).toUTCString() },
+                headers: { get: () => new Date(Date.now() + 1600).toUTCString() },
                 text: async () => "busy",
               };
             }
@@ -415,7 +419,7 @@ describe("tts.js StreamingTTS", function () {
         globalThis.Audio.plays = 0;
         await t.speak({ text: `Date ${Math.random()}`, voice: VOICE });
         assert.strictEqual(calls, 2, "should succeed on the second attempt");
-        assert.ok(stamps[1] - stamps[0] >= 1400, `date-form Retry-After ignored: gap ${stamps[1] - stamps[0]}ms`);
+        assert.ok(stamps[1] - stamps[0] >= 500, `date-form Retry-After ignored: gap ${stamps[1] - stamps[0]}ms`);
         assert.strictEqual(globalThis.Audio.plays, 1);
       } finally {
         console.warn = realWarn;
